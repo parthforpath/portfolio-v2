@@ -4683,13 +4683,44 @@ span.page-numbers:hover:not(.current) {
   }
 
   .build-card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 1rem;
+    row-gap: 0.15rem;
+    align-items: center;
     width: 100%;
     max-width: none;
     min-height: 0;
+    padding: 0.95rem 1rem;
+    text-align: left;
   }
 
   .build-card__icon {
+    grid-column: 1;
+    grid-row: 1 / -1;
     width: 56px;
     height: 56px;
+    margin: 0;
+    align-self: center;
+  }
+
+  .build-card__title {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    text-align: left;
+    align-self: end;
+  }
+
+  .build-card__description {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: none;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    text-align: left;
+    align-self: start;
   }
 }
