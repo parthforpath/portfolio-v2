@@ -1,0 +1,401 @@
+<section class="msme-original-wrap" id="full-document">
+  <div class="msme-original-audit">
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Client audit summary</p>
+    <h1>MSME Outlet: what works and what needs fixing</h1>
+    <p class="lede">This is a plain-English view of the audit. Each problem below opens when you click it. No secret keys, passwords or private customer details are included.</p>
+    <div class="meta">
+      <span>Audit date: 28 November 2026</span>
+      <span>368 screens checked</span>
+      <span>7 user roles checked</span>
+      <span>Audited on the local test site</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="card" id="summary">
+    <h2>The short version</h2>
+    <p class="muted">The platform has many working parts. It is not ready for production until the security issues and the checkout problem are fixed.</p>
+    <div class="summary-grid">
+      <div class="summary-box good">
+        <strong><span class="ok">✓</span> Working well</strong>
+        <p>Public pages, shop browsing, cart, My Account, KYC warning, Dokan admin shell and most WooCommerce admin screens load.</p>
+      </div>
+      <div class="summary-box bad">
+        <strong><span class="bad">✕</span> Not working</strong>
+        <p>Customers cannot place an order. Some published pages return 404. Finance pages are blocked. Vendor staff cannot see orders.</p>
+      </div>
+      <div class="summary-box next">
+        <strong><span class="decide">!</span> Fix first</strong>
+        <p>Close the public login shortcut, the wholesale user-change issue, the upload issue and customer details in web links.</p>
+      </div>
+    </div>
+    <div class="legend">
+      <span><b class="ok">✓</b> working</span>
+      <span><b class="bad">✕</b> not working</span>
+      <span><b class="decide">!</b> needs a business decision</span>
+    </div>
+    <div class="tools">
+      <button type="button" class="primary" onclick="setAll(true)">Open all boxes</button>
+      <button type="button" onclick="setAll(false)">Close all boxes</button>
+      <button type="button" onclick="window.print()">Print / save as PDF</button>
+    </div>
+  </section>
+
+  <section class="card" id="journey">
+    <h2>User journey</h2>
+    <p class="muted">This table shows each main screen, the parts a user sees, and the actions behind the screen. It uses the same simple icons as the rest of this document.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>page name or screen name</th>
+            <th>frontend ( ui section names and component + icon of working and not working )</th>
+            <th>backend ( actions connected with the UI + icon of working and not working )</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Home, pages, blog and custom posts</strong></td>
+            <td><span class="ok">✓</span> Header, menu, hero and page content<br><span class="ok">✓</span> Published pages and article templates render<br><span class="ok">✓</span> Custom post templates render</td>
+            <td><span class="ok">✓</span> WordPress page lookup and theme templates work<br><span class="bad">✕</span> Fonts are loaded from an old production address and cause CORS errors</td>
+          </tr>
+          <tr>
+            <td><strong>Shop, categories and product detail</strong></td>
+            <td><span class="ok">✓</span> Shop page loads<br><span class="ok">✓</span> All 129 product categories load<br><span class="ok">✓</span> Product detail pages render</td>
+            <td><span class="ok">✓</span> WooCommerce product and category queries work<br><span class="bad">✕</span> Shop page option points to old ID 17, while the live shop is ID 22295</td>
+          </tr>
+          <tr>
+            <td><strong>Product subscription page</strong></td>
+            <td><span class="bad">✕</span> Published page returns 404<br><span class="bad">✕</span> User cannot read the subscription content</td>
+            <td><span class="bad">✕</span> Page target or rewrite rule is broken</td>
+          </tr>
+          <tr>
+            <td><strong>Cart and add to cart</strong></td>
+            <td><span class="ok">✓</span> Add to cart works<br><span class="ok">✓</span> Cart page shows the item<br><span class="ok">✓</span> Quantity and totals are visible</td>
+            <td><span class="ok">✓</span> WooCommerce cart session and product pricing work</td>
+          </tr>
+          <tr>
+            <td><strong>Checkout and place order</strong></td>
+            <td><span class="ok">✓</span> Checkout form appears in the flow<br><span class="bad">✕</span> Order cannot be placed<br><span class="bad">✕</span> Error says no shipping method is selected<br><span class="bad">✕</span> Direct checkout URL returned to cart in the final pass</td>
+            <td><span class="ok">✓</span> Billing fields and terms submit<br><span class="bad">✕</span> Shipping zone has old India state codes<br><span class="bad">✕</span> No usable shipping method is applied</td>
+          </tr>
+          <tr>
+            <td><strong>Customer My Account</strong></td>
+            <td><span class="ok">✓</span> Account, Orders, Downloads, Returns, Support Tickets, RMA, Edit Account and Following load<br><span class="ok">✓</span> Order detail and thank-you pages load</td>
+            <td><span class="ok">✓</span> WooCommerce account endpoints work<br><span class="bad">✕</span> Status history can repeat because three snippets overlap</td>
+          </tr>
+          <tr>
+            <td><strong>Change shipping address</strong></td>
+            <td><span class="bad">✕</span> Shipping address edit page returns 404</td>
+            <td><span class="bad">✕</span> WooCommerce endpoint or page target is broken</td>
+          </tr>
+          <tr>
+            <td><strong>Order and service tracking</strong></td>
+            <td><span class="ok">✓</span> Order tracking and service request tracking pages load<br><span class="ok">✓</span> Tracking shortcodes render<br><span class="bad">✕</span> Status labels may come from overlapping snippets</td>
+            <td><span class="ok">✓</span> WooCommerce order lookup and tracking shortcode run<br><span class="bad">✕</span> Duplicate status snippets can write repeated history and emails</td>
+          </tr>
+          <tr>
+            <td><strong>Vendor registration and onboarding</strong></td>
+            <td><span class="ok">✓</span> Onboarding and registration pages load<br><span class="ok">✓</span> Dokan shortcodes render<br><span class="bad">✕</span> Pending seller is gated until enabled by an admin</td>
+            <td><span class="ok">✓</span> Dokan onboarding and registration shortcodes work<br><span class="bad">✕</span> New seller setting is off, so an admin must enable selling</td>
+          </tr>
+          <tr>
+            <td><strong>Vendor dashboard</strong></td>
+            <td><span class="ok">✓</span> KYC warning banner appears and is clear<br><span class="bad">✕</span> Dashboard is blocked until KYC is completed<br><span class="bad">✕</span> Store link goes to store listing instead of store edit</td>
+            <td><span class="ok">✓</span> Shiprocket KYC restriction is active as intended<br><span class="bad">✕</span> Selling, withdrawal and store-edit actions are blocked for unverified vendors</td>
+          </tr>
+          <tr>
+            <td><strong>Vendor products, orders and withdraw</strong></td>
+            <td><span class="ok">✓</span> Screens load the KYC gate<br><span class="bad">✕</span> Normal product, order and withdrawal work cannot proceed before verification</td>
+            <td><span class="ok">✓</span> KYC service checks verification state<br><span class="bad">✕</span> Restrictions stop these actions for the audited unverified vendors</td>
+          </tr>
+          <tr>
+            <td><strong>Vendor staff screens</strong></td>
+            <td><span class="bad">✕</span> Dashboard and orders say “You have no permission to view this page”<br><span class="bad">✕</span> Admin area redirects to My Account</td>
+            <td><span class="bad">✕</span> Dokan staff meta and capability mapping are not confirmed<br><span class="bad">✕</span> Access cannot be verified as correct</td>
+          </tr>
+          <tr>
+            <td><strong>Admin WooCommerce screens</strong></td>
+            <td><span class="ok">✓</span> Orders, products, settings and analytics load for admin and shop manager<br><span class="bad">✕</span> PHP warning appears on audited admin screens</td>
+            <td><span class="ok">✓</span> WooCommerce admin routes work<br><span class="bad">✕</span> Stale state code config causes an “Undefined array key OR” warning</td>
+          </tr>
+          <tr>
+            <td><strong>Dokan admin screens</strong></td>
+            <td><span class="ok">✓</span> Main Dokan shell loads<br><span class="ok">✓</span> Vendors hash route works<br><span class="bad">✕</span> Older vendors slug returns 403</td>
+            <td><span class="ok">✓</span> Dokan menu and app shell are registered<br><span class="bad">✕</span> Wrong slug has no valid handler</td>
+          </tr>
+          <tr>
+            <td><strong>WPCode snippet screens</strong></td>
+            <td><span class="ok">✓</span> Snippet list and edit screens load<br><span class="bad">✕</span> Active snippets contain unsafe and duplicate logic</td>
+            <td><span class="ok">✓</span> Snippets are stored and run<br><span class="bad">✕</span> Upload handler lacks nonce and permission checks<br><span class="bad">✕</span> Customer name and email are passed in redirect links</td>
+          </tr>
+          <tr>
+            <td><strong>Marketplace finance</strong></td>
+            <td><span class="bad">✕</span> All five finance admin pages return 403</td>
+            <td><span class="ok">✓</span> Plugin is active<br><span class="bad">✕</span> Admin and frontend classes are never started, so menus and shortcodes do not exist</td>
+          </tr>
+          <tr>
+            <td><strong>Shiprocket settings</strong></td>
+            <td><span class="ok">✓</span> Settings screen loads<br><span class="ok">✓</span> KYC gate is visible on vendor screens</td>
+            <td><span class="ok">✓</span> Webhook signature verification is present<br><span class="bad">✕</span> Live keys and secrets are stored in database options and must not be copied into reports</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="bugs">
+    <div class="section-head">
+      <div>
+        <h2>Bugs and risks</h2>
+        <p class="muted">Click a box to see what we found, why it matters and the next step. Each box uses simple words on purpose.</p>
+      </div>
+    </div>
+
+    <div class="group-title">Fix first — security and customer data</div>
+
+    <details>
+      <summary><span class="badge first">Fix first</span>Someone can change another user’s wholesale status without logging in</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> The normal wholesale feature works in Dokan.</li>
+          <li><span class="bad">✕</span> A public API route accepts a user ID and changes wholesale metadata and capabilities.</li>
+          <li><span class="bad">✕</span> It does not check who is making the request.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>A stranger who knows a user ID could give that user wholesale access. This is an authorization problem.</p>
+        <div class="next-step"><b>Next step:</b> require login, allow a user to change only themselves, and let admins change others only with the right permission.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge first">Fix first</span>The custom login shortcut is missing an important safety check</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> Users can log in through the normal WordPress and WooCommerce login.</li>
+          <li><span class="bad">✕</span> A second custom login path reads the username and password directly from a form post.</li>
+          <li><span class="bad">✕</span> Its safety token check is commented out.</li>
+          <li><span class="bad">✕</span> No rate limit or lockout was seen on this path.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>This gives attackers another way to try logins without the normal protections.</p>
+        <div class="next-step"><b>Next step:</b> remove the custom login path if possible. If it must stay, restore the token check, clean the inputs and add throttling.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge first">Fix first</span>Order certificate upload does not check who is uploading</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> The order flow can store a certificate file.</li>
+          <li><span class="bad">✕</span> The upload handler does not check a safety token or user permission.</li>
+          <li><span class="bad">✕</span> It does not check file type, file size or whether the upload belongs to the order.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>The wrong person may be able to attach a file to an order. This can also allow unsafe file uploads.</p>
+        <div class="next-step"><b>Next step:</b> move this code into a small controlled plugin, check permissions, validate the file and attach it to the correct order.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge first">Fix first</span>Customer name and email are placed in web links</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> Service form redirects reach the intended flow in code.</li>
+          <li><span class="bad">✕</span> Some redirect links carry the customer’s name and email in plain text.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>Personal details can appear in browser history, referrer headers and server logs.</p>
+        <div class="next-step"><b>Next step:</b> use an opaque short-lived token in the link and look up the customer details on the server.</div>
+      </div>
+    </details>
+
+    <div class="group-title">Fix before launch — customer and staff journeys</div>
+
+    <details>
+      <summary><span class="badge before">Before launch</span>Customers cannot complete checkout</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> Products can be added to the cart.</li>
+          <li><span class="ok">✓</span> The cart page works.</li>
+          <li><span class="bad">✕</span> Placing an order fails.</li>
+          <li><span class="bad">✕</span> The error says: “No shipping method has been selected.”</li>
+          <li><span class="bad">✕</span> Direct checkout returned to the cart in the final audit pass.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>This stops the main sale journey. A customer cannot buy through the site.</p>
+        <div class="next-step"><b>Next step:</b> fix the shipping zone and state codes, then test guest checkout, logged-in checkout, cash on delivery and online payment.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge before">Before launch</span>India state codes are old</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> Current WooCommerce has the right India state codes.</li>
+          <li><span class="bad">✕</span> Stored codes use old values for Odisha and Telangana.</li>
+          <li><span class="bad">✕</span> Admin screens print “Undefined array key OR”.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>Old codes can break shipping rules and create visible warnings on admin screens.</p>
+        <div class="next-step"><b>Next step:</b> replace old codes with the current codes, fix saved addresses and confirm the warning is gone.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge before">Before launch</span>Two published pages do not open</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> The pages exist in the published list.</li>
+          <li><span class="bad">✕</span> The product subscription page returns 404.</li>
+          <li><span class="bad">✕</span> The shipping address edit page returns 404.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>Users can see links or page entries that lead nowhere.</p>
+        <div class="next-step"><b>Next step:</b> either repair the page targets or remove the links so users are not sent to dead pages.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge before">Before launch</span>Finance pages show “you are not allowed”</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> The finance plugin is active.</li>
+          <li><span class="bad">✕</span> All five finance admin pages return 403.</li>
+          <li><span class="bad">✕</span> The plugin does not start its admin or frontend parts.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>The feature looks installed but cannot be used. Users see a blocked page.</p>
+        <div class="next-step"><b>Next step:</b> decide if finance should be built and switched on, or removed with its links. Do not leave a visible dead menu.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge before">Before launch</span>Vendor staff cannot view orders or the dashboard</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> The staff user can log in.</li>
+          <li><span class="bad">✕</span> The dashboard and orders show “You have no permission to view this page.”</li>
+          <li><span class="bad">✕</span> The admin area sends the staff user back to My Account.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>A vendor staff member may need to help with orders but cannot do so.</p>
+        <div class="next-step"><b>Next step:</b> confirm the exact Dokan staff setup, then grant only the pages staff should see.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge before">Before launch</span>Vendors cannot work until KYC is complete</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> The KYC warning is clear and appears on dashboard, products, orders, withdraw and settings.</li>
+          <li><span class="ok">✓</span> The KYC restriction is working as designed.</li>
+          <li><span class="bad">✕</span> Audited vendors could not list products, process orders or withdraw earnings.</li>
+          <li><span class="bad">✕</span> The store link goes to store listing instead of store edit.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>This may be correct for unverified vendors, but the business must decide who gets access and when.</p>
+        <div class="next-step"><b>Next step:</b> document the intended KYC rule and fix the store link.</div>
+      </div>
+    </details>
+
+    <div class="group-title">Clean up and make the platform stable</div>
+
+    <details>
+      <summary><span class="badge clean">Clean up</span>Order status rules are duplicated</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> Order status pages and emails work in the audited flow.</li>
+          <li><span class="bad">✕</span> Three snippets overlap on status registration, history and email triggers.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>A status change may write more than one history row or send more than one email.</p>
+        <div class="next-step"><b>Next step:</b> keep one status registry, remove duplicates and test each status change once.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge clean">Clean up</span>Important plugins need a safe upgrade</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> Auto-updates are frozen after a past fatal error.</li>
+          <li><span class="bad">✕</span> WooCommerce, Dokan and Elementor are behind current patched versions.</li>
+          <li><span class="bad">✕</span> PHP 8.4 support ends on 31 December 2026.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>Known security fixes are missing. An unplanned upgrade could also break the site.</p>
+        <div class="next-step"><b>Next step:</b> upgrade in staging first, run the full screen suite, then repeat in production with a rollback plan.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge clean">Clean up</span>Background jobs and old data need review</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> The site runs with Redis and scheduled jobs.</li>
+          <li><span class="bad">✕</span> There are overdue cron events, pending actions and thousands of stale claims.</li>
+          <li><span class="bad">✕</span> Large legacy and log tables remain.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>Old jobs can slow the site or hide real failures.</p>
+        <div class="next-step"><b>Next step:</b> identify which jobs matter, clear stale claims, remove expired transients and archive large tables before deletion.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="badge clean">Clean up</span>The browser shows many console errors</summary>
+      <div class="issue-body">
+        <span class="label">What we saw</span>
+        <ul>
+          <li><span class="ok">✓</span> Most screens render despite the messages.</li>
+          <li><span class="bad">✕</span> Fonts are blocked by an old production address.</li>
+          <li><span class="bad">✕</span> Some resources fail to load.</li>
+          <li><span class="bad">✕</span> Google sign-in and Facebook login show origin warnings.</li>
+          <li><span class="bad">✕</span> Duplicate script registration and a few JavaScript errors were seen.</li>
+        </ul>
+        <span class="label">Why it matters</span>
+        <p>Console noise makes real errors harder to find and can affect login or fonts.</p>
+        <div class="next-step"><b>Next step:</b> fix hardcoded font URLs, align login origins, remove duplicate registration and retest the console.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" id="scope">
+    <h2>What was not included</h2>
+    <ul>
+      <li>Generic WordPress core screens such as Posts, Media, Appearance and plugin installation were excluded.</li>
+      <li>Not every one of the roughly 25,000 product records was captured. All distinct templates and a representative product set were checked.</li>
+      <li>Live payment and KYC secret values were observed but intentionally not copied into any deliverable.</li>
+      <li>No code or database changes were made during the audit.</li>
+      <li>Earlier audit reports were left unchanged.</li>
+    </ul>
+    <p class="muted small">Evidence: 368 screenshots in <code>audit/screenshots-complete/</code>. Full technical detail is in <code>audit/01-understanding-complete.md</code> and <code>audit/02-remediation-complete.md</code>.</p>
+  </section>
+</div>
+
+<footer>MSME Outlet audit summary · Plain-English client view · 28 November 2026</footer>
+  </div>
+</section>
+<script>
+function setAll(open){
+  document.querySelectorAll('.msme-original-audit details').forEach(function(item){ item.open = open; });
+}
+window.addEventListener('beforeprint',function(){ setAll(true); });
+window.addEventListener('afterprint',function(){ setAll(false); });
+</script>

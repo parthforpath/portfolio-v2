@@ -1,0 +1,164 @@
+<section class="msme-original-wrap" id="full-document">
+  <div class="msme-original-proposal">
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Client proposal</p>
+    <h1>MSME Outlet: repair and stabilisation proposal</h1>
+    <p class="lede">A clear plan to close the urgent security gaps, make checkout work again, and leave the platform ready for a safer launch.</p>
+    <div class="meta">
+      <span>Prepared after the audit dated 28 November 2026</span>
+      <span>Based on 368 checked screens</span>
+      <span>Work starts after approval</span>
+      <span>Commercial figures to be confirmed</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="card" id="summary">
+    <h2>Why this work is needed</h2>
+    <p class="muted">The audit found a platform with many working parts, but with a few issues that stop sales and create real security risk.</p>
+    <div class="grid">
+      <div class="tile good">
+        <span class="tag">Already working</span>
+        <strong>Public pages, cart and account areas</strong>
+        <p>Browsing, cart, My Account, Dokan admin shell and most admin screens load.</p>
+      </div>
+      <div class="tile mid">
+        <span class="tag">Must be repaired</span>
+        <strong>Checkout and broken pages</strong>
+        <p>Customers cannot place an order. Two published pages return 404. Finance pages are blocked.</p>
+      </div>
+      <div class="tile after">
+        <span class="tag">Must be secured</span>
+        <strong>Four urgent risks</strong>
+        <p>Public login shortcut, wholesale user changes, order upload and customer details in links.</p>
+      </div>
+    </div>
+    <div class="note"><b>Our approach:</b> fix the risky items first, then repair the journeys that affect money and users, then upgrade safely and re-test the whole platform.</div>
+    <div class="tools">
+      <button type="button" class="primary" onclick="window.print()">Print / save as PDF</button>
+    </div>
+  </section>
+
+  <section class="card" id="options">
+    <h2>Choose a scope</h2>
+    <p class="muted">Three options are included so the client can decide how far to go now. Timelines are estimates from audit start to handover and can be adjusted to fit release dates.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>What is included</th>
+            <th>Main outcome</th>
+            <th>Estimate</th>
+            <th>Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A — Must-fix sprint</strong></td>
+            <td>Safety backup, four urgent security fixes, checkout and shipping repair, two broken pages.</td>
+            <td>Removes the highest risk and makes a test purchase possible again.</td>
+            <td>1–2 working weeks</td>
+            <td>To be confirmed</td>
+          </tr>
+          <tr>
+            <td><strong>B — Full stabilisation</strong> <span class="ok">✓ recommended</span></td>
+            <td>Everything in Option A, plus finance decision, vendor staff access, status snippet clean-up, safe plugin upgrades and console clean-up.</td>
+            <td>A stable launch candidate with a clear handover and re-test.</td>
+            <td>3–5 working weeks</td>
+            <td>To be confirmed</td>
+          </tr>
+          <tr>
+            <td><strong>C — Care plan</strong></td>
+            <td>Monthly monitoring, update window, health checks and agreed response time after Option A or B.</td>
+            <td>Keeps the platform from drifting back into the same problems.</td>
+            <td>Monthly</td>
+            <td>To be confirmed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>Before sending:</b> add the commercial figures, payment schedule and company details. No prices have been invented in this draft.</div>
+  </section>
+
+  <section class="card" id="plan">
+    <h2>How the work will run</h2>
+    <p class="muted">Each step has a visible result. We will not change production until the same change has been checked in staging.</p>
+    <div class="steps">
+      <div class="step"><strong>Safety first</strong>Full database and file backup. Create or confirm a staging copy. Keep auto-updates frozen until the controlled upgrade step.</div>
+      <div class="step"><strong>Close the urgent security gaps</strong>Block anonymous wholesale changes, remove or secure the custom login path, protect the order certificate upload, and remove customer name and email from redirect links.</div>
+      <div class="step"><strong>Restore the purchase journey</strong>Repair India state codes and shipping zones, fix the two broken page targets, and test cart-to-order again for guest and logged-in customers.</div>
+      <div class="step"><strong>Repair role journeys</strong>Decide whether finance is built or removed, confirm vendor staff permissions, fix the vendor store link, and combine duplicate order status logic.</div>
+      <div class="step"><strong>Upgrade and clean up safely</strong>Stage and test WooCommerce, Dokan and Elementor upgrades. Review cron debt, stale claims, large tables and browser console errors.</div>
+      <div class="step"><strong>Verify and hand over</strong>Re-run the full 368-screen role suite, confirm no new 403/404/login redirects, confirm checkout creates one order with correct emails, and provide a short handover note.</div>
+    </div>
+  </section>
+
+  <section class="card" id="included">
+    <h2>What the client receives</h2>
+    <ul>
+      <li><span class="ok">✓</span> Working fixes in staging, then production after approval.</li>
+      <li><span class="ok">✓</span> A short change note for each fix in plain English.</li>
+      <li><span class="ok">✓</span> Before-and-after screenshots for the repaired journeys.</li>
+      <li><span class="ok">✓</span> A verification report against the original 368-screen baseline.</li>
+      <li><span class="ok">✓</span> A list of any remaining decisions or accepted risks.</li>
+      <li><span class="ok">✓</span> No live payment or KYC secret values copied into reports or tickets.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="acceptance">
+    <h2>How we will know it is done</h2>
+    <ul>
+      <li><span class="ok">✓</span> Anonymous wholesale change requests are blocked.</li>
+      <li><span class="ok">✓</span> The custom login path is removed or protected, rate-limited and tested.</li>
+      <li><span class="ok">✓</span> Order certificate upload checks permission, file type and order ownership.</li>
+      <li><span class="ok">✓</span> Redirect links contain no plain customer name or email.</li>
+      <li><span class="ok">✓</span> A test order can be placed successfully with the agreed payment method.</li>
+      <li><span class="ok">✓</span> The “Undefined array key OR” admin warning is gone.</li>
+      <li><span class="ok">✓</span> Finance pages are either working by design or removed from the menu.</li>
+      <li><span class="ok">✓</span> Vendor staff see only the pages they are meant to see.</li>
+      <li><span class="ok">✓</span> The full role screenshot suite is re-run with no unexplained regressions.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="client">
+    <h2>What we need from the client</h2>
+    <ul>
+      <li>Access to the staging copy and production release window.</li>
+      <li>A named person to approve each production release.</li>
+      <li>A decision on whether finance should be kept and built, or removed.</li>
+      <li>A decision on the intended KYC rule for vendors.</li>
+      <li>Confirmation of the payment methods to test.</li>
+      <li>Confirmation of the production domain for redirect links.</li>
+      <li>Confirmation of any licence needed for government service forms.</li>
+    </ul>
+    <div class="note"><b>Important:</b> live payment and KYC secret values should be rotated as a separate security task. This proposal does not ask for those values in documents or chat.</div>
+  </section>
+
+  <section class="card" id="not-included">
+    <h2>Not included</h2>
+    <ul>
+      <li>New product features or visual redesign beyond fixing broken screens.</li>
+      <li>Writing or uploading new customer content.</li>
+      <li>Third-party plugin, theme or form-builder licence costs.</li>
+      <li>Server migration or hosting changes.</li>
+      <li>Legal advice or certification.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="next">
+    <h2>Next step</h2>
+    <p>Choose Option A or B, confirm the commercial figures, and approve a start date. We will then begin with the backup and staging safety check.</p>
+    <div class="links">
+      <a href="https://parthchopra.online/projects/msme/audit/01-understanding-client.html">Open the plain-English audit</a>
+      <a href="https://parthchopra.online/projects/msme/audit/">Open the audit summary page</a>
+      <a href="https://parthchopra.online/projects/msme/">Open the MSME project hub</a>
+    </div>
+  </section>
+</div>
+
+<footer>MSME Outlet remediation proposal · Draft for client review · Commercial figures to be confirmed</footer>
+  </div>
+</section>

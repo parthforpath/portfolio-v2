@@ -2,24 +2,31 @@
 {% set track_page = 'proposal' %}
 {% block title %}MSME Outlet — Proposal Review | Parth Chopra{% endblock %}
 {% block meta_description %}Private remediation proposal for MSME Outlet with scope options, phases and next steps.{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('msme_static', filename='assets/css/msme-proposal-doc.css') }}">
+{% endblock %}
 
 {% block content %}
 <section class="msme-page-hero msme-page-hero--proposal">
   <div class="msme-page-hero-inner">
     <a class="msme-back" href="{{ url_for('msme_hub') }}">← Back to overview</a>
-    <span class="msme-eyebrow">Deliverable 02</span>
-    <h1>Proposal and remediation plan</h1>
+    <span class="msme-eyebrow">Client proposal</span>
+    <h1>MSME Outlet: repair and stabilisation proposal</h1>
     <p>A practical path from the current issues to a safer, tested launch. Built around clear decisions, clear phases and a full re-check at the end.</p>
+    <div class="msme-hero-meta">
+      <span>Prepared after the audit dated <strong>28 November 2026</strong></span>
+      <span>Based on <strong>368</strong> checked screens</span>
+      <span>Work starts after approval</span>
+      <span>Commercial figures to be confirmed</span>
+    </div>
     <div class="msme-actions">
       <a class="msme-button msme-button--primary" href="{{ url_for('msme_proposal_pdf') }}">Download PDF</a>
-      <a class="msme-button msme-button--ghost" href="https://wa.me/917015615471?text=Hey%20Parth%2C%20I%20want%20to.%20Make%20some%20adjustment%20in%20the%20msme%20project%20." target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="msme-button msme-button--ghost" href="#full-document">Jump to full proposal</a>
     </div>
   </div>
 </section>
 
-<section class="msme-doc-frame-wrap">
-  <iframe class="msme-doc-frame" src="{{ url_for('msme_proposal_document', filename='01-proposal-client.html') }}" title="MSME Outlet remediation proposal" loading="lazy"></iframe>
-</section>
+{% include 'msme/proposal_document_partial.html' %}
 
 <section class="msme-cta-panel msme-cta-panel--compact">
   <div>
