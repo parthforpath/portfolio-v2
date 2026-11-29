@@ -40,7 +40,14 @@ MSME_DOCUMENTS = {
         '01-proposal-client.html': 'MSME-Outlet-Remediation-Proposal.html',
     },
 }
-MSME_TRACKABLE_PAGES = {'hub', 'audit', 'proposal', 'audit-document', 'proposal-document'}
+MSME_PDFS = {
+    'audit': ('msme-audit.pdf', 'MSME-Outlet-Audit-All-Sections-Expanded.pdf'),
+    'proposal': ('msme-proposal.pdf', 'MSME-Outlet-Remediation-Proposal.pdf'),
+}
+MSME_TRACKABLE_PAGES = {
+    'hub', 'audit', 'proposal', 'audit-document', 'proposal-document',
+    'audit-pdf', 'proposal-pdf',
+}
 
 
 def init_msme_views_db():
@@ -260,6 +267,28 @@ def serve_msme_document(folder, filename, page):
 @app.route('/projects/static/<path:filename>')
 def msme_static(filename):
     return send_from_directory(app.static_folder, filename)
+
+
+def serve_msme_pdf(document):
+    filename, download_name = MSME_PDFS[document]
+    record_msme_view(f'{document}-pdf', 'download', request.path)
+    return send_from_directory(
+        os.path.join(app.static_folder, 'assets', 'files'),
+        filename,
+        as_attachment=True,
+        download_name=download_name,
+        mimetype='application/pdf',
+    )
+
+
+@app.route('/projects/msme/audit/download-pdf/')
+def msme_audit_pdf():
+    return serve_msme_pdf('audit')
+
+
+@app.route('/projects/msme/proposal/download-pdf/')
+def msme_proposal_pdf():
+    return serve_msme_pdf('proposal')
 
 
 @app.route('/projects/msme/audit/<path:filename>')

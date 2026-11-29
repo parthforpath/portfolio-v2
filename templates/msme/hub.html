@@ -42,7 +42,7 @@
       </ul>
       <div class="msme-actions">
         <a class="msme-button msme-button--primary" href="{{ url_for('msme_audit') }}">Review audit</a>
-        <a class="msme-button msme-button--ghost" href="{{ url_for('msme_audit_document', filename='01-understanding-client.html', download=1) }}">Download HTML</a>
+        <a class="msme-button msme-button--ghost" href="{{ url_for('msme_audit_pdf') }}">Download PDF</a>
       </div>
     </article>
 
@@ -60,7 +60,7 @@
       </ul>
       <div class="msme-actions">
         <a class="msme-button msme-button--primary" href="{{ url_for('msme_proposal') }}">Review proposal</a>
-        <a class="msme-button msme-button--ghost" href="{{ url_for('msme_proposal_document', filename='01-proposal-client.html', download=1) }}">Download HTML</a>
+        <a class="msme-button msme-button--ghost" href="{{ url_for('msme_proposal_pdf') }}">Download PDF</a>
       </div>
     </article>
   </div>
@@ -105,6 +105,6 @@
     <h2>Tell me what you want adjusted.</h2>
     <p>Timeline changes, scope choices and commercial figures can be updated before the final proposal is sent.</p>
   </div>
-  <a class="msme-button msme-button--light" href="/contact/">Contact me</a>
+  <a class="msme-button msme-button--light" href="https://wa.me/917015615471?text=Hey%20Parth%2C%20I%20want%20to.%20Make%20some%20adjustment%20in%20the%20msme%20project%20." target="_blank" rel="noopener">Contact me on WhatsApp</a>
 </section>
 {% endblock %}

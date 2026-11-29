@@ -11,82 +11,14 @@
     <h1>Proposal and remediation plan</h1>
     <p>A practical path from the current issues to a safer, tested launch. Built around clear decisions, clear phases and a full re-check at the end.</p>
     <div class="msme-actions">
-      <a class="msme-button msme-button--primary" href="{{ url_for('msme_proposal_document', filename='01-proposal-client.html') }}" target="_blank" rel="noopener">Open full proposal</a>
-      <a class="msme-button msme-button--ghost" href="{{ url_for('msme_proposal_document', filename='01-proposal-client.html', download=1) }}">Download HTML</a>
+      <a class="msme-button msme-button--primary" href="{{ url_for('msme_proposal_pdf') }}">Download PDF</a>
+      <a class="msme-button msme-button--ghost" href="https://wa.me/917015615471?text=Hey%20Parth%2C%20I%20want%20to.%20Make%20some%20adjustment%20in%20the%20msme%20project%20." target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
   </div>
 </section>
 
-<section class="msme-section">
-  <div class="msme-section-head">
-    <div>
-      <span class="msme-kicker">Scope options</span>
-      <h2>Pick the level that fits</h2>
-    </div>
-    <p class="msme-section-lead">The full proposal explains each option in detail. Commercial figures are left for final confirmation.</p>
-  </div>
-  <div class="msme-options">
-    <article class="msme-option">
-      <span class="msme-option-label">Option A</span>
-      <h3>Must-fix sprint</h3>
-      <p>Security gaps, checkout and the two broken pages.</p>
-      <span class="msme-option-meta">1–2 working weeks · estimate</span>
-    </article>
-    <article class="msme-option msme-option--featured">
-      <span class="msme-option-label">Recommended</span>
-      <h3>Full stabilisation</h3>
-      <p>Everything in A, plus finance, vendor access, upgrades and clean-up.</p>
-      <span class="msme-option-meta">3–5 working weeks · estimate</span>
-    </article>
-    <article class="msme-option">
-      <span class="msme-option-label">Option C</span>
-      <h3>Care plan</h3>
-      <p>Monthly monitoring, update window and health checks after delivery.</p>
-      <span class="msme-option-meta">Monthly</span>
-    </article>
-  </div>
-</section>
-
-<section class="msme-section msme-section--soft">
-  <div class="msme-section-head">
-    <div>
-      <span class="msme-kicker">Delivery flow</span>
-      <h2>How the work runs</h2>
-    </div>
-    <p class="msme-section-lead">Each step has a visible result before the next one starts.</p>
-  </div>
-  <div class="msme-steps">
-    <div class="msme-step"><span class="msme-step-number">1</span><div><h3>Safety check</h3><p>Backup, staging confirmation and an agreed release window.</p></div></div>
-    <div class="msme-step"><span class="msme-step-number">2</span><div><h3>Urgent fixes</h3><p>Close the four security gaps before anything else.</p></div></div>
-    <div class="msme-step"><span class="msme-step-number">3</span><div><h3>Journey repairs</h3><p>Make checkout, finance and vendor flows work as intended.</p></div></div>
-    <div class="msme-step"><span class="msme-step-number">4</span><div><h3>Controlled upgrades</h3><p>Stage and test plugin upgrades before production.</p></div></div>
-    <div class="msme-step"><span class="msme-step-number">5</span><div><h3>Verify and hand over</h3><p>Re-run the 368-screen suite and share a short handover note.</p></div></div>
-  </div>
-</section>
-
-<section class="msme-section">
-  <div class="msme-split">
-    <article class="msme-finding-card">
-      <span class="msme-tag msme-tag--green">Included</span>
-      <h2>What you receive</h2>
-      <ul class="msme-check-list">
-        <li>Working fixes in staging, then production after approval.</li>
-        <li>Plain-English change notes.</li>
-        <li>Before-and-after screenshots for repaired journeys.</li>
-        <li>Verification report and any accepted risks.</li>
-      </ul>
-    </article>
-    <article class="msme-finding-card">
-      <span class="msme-tag msme-tag--amber">Decisions needed</span>
-      <h2>What we need from you</h2>
-      <ul class="msme-mini-list">
-        <li>Approve scope, timeline and release window.</li>
-        <li>Decide whether finance is kept or removed.</li>
-        <li>Confirm payment methods and production domain.</li>
-        <li>Nominate one approver for production changes.</li>
-      </ul>
-    </article>
-  </div>
+<section class="msme-doc-frame-wrap">
+  <iframe class="msme-doc-frame" src="{{ url_for('msme_proposal_document', filename='01-proposal-client.html') }}" title="MSME Outlet remediation proposal" loading="lazy"></iframe>
 </section>
 
 <section class="msme-cta-panel msme-cta-panel--compact">
