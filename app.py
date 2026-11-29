@@ -257,6 +257,11 @@ def serve_msme_document(folder, filename, page):
     )
 
 
+@app.route('/projects/static/<path:filename>')
+def msme_static(filename):
+    return send_from_directory(app.static_folder, filename)
+
+
 @app.route('/projects/msme/audit/<path:filename>')
 def msme_audit_document(filename):
     return serve_msme_document('audit', filename, 'audit-document')
