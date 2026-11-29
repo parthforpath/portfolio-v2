@@ -510,6 +510,21 @@ body.msme-body {
   overflow: hidden;
 }
 
+.msme-original-proposal .scope-grid {
+  align-items: start;
+  margin-top: 16px;
+}
+
+.msme-original-proposal .scope-grid ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.msme-original-proposal .scope-grid li {
+  margin-bottom: 6px;
+}
+
 .msme-stat-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

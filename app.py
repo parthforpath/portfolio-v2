@@ -35,6 +35,7 @@ app.secret_key = os.getenv('MSME_ADMIN_SECRET') or secrets.token_hex(32)
 MSME_DOCUMENTS = {
     'audit': {
         '01-understanding-client.html': 'MSME-Outlet-Audit-What-Works-And-What-Needs-Fixing.html',
+        '04-hour-estimates.md': 'MSME-Outlet-Task-Hour-Estimates.md',
     },
     'proposal': {
         '01-proposal-client.html': 'MSME-Outlet-Remediation-Proposal.html',
@@ -255,12 +256,13 @@ def serve_msme_document(folder, filename, page):
         abort(404)
     download = request.args.get('download') == '1'
     record_msme_view(page, 'download' if download else 'view', request.path)
+    mimetype = 'text/markdown' if filename.endswith('.md') else 'text/html'
     return send_from_directory(
         MSME_DOC_DIR,
         filename,
         as_attachment=download,
         download_name=MSME_DOCUMENTS[folder][filename],
-        mimetype='text/html',
+        mimetype=mimetype,
     )
 
 
