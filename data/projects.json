@@ -621,5 +621,483 @@
     "live_url": "",
     "github_url": "",
     "featured": true
+  },
+  {
+    "slug": "travel-momentos",
+    "title": "Travel Momentos",
+    "short_description": "A premium photography portfolio and print-on-demand ecommerce platform that allows visitors to explore breathtaking travel photography from around the world and purchase museum-quality framed prints directly online.",
+    "full_description": "Travel Momentos is a WordPress-based photography portfolio integrated with WooCommerce and Printify, enabling visitors to browse stunning travel photography and purchase framed prints through a fully automated print-on-demand workflow.",
+    "meta_description": "Explore Travel Momentos, a premium WordPress photography portfolio featuring travel galleries, WooCommerce, Printify integration, automated print fulfillment, custom framing options, and responsive ecommerce development.",
+    "thumbnail": "assets/img/projects/travel-momentos-thumbnail.webp",
+    "hero_image": "assets/img/projects/travel-momentos-thumbnail.webp",
+    "technologies": [
+      "WordPress",
+      "Ecommerce",
+      "Photography Portfolio"
+    ],
+    "features": [
+      "Photography Portfolio",
+      "Country-wise Photo Collections",
+      "High Resolution Image Gallery",
+      "WooCommerce Store",
+      "Print-on-Demand Integration",
+      "Printify Automation",
+      "Multiple Frame Styles",
+      "Multiple Print Sizes",
+      "Responsive Design",
+      "Secure Checkout",
+      "Automated Order Fulfillment",
+      "Mobile Optimized",
+      "SEO Friendly",
+      "Performance Optimized"
+    ],
+    "screenshots": [],
+    "live_url": "#",
+    "github_url": "",
+    "featured": false,
+    "category": "WordPress \u2022 Ecommerce \u2022 Photography Portfolio",
+    "tagline": "Premium photography portfolio with automated print-on-demand ecommerce powered by WordPress, WooCommerce, and Printify.",
+    "overview_paragraphs": [
+      "Travel Momentos was developed for a professional travel photographer who wanted a modern online platform to showcase photography captured across multiple countries while also monetizing those photographs through high-quality framed prints.",
+      "The website serves two purposes: showcase photography work professionally, and sell physical framed prints using an automated print-on-demand workflow.",
+      "The platform combines a visually immersive portfolio with a fully integrated ecommerce experience powered by WooCommerce and Printify."
+    ],
+    "problem_intro": "Professional photographers often struggle to showcase their work beautifully while simultaneously selling prints online.",
+    "problem_points": [
+      "Managing print production, inventory, shipping, and fulfillment manually is time-consuming and difficult to scale",
+      "Balancing visual portfolio presentation with functional ecommerce requirements",
+      "Handling multiple product variations (frame styles, print sizes) without creating a confusing shopping experience",
+      "Optimizing high-resolution photography for web performance while maintaining visual quality"
+    ],
+    "problem_outro": "The client required a solution that could automate the complete order fulfillment process while maintaining a premium browsing experience.",
+    "solution_intro": "Developed a WordPress-based photography portfolio integrated with WooCommerce and Printify that automates the entire order-to-delivery pipeline.",
+    "solution_points": [
+      "Browse stunning travel photography organized by destination",
+      "Filter collections by country or category",
+      "View high-resolution images in a premium gallery",
+      "Purchase framed prints with selectable dimensions and frame styles",
+      "Complete secure online payments",
+      "Automatically trigger Printify production upon order",
+      "Ship products directly to customers worldwide"
+    ],
+    "solution_outro": "No manual order processing is required after purchase \u2014 the entire fulfillment workflow is automated through the WooCommerce and Printify integration.",
+    "architecture": {
+      "title": "Ecommerce Automation Architecture",
+      "intro": "Travel Momentos uses a layered ecommerce architecture that connects the photography portfolio frontend with automated backend fulfillment systems.",
+      "components": [
+        "WordPress frontend for photography portfolio browsing, collection navigation, and visual storytelling",
+        "WooCommerce layer for product management, cart functionality, checkout workflows, and order processing",
+        "Printify integration for automated print production, quality control, and worldwide shipping fulfillment"
+      ],
+      "stages": [
+        {
+          "name": "Layer 1 \u2014 Photography Portfolio",
+          "description": "The visitor-facing experience presents curated travel photography organized into destination-based collections with responsive gallery layouts."
+        },
+        {
+          "name": "Layer 2 \u2014 Ecommerce Engine",
+          "description": "WooCommerce manages product catalogs, frame/size variations, cart operations, and secure checkout processing."
+        },
+        {
+          "name": "Layer 3 \u2014 Fulfillment Automation",
+          "description": "Printify receives orders automatically, handles print production, quality assurance, packaging, and direct-to-customer shipping."
+        }
+      ],
+      "outro": "This three-layer architecture enables a seamless experience from gallery browsing to print delivery without any manual intervention."
+    },
+    "extra_sections": [
+      {
+        "title": "Client Requirements",
+        "paragraphs": [
+          "The client wanted a website where visitors could browse, explore, and purchase travel photography as framed wall art with minimal friction."
+        ],
+        "points": [
+          "Browse travel photographs in a visually immersive gallery",
+          "Explore collections organized by country and destination",
+          "View images in a premium, high-resolution presentation",
+          "Purchase photographs as framed wall art",
+          "Select frame style and print size",
+          "Complete secure checkout",
+          "Receive worldwide delivery through Printify without manual intervention"
+        ],
+        "outro": "The solution needed to handle the entire lifecycle from browsing to delivery automatically."
+      },
+      {
+        "title": "Gallery Architecture",
+        "paragraphs": [
+          "Photographs are organized into dedicated destination-based collections, allowing visitors to explore curated sets of images from specific locations around the world."
+        ],
+        "points": [
+          "India",
+          "United States",
+          "United Kingdom",
+          "France",
+          "Paris",
+          "Europe",
+          "Nature",
+          "Architecture",
+          "Landscapes"
+        ],
+        "outro": "Each collection presents curated photographs in a clean portfolio layout, making it easy for visitors to discover photography that resonates with them."
+      },
+      {
+        "title": "Technical Implementation",
+        "paragraphs": [
+          "The project required comprehensive technical work spanning WordPress development, ecommerce configuration, and third-party integration."
+        ],
+        "points": [
+          "WordPress Development \u2014 Custom theme and template configuration",
+          "WooCommerce Configuration \u2014 Store setup, payment gateways, and tax settings",
+          "Printify Integration \u2014 API connection and product synchronization",
+          "Product Variation Management \u2014 Frame styles and print sizes as WooCommerce variations",
+          "Dynamic Frame Selection \u2014 Visual frame style picker on product pages",
+          "Dynamic Size Selection \u2014 Print dimension selector with pricing updates",
+          "Responsive Layout \u2014 Mobile-first design across all pages",
+          "Performance Optimization \u2014 Image compression, lazy loading, and caching",
+          "SEO Optimization \u2014 Structured data, meta tags, and sitemap configuration",
+          "Checkout Customization \u2014 Streamlined purchase flow",
+          "Order Automation \u2014 WooCommerce-to-Printify webhook integration"
+        ],
+        "outro": "Each technical component was carefully implemented to ensure reliability, performance, and seamless user experience."
+      }
+    ],
+    "workflow_steps": [
+      "Customer Browses Gallery",
+      "Select Photograph",
+      "Choose Frame Type",
+      "Choose Print Size",
+      "Add to Cart",
+      "Checkout",
+      "WooCommerce Order Created",
+      "Printify Receives Order Automatically",
+      "Print Production",
+      "Worldwide Shipping",
+      "Customer Receives Product"
+    ],
+    "technology_groups": {
+      "Frontend": [
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "CMS": [
+        "WordPress",
+        "Elementor"
+      ],
+      "Ecommerce": [
+        "WooCommerce"
+      ],
+      "Automation": [
+        "Printify"
+      ],
+      "Development": [
+        "PHP",
+        "Responsive Design"
+      ]
+    },
+    "challenges": [
+      {
+        "title": "Print-on-Demand Integration",
+        "description": "Ensuring WooCommerce products synchronized correctly with Printify while maintaining product variations across frame styles and print sizes."
+      },
+      {
+        "title": "Product Variations",
+        "description": "Managing multiple frame options and print sizes without creating a confusing shopping experience for customers."
+      },
+      {
+        "title": "Large Media Library",
+        "description": "Optimizing numerous high-resolution travel photographs for web delivery while maintaining fast page loading times."
+      },
+      {
+        "title": "Responsive Gallery",
+        "description": "Designing an image-heavy interface that works seamlessly across desktop, tablet, and mobile devices without layout issues."
+      }
+    ],
+    "outcomes": [
+      "Premium photography portfolio with immersive gallery experience",
+      "Fully automated print-on-demand workflow requiring no manual fulfillment",
+      "Scalable ecommerce infrastructure supporting unlimited product growth",
+      "Improved user experience across all devices",
+      "Mobile-friendly interface optimized for touch interactions",
+      "SEO-optimized pages for photography and ecommerce discoverability",
+      "Simplified content management through WordPress admin",
+      "Professional online presence aligned with photographer brand identity"
+    ],
+    "role": {
+      "intro": "I was responsible for the complete design, development, and deployment of the Travel Momentos platform.",
+      "points": [
+        "Complete WordPress development",
+        "WooCommerce implementation and configuration",
+        "Printify integration and automation setup",
+        "Product variation configuration",
+        "Theme customization using Elementor",
+        "Responsive frontend development",
+        "Performance optimization",
+        "SEO implementation",
+        "Testing across devices and browsers",
+        "Deployment and launch"
+      ]
+    },
+    "key_learnings": [
+      {
+        "title": "Automation Simplifies Operations",
+        "description": "Integrating print-on-demand automation eliminated manual fulfillment entirely, allowing the photographer to focus on creating content."
+      },
+      {
+        "title": "Product Variations Need Careful UX",
+        "description": "Multiple frame styles and sizes require intuitive selection interfaces to avoid overwhelming customers during purchase."
+      },
+      {
+        "title": "Image Optimization Is Critical",
+        "description": "Photography-heavy sites require aggressive optimization strategies to maintain both visual quality and fast page loading."
+      },
+      {
+        "title": "WordPress Can Power Premium Ecommerce",
+        "description": "With proper architecture and integration, WordPress and WooCommerce can deliver premium ecommerce experiences comparable to dedicated platforms."
+      }
+    ],
+    "screenshot_placeholders": [
+      "Hero Image",
+      "Homepage",
+      "Photography Gallery",
+      "Country Collection Page",
+      "Single Photograph Page",
+      "Frame Selection",
+      "Print Size Selection",
+      "Shopping Cart",
+      "Checkout",
+      "Mobile Version"
+    ],
+    "screenshot_captions": [],
+    "related_project_slugs": [
+      "crostyl",
+      "nursescript",
+      "the-marketing-freak",
+      "theblissfullbeginnings"
+    ],
+    "primary_cta": "View Case Study",
+    "secondary_cta": "Explore Architecture",
+    "cta": {
+      "title": "Interested in Building a Custom Ecommerce Platform?",
+      "description": "From portfolio websites to automated print-on-demand solutions, we build beautiful, scalable platforms designed for growth.",
+      "button": "Let\u2019s Build Something Together",
+      "url": "/contact/"
+    }
+  },
+  {
+    "slug": "maadgully-thrift-store",
+    "title": "Maadgully Thrift Store",
+    "short_description": "A modern WooCommerce-powered thrift fashion store designed to provide a seamless online shopping experience while enabling efficient inventory and order management through WordPress.",
+    "full_description": "Maadgully Thrift Store is an ecommerce platform developed for a thrift fashion brand that wanted to establish a strong online presence and simplify the process of selling curated pre-owned fashion products.",
+    "meta_title": "Maadgully Thrift Store | WooCommerce Ecommerce Website Case Study | Parth Chopra",
+    "meta_description": "Explore Maadgully Thrift Store, a WordPress WooCommerce ecommerce website built for a thrift fashion brand featuring responsive design, optimized performance, secure shopping, and an intuitive content management system.",
+    "keywords": [
+      "WooCommerce Website",
+      "WordPress Ecommerce",
+      "Thrift Store Website",
+      "Fashion Ecommerce Website",
+      "WordPress Developer",
+      "WooCommerce Developer",
+      "Ecommerce Portfolio",
+      "Responsive Ecommerce Website",
+      "Online Fashion Store",
+      "Ecommerce Case Study",
+      "WordPress Portfolio",
+      "Parth Chopra Portfolio"
+    ],
+    "thumbnail": "assets/img/projects/maadgully-thumbnail.webp",
+    "hero_image": "",
+    "hero_placeholders": [
+      "Hero Screenshot",
+      "Desktop Mockup",
+      "Mobile Mockup"
+    ],
+    "technologies": [
+      "WordPress",
+      "WooCommerce",
+      "PHP",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Elementor"
+    ],
+    "category": "WordPress • WooCommerce • Ecommerce",
+    "tagline": "A modern WooCommerce-powered thrift fashion store designed to provide a seamless online shopping experience.",
+    "overview_paragraphs": [
+      "Maadgully Thrift Store is an ecommerce platform developed for a thrift fashion brand that wanted to establish a strong online presence and simplify the process of selling curated pre-owned fashion products.",
+      "The goal was to create a clean, fast, and mobile-friendly shopping experience while allowing the business owner to manage products, orders, and content easily through WordPress.",
+      "The platform focuses on simplicity, usability, and performance while providing customers with an enjoyable shopping experience."
+    ],
+    "problem_intro": "Many small fashion brands struggle with outdated ecommerce websites that are difficult to manage and provide a poor shopping experience.",
+    "problem_points": [
+      "Difficulty managing product catalog and pre-owned inventory variations",
+      "Poor mobile responsiveness and slow page loading speeds",
+      "Lack of clean, trustworthy brand presentation",
+      "Inability to easily maintain product catalog without technical expertise"
+    ],
+    "problem_outro": "The client required a solution that would be easy to maintain, mobile responsive, SEO-friendly, and capable of supporting future business growth.",
+    "solution_intro": "Developed a custom WordPress ecommerce website powered by WooCommerce.",
+    "solution_points": [
+      "Browse available thrift products.",
+      "View detailed product information.",
+      "Add products to the cart.",
+      "Complete secure online purchases.",
+      "Receive order confirmations."
+    ],
+    "solution_outro": "On the administration side, WordPress provides an intuitive dashboard for managing products, orders, pages, and content without requiring technical expertise.",
+    "extra_sections": [
+      {
+        "title": "Business Objective",
+        "paragraphs": [
+          "The client wanted to achieve key commercial and operational goals:"
+        ],
+        "points": [
+          "Sell thrift fashion products online.",
+          "Create a modern and trustworthy brand identity.",
+          "Make inventory easy to manage.",
+          "Allow customers to browse products effortlessly.",
+          "Simplify online purchasing.",
+          "Build a scalable ecommerce platform."
+        ],
+        "outro": "Achieving these objectives established a sustainable digital model for the brand's pre-owned fashion collections."
+      },
+      {
+        "title": "Development Process",
+        "paragraphs": [
+          "The platform was engineered following a structured 11-step execution workflow."
+        ],
+        "points": [
+          "1. Requirement Analysis",
+          "2. UI Planning",
+          "3. WordPress Setup",
+          "4. WooCommerce Configuration",
+          "5. Frontend Development",
+          "6. Product Management Setup",
+          "7. Responsive Optimization",
+          "8. Performance Optimization",
+          "9. SEO Optimization",
+          "10. Testing",
+          "11. Deployment"
+        ],
+        "outro": "Every phase was validated to guarantee quality, performance, and operational reliability."
+      }
+    ],
+    "features": [
+      "WooCommerce Store",
+      "Product Catalog",
+      "Product Detail Pages",
+      "Shopping Cart",
+      "Secure Checkout",
+      "Customer Accounts",
+      "Order Management",
+      "Responsive Design",
+      "SEO Optimized",
+      "Fast Loading",
+      "Easy Product Management",
+      "WordPress CMS",
+      "Mobile Friendly",
+      "Modern User Interface"
+    ],
+    "workflow_steps": [
+      "Visitor",
+      "Browse Products",
+      "View Product Details",
+      "Add to Cart",
+      "Checkout",
+      "Order Confirmation",
+      "Admin Receives Order",
+      "Order Processing",
+      "Delivery"
+    ],
+    "technology_groups": {
+      "CMS": [
+        "WordPress"
+      ],
+      "Ecommerce": [
+        "WooCommerce"
+      ],
+      "Backend": [
+        "PHP"
+      ],
+      "Frontend": [
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "Page Builder": [
+        "Elementor"
+      ]
+    },
+    "challenges": [
+      {
+        "title": "Ecommerce User Experience",
+        "description": "Designing a shopping experience that feels clean and intuitive while keeping product discovery simple."
+      },
+      {
+        "title": "Performance",
+        "description": "Optimizing images, assets, and page loading to maintain a fast ecommerce experience."
+      },
+      {
+        "title": "Responsive Design",
+        "description": "Ensuring the shopping experience remained smooth across desktop, tablet, and mobile devices."
+      },
+      {
+        "title": "Content Management",
+        "description": "Creating a backend that allows the client to independently manage products, inventory, and website content with minimal technical knowledge."
+      }
+    ],
+    "outcomes": [
+      "Professional ecommerce presence",
+      "Improved shopping experience",
+      "Responsive across all devices",
+      "Easy inventory management",
+      "Simplified order management",
+      "SEO-ready website structure",
+      "Fast loading pages",
+      "Scalable WordPress architecture"
+    ],
+    "role": {
+      "intro": "I was responsible for:",
+      "points": [
+        "Complete WordPress development",
+        "WooCommerce implementation",
+        "Theme customization",
+        "Frontend development",
+        "Responsive design",
+        "Performance optimization",
+        "SEO implementation",
+        "Testing",
+        "Deployment"
+      ]
+    },
+    "screenshot_placeholders": [
+      "Homepage",
+      "Product Listing Page",
+      "Product Details Page",
+      "Shopping Cart",
+      "Checkout",
+      "About Page",
+      "Contact Page",
+      "Mobile View",
+      "WordPress Admin Dashboard"
+    ],
+    "screenshot_captions": [],
+    "related_project_slugs": [
+      "crostyl",
+      "travel-momentos",
+      "the-marketing-freak",
+      "theblissfullbeginnings"
+    ],
+    "primary_cta": "View Case Study",
+    "secondary_cta": "Explore Workflow",
+    "live_url": "#",
+    "github_url": "",
+    "featured": false,
+    "cta": {
+      "title": "Need a modern ecommerce website for your business?",
+      "description": "Whether you're launching a fashion brand, retail store, or online business, I can help you build a fast, scalable, and SEO-friendly ecommerce solution tailored to your goals.",
+      "button": "Contact Me",
+      "url": "/contact/"
+    }
   }
 ]

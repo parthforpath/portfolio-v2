@@ -1,0 +1,110 @@
+{% extends 'msme/base.html' %}
+{% set track_page = 'hub' %}
+{% block title %}MSME Outlet — Review Hub | Parth Chopra{% endblock %}
+{% block meta_description %}Private review hub for MSME Outlet audit findings and remediation proposal.{% endblock %}
+
+{% block content %}
+<section class="msme-hero">
+  <div class="msme-hero-glow"></div>
+  <div class="msme-hero-inner">
+    <div class="msme-eyebrow">Private client review</div>
+    <h1>MSME Outlet recovery, made clear.</h1>
+    <p>Two focused documents: what is working, what needs fixing, and the proposed path to get there. Everything is designed for a quick review on any device.</p>
+    <div class="msme-hero-meta">
+      <span><strong>368</strong> screens audited</span>
+      <span><strong>2</strong> deliverables</span>
+      <span><strong>3</strong> next steps</span>
+    </div>
+  </div>
+</section>
+
+<section class="msme-section">
+  <div class="msme-section-head">
+    <div>
+      <span class="msme-kicker">Open a document</span>
+      <h2>Choose what you want to review</h2>
+    </div>
+    <p class="msme-section-lead">Start with the audit if you want to understand the current state. Start with the proposal if you want to understand the work plan.</p>
+  </div>
+
+  <div class="msme-card-grid">
+    <article class="msme-deliverable msme-deliverable--audit">
+      <div class="msme-deliverable-top">
+        <span class="msme-number">01</span>
+        <span class="msme-tag msme-tag--red">Current state</span>
+      </div>
+      <h3>What works and what needs fixing</h3>
+      <p>A plain-English audit of the platform: the journeys that already work, the issues that block sales, and the risks that need urgent attention.</p>
+      <ul class="msme-mini-list">
+        <li>Checkout and shipping problems</li>
+        <li>Four urgent security gaps</li>
+        <li>Role-by-role findings from 368 screens</li>
+      </ul>
+      <div class="msme-actions">
+        <a class="msme-button msme-button--primary" href="{{ url_for('msme_audit') }}">Review audit</a>
+        <a class="msme-button msme-button--ghost" href="{{ url_for('msme_audit_document', filename='01-understanding-client.html', download=1) }}">Download HTML</a>
+      </div>
+    </article>
+
+    <article class="msme-deliverable msme-deliverable--proposal">
+      <div class="msme-deliverable-top">
+        <span class="msme-number">02</span>
+        <span class="msme-tag msme-tag--green">Proposed plan</span>
+      </div>
+      <h3>Proposal and remediation plan</h3>
+      <p>A practical delivery plan with options, phases, acceptance checks and the decisions needed from the client before work begins.</p>
+      <ul class="msme-mini-list">
+        <li>Three scope options</li>
+        <li>Clear next steps and approvals</li>
+        <li>Verification and handover checklist</li>
+      </ul>
+      <div class="msme-actions">
+        <a class="msme-button msme-button--primary" href="{{ url_for('msme_proposal') }}">Review proposal</a>
+        <a class="msme-button msme-button--ghost" href="{{ url_for('msme_proposal_document', filename='01-proposal-client.html', download=1) }}">Download HTML</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="msme-section msme-section--soft">
+  <div class="msme-section-head">
+    <div>
+      <span class="msme-kicker">How to move forward</span>
+      <h2>Three simple next steps</h2>
+    </div>
+    <p class="msme-section-lead">No technical knowledge needed. Review, decide, then approve.</p>
+  </div>
+  <div class="msme-steps">
+    <div class="msme-step">
+      <span class="msme-step-number">1</span>
+      <div>
+        <h3>Read the two documents</h3>
+        <p>Open the audit and proposal on your phone or laptop. Each one has a download button and a clean mobile layout.</p>
+      </div>
+    </div>
+    <div class="msme-step">
+      <span class="msme-step-number">2</span>
+      <div>
+        <h3>Confirm the decisions</h3>
+        <p>Agree the scope, payment method to test, finance decision, and any timeline changes before kick-off.</p>
+      </div>
+    </div>
+    <div class="msme-step">
+      <span class="msme-step-number">3</span>
+      <div>
+        <h3>Approve and schedule</h3>
+        <p>Once approved, work starts with backup and staging safety checks, then moves through the fixes in order.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="msme-cta-panel">
+  <div>
+    <span class="msme-kicker">Need to discuss a change?</span>
+    <h2>Tell me what you want adjusted.</h2>
+    <p>Timeline changes, scope choices and commercial figures can be updated before the final proposal is sent.</p>
+  </div>
+  <a class="msme-button msme-button--light" href="/contact/">Contact me</a>
+</section>
+{% endblock %}

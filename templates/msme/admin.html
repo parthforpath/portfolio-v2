@@ -1,0 +1,77 @@
+{% extends 'msme/base.html' %}
+{% block title %}MSME Outlet — View Log | Parth Chopra{% endblock %}
+{% block meta_description %}Private view log for MSME Outlet deliverables.{% endblock %}
+
+{% block content %}
+<section class="msme-page-hero msme-page-hero--admin">
+  <div class="msme-page-hero-inner">
+    <a class="msme-back" href="{{ url_for('msme_hub') }}">← Back to overview</a>
+    <span class="msme-eyebrow">Private dashboard</span>
+    <h1>Deliverable view log</h1>
+    <p>Recorded page opens and downloads, with IP, browser, platform and device type.</p>
+    <div class="msme-actions">
+      <a class="msme-button msme-button--primary" href="{{ url_for('msme_admin_export') }}">Download CSV</a>
+      <a class="msme-button msme-button--ghost" href="{{ url_for('msme_admin', logout=1) }}">Lock dashboard</a>
+    </div>
+  </div>
+</section>
+
+<section class="msme-section">
+  <div class="msme-stat-row">
+    <div class="msme-stat"><strong>{{ stats.total }}</strong><span>total events</span></div>
+    <div class="msme-stat"><strong>{{ stats.unique_ips }}</strong><span>unique IPs</span></div>
+    <div class="msme-stat"><strong>{{ stats.last_24h }}</strong><span>last 24 hours</span></div>
+  </div>
+  <div class="msme-note">This log starts when the deployed app starts. If the hosting platform uses an ephemeral filesystem, records reset after a redeploy or restart.</div>
+</section>
+
+<section class="msme-section">
+  <div class="msme-breakdown-grid">
+    {% for title, rows in [('Pages', stats.by_page), ('Events', stats.by_event), ('Browsers', stats.by_browser), ('Devices', stats.by_device), ('Platforms', stats.by_platform)] %}
+    <article class="msme-breakdown">
+      <h2>{{ title }}</h2>
+      {% if rows %}
+      <ul>
+        {% for row in rows %}
+        <li><span>{{ row.label }}</span><strong>{{ row.total }}</strong></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="muted">No records yet.</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="msme-section">
+  <div class="msme-section-head">
+    <div>
+      <span class="msme-kicker">Most recent</span>
+      <h2>Activity</h2>
+    </div>
+    <p class="msme-section-lead">Showing the latest 100 events.</p>
+  </div>
+  <div class="msme-table-wrap">
+    <table class="msme-table">
+      <thead>
+        <tr><th>Time (UTC)</th><th>Page</th><th>Event</th><th>IP</th><th>Browser</th><th>Device</th><th>Platform</th><th>Referrer</th></tr>
+      </thead>
+      <tbody>
+        {% for row in stats.recent %}
+        <tr>
+          <td>{{ row.created_at[:19] }}</td>
+          <td>{{ row.page }}</td>
+          <td>{{ row.event_type }}</td>
+          <td>{{ row.ip }}</td>
+          <td>{{ row.browser }}</td>
+          <td>{{ row.device }}</td>
+          <td>{{ row.platform }}</td>
+          <td>{{ row.referrer or '—' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8">No activity recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

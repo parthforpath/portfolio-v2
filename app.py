@@ -1,6 +1,11 @@
-from flask import Flask, render_template, request, abort
+from flask import Flask, render_template, request, abort, send_from_directory, session, redirect, url_for, Response
+import csv
+import io
 import json
+import secrets
 import smtplib
+import sqlite3
+from datetime import datetime, timedelta, timezone
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 import os
@@ -21,6 +26,144 @@ load_dotenv()
 
 app = Flask(__name__)
 DATA_FILE = 'form_submissions.json'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MSME_DOC_DIR = os.path.join(BASE_DIR, 'audit')
+MSME_DB_PATH = os.path.join(BASE_DIR, 'data', 'msme_views.db')
+MSME_ADMIN_TOKEN = os.getenv('MSME_ADMIN_TOKEN')
+app.secret_key = os.getenv('MSME_ADMIN_SECRET') or secrets.token_hex(32)
+
+MSME_DOCUMENTS = {
+    'audit': {
+        '01-understanding-client.html': 'MSME-Outlet-Audit-What-Works-And-What-Needs-Fixing.html',
+    },
+    'proposal': {
+        '01-proposal-client.html': 'MSME-Outlet-Remediation-Proposal.html',
+    },
+}
+MSME_TRACKABLE_PAGES = {'hub', 'audit', 'proposal', 'audit-document', 'proposal-document'}
+
+
+def init_msme_views_db():
+    os.makedirs(os.path.dirname(MSME_DB_PATH), exist_ok=True)
+    conn = sqlite3.connect(MSME_DB_PATH)
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS msme_views (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT NOT NULL,
+            page TEXT NOT NULL,
+            event_type TEXT NOT NULL,
+            path TEXT NOT NULL,
+            ip TEXT NOT NULL,
+            browser TEXT NOT NULL,
+            platform TEXT NOT NULL,
+            device TEXT NOT NULL,
+            user_agent TEXT NOT NULL,
+            referrer TEXT NOT NULL
+        )
+    ''')
+    conn.commit()
+    conn.close()
+
+
+def client_ip():
+    forwarded = request.headers.get('X-Forwarded-For', '')
+    if forwarded:
+        return forwarded.split(',')[0].strip()
+    return request.headers.get('X-Real-IP') or request.remote_addr or 'unknown'
+
+
+def parse_user_agent(user_agent):
+    ua = (user_agent or '').lower()
+    browser = 'Unknown'
+    if 'edg/' in ua or 'edga/' in ua:
+        browser = 'Edge'
+    elif 'opr/' in ua or 'opera' in ua:
+        browser = 'Opera'
+    elif 'firefox/' in ua:
+        browser = 'Firefox'
+    elif 'chrome/' in ua or 'crios/' in ua:
+        browser = 'Chrome'
+    elif 'safari/' in ua:
+        browser = 'Safari'
+
+    platform = 'Unknown'
+    if 'iphone' in ua or 'ipad' in ua or 'ipod' in ua:
+        platform = 'iOS'
+    elif 'android' in ua:
+        platform = 'Android'
+    elif 'windows' in ua:
+        platform = 'Windows'
+    elif 'mac os x' in ua or 'macintosh' in ua:
+        platform = 'macOS'
+    elif 'linux' in ua:
+        platform = 'Linux'
+
+    device = 'Desktop'
+    if 'ipad' in ua or 'tablet' in ua:
+        device = 'Tablet'
+    elif 'iphone' in ua or 'ipod' in ua or 'android' in ua or 'mobile' in ua:
+        device = 'Mobile'
+    return browser, platform, device
+
+
+def record_msme_view(page, event_type='view', path=None):
+    if page not in MSME_TRACKABLE_PAGES:
+        return
+    user_agent = request.headers.get('User-Agent', '')
+    browser, platform, device = parse_user_agent(user_agent)
+    conn = sqlite3.connect(MSME_DB_PATH)
+    conn.execute(
+        '''INSERT INTO msme_views
+           (created_at, page, event_type, path, ip, browser, platform, device, user_agent, referrer)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
+        (
+            datetime.now(timezone.utc).isoformat(),
+            page,
+            event_type,
+            path or request.path,
+            client_ip(),
+            browser,
+            platform,
+            device,
+            user_agent,
+            request.headers.get('Referer', '') or request.referrer or '',
+        ),
+    )
+    conn.commit()
+    conn.close()
+
+
+def msme_admin_authorized():
+    return bool(MSME_ADMIN_TOKEN) and session.get('msme_admin') is True
+
+
+def msme_stats():
+    conn = sqlite3.connect(MSME_DB_PATH)
+    conn.row_factory = sqlite3.Row
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
+
+    def group_counts(column):
+        rows = conn.execute(
+            f'SELECT {column} AS label, COUNT(*) AS total FROM msme_views GROUP BY {column} ORDER BY total DESC, label ASC'
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+    stats = {
+        'total': conn.execute('SELECT COUNT(*) FROM msme_views').fetchone()[0],
+        'unique_ips': conn.execute('SELECT COUNT(DISTINCT ip) FROM msme_views').fetchone()[0],
+        'last_24h': conn.execute('SELECT COUNT(*) FROM msme_views WHERE created_at >= ?', (cutoff,)).fetchone()[0],
+        'by_page': group_counts('page'),
+        'by_event': group_counts('event_type'),
+        'by_browser': group_counts('browser'),
+        'by_device': group_counts('device'),
+        'by_platform': group_counts('platform'),
+        'recent': [dict(row) for row in conn.execute('SELECT * FROM msme_views ORDER BY id DESC LIMIT 100').fetchall()],
+    }
+    conn.close()
+    return stats
+
+
+init_msme_views_db()
 
 
 @app.route('/')
@@ -53,7 +196,8 @@ def project_detail(slug):
     project = load_project_by_slug(slug)
     if not project:
         abort(404)
-    return render_template('portfolio-single.html', current_page='work', project=project)
+    all_projects = load_projects()
+    return render_template('portfolio-single.html', current_page='work', project=project, all_projects=all_projects)
 
 
 @app.route('/blogs/')
@@ -67,6 +211,113 @@ def blog_detail(slug):
     if not blog:
         abort(404)
     return render_template('blog-single.html', current_page='blogs', blog=blog)
+
+
+@app.after_request
+def msme_noindex_headers(response):
+    if request.path.startswith('/projects/msme/'):
+        response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive, nosnippet'
+    return response
+
+
+@app.route('/robots.txt')
+def robots_txt():
+    return Response('User-agent: *\nDisallow: /projects/msme/\n', mimetype='text/plain')
+
+
+@app.route('/projects/msme/')
+def msme_hub():
+    record_msme_view('hub', 'view', request.path)
+    return render_template('msme/hub.html', current_page='work')
+
+
+@app.route('/projects/msme/audit/')
+def msme_audit():
+    record_msme_view('audit', 'view', request.path)
+    return render_template('msme/audit.html', current_page='work')
+
+
+@app.route('/projects/msme/proposal/')
+def msme_proposal():
+    record_msme_view('proposal', 'view', request.path)
+    return render_template('msme/proposal.html', current_page='work')
+
+
+def serve_msme_document(folder, filename, page):
+    if filename not in MSME_DOCUMENTS.get(folder, {}):
+        abort(404)
+    download = request.args.get('download') == '1'
+    record_msme_view(page, 'download' if download else 'view', request.path)
+    return send_from_directory(
+        MSME_DOC_DIR,
+        filename,
+        as_attachment=download,
+        download_name=MSME_DOCUMENTS[folder][filename],
+        mimetype='text/html',
+    )
+
+
+@app.route('/projects/msme/audit/<path:filename>')
+def msme_audit_document(filename):
+    return serve_msme_document('audit', filename, 'audit-document')
+
+
+@app.route('/projects/msme/proposal/<path:filename>')
+def msme_proposal_document(filename):
+    return serve_msme_document('proposal', filename, 'proposal-document')
+
+
+@app.route('/projects/msme/track', methods=['POST'])
+def msme_track():
+    payload = request.get_json(silent=True) or {}
+    page = payload.get('page')
+    if page not in {'hub', 'audit', 'proposal'}:
+        return '', 204
+    record_msme_view(page, payload.get('event_type', 'view'), payload.get('path') or request.referrer or request.path)
+    return '', 204
+
+
+@app.route('/projects/msme/admin/', methods=['GET', 'POST'])
+def msme_admin():
+    error = None
+    if request.method == 'POST':
+        token = request.form.get('token', '')
+        if MSME_ADMIN_TOKEN and secrets.compare_digest(token, MSME_ADMIN_TOKEN):
+            session['msme_admin'] = True
+            return redirect(url_for('msme_admin'))
+        error = 'That access code is not correct.'
+    if request.args.get('logout') == '1':
+        session.pop('msme_admin', None)
+        return redirect(url_for('msme_admin'))
+
+    if not msme_admin_authorized():
+        return render_template(
+            'msme/admin_login.html',
+            error=error,
+            token_configured=bool(MSME_ADMIN_TOKEN),
+        )
+    return render_template('msme/admin.html', stats=msme_stats())
+
+
+@app.route('/projects/msme/admin/export/')
+def msme_admin_export():
+    if not msme_admin_authorized():
+        abort(403)
+    conn = sqlite3.connect(MSME_DB_PATH)
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute('SELECT * FROM msme_views ORDER BY id DESC').fetchall()
+    conn.close()
+
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(['id', 'created_at', 'page', 'event_type', 'path', 'ip', 'browser', 'platform', 'device', 'referrer', 'user_agent'])
+    for row in rows:
+        writer.writerow([row[key] for key in ('id', 'created_at', 'page', 'event_type', 'path', 'ip', 'browser', 'platform', 'device', 'referrer', 'user_agent')])
+    return Response(
+        output.getvalue(),
+        mimetype='text/csv',
+        headers={'Content-Disposition': 'attachment; filename=msme-portfolio-views.csv'},
+    )
 
 
 @app.route('/submit-form', methods=['POST'])

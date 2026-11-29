@@ -8,6 +8,7 @@
   <title>{% block title %}Portfolio - Parth Chopra{% endblock %}</title>
   <link rel="icon" href="{{ url_for('static', filename='assets/img/favicon.png') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/style.css') }}">
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
 <div id="magic-cursor">

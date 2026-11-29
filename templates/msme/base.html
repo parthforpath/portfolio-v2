@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="{% block meta_description %}Private project deliverables for MSME Outlet.{% endblock %}">
+  <title>{% block title %}MSME Outlet | Parth Chopra{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='assets/img/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/msme.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="msme-body">
+  <div class="msme-shell">
+    <header class="msme-topbar">
+      <a class="msme-brand" href="{{ url_for('msme_hub') }}">
+        <span class="msme-brand-mark">PC</span>
+        <span class="msme-brand-copy"><strong>Parth Chopra</strong><span>Project deliverables</span></span>
+      </a>
+      <nav class="msme-nav" aria-label="MSME deliverables">
+        <a href="{{ url_for('msme_hub') }}" {% if request.path == '/projects/msme/' %}aria-current="page"{% endif %}>Overview</a>
+        <a href="{{ url_for('msme_audit') }}" {% if request.path.startswith('/projects/msme/audit') %}aria-current="page"{% endif %}>Audit</a>
+        <a href="{{ url_for('msme_proposal') }}" {% if request.path.startswith('/projects/msme/proposal') %}aria-current="page"{% endif %}>Proposal</a>
+      </nav>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="msme-footer">
+      <span>MSME Outlet recovery project</span>
+      <span>Private review links · Not indexed by search engines</span>
+    </footer>
+  </div>
+
+  {% if track_page %}
+  <script>
+  (function () {
+    var payload = JSON.stringify({ page: {{ track_page|tojson }}, path: window.location.pathname, event_type: 'view' });
+    var endpoint = '/projects/msme/track';
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(endpoint, new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch(endpoint, {
+        method: 'POST',
+        body: payload,
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true
+      });
+    }
+  })();
+  </script>
+  {% endif %}
+</body>
+</html>

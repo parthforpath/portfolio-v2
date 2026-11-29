@@ -1,0 +1,80 @@
+{% extends 'msme/base.html' %}
+{% set track_page = 'audit' %}
+{% block title %}MSME Outlet — Audit Review | Parth Chopra{% endblock %}
+{% block meta_description %}Plain-English MSME Outlet audit: what works, what needs fixing, and what was checked.{% endblock %}
+
+{% block content %}
+<section class="msme-page-hero msme-page-hero--audit">
+  <div class="msme-page-hero-inner">
+    <a class="msme-back" href="{{ url_for('msme_hub') }}">← Back to overview</a>
+    <span class="msme-eyebrow">Deliverable 01</span>
+    <h1>What works and what needs fixing</h1>
+    <p>A clear view of the current MSME Outlet platform, based on a full code/configuration review and role-by-role browser testing.</p>
+    <div class="msme-actions">
+      <a class="msme-button msme-button--primary" href="{{ url_for('msme_audit_document', filename='01-understanding-client.html') }}" target="_blank" rel="noopener">Open full audit</a>
+      <a class="msme-button msme-button--ghost" href="{{ url_for('msme_audit_document', filename='01-understanding-client.html', download=1) }}">Download HTML</a>
+    </div>
+  </div>
+</section>
+
+<section class="msme-section">
+  <div class="msme-stat-row">
+    <div class="msme-stat"><strong>368</strong><span>screens checked</span></div>
+    <div class="msme-stat"><strong>7</strong><span>user roles covered</span></div>
+    <div class="msme-stat"><strong>4</strong><span>urgent risks found</span></div>
+    <div class="msme-stat"><strong>1</strong><span>blocked checkout</span></div>
+  </div>
+</section>
+
+<section class="msme-section">
+  <div class="msme-split">
+    <article class="msme-finding-card msme-finding-card--good">
+      <span class="msme-tag msme-tag--green">Working</span>
+      <h2>What already works</h2>
+      <p>These parts can be kept and built on:</p>
+      <ul class="msme-check-list">
+        <li>Public pages, cart and My Account areas load.</li>
+        <li>Dokan vendor admin shell is reachable.</li>
+        <li>Most WordPress admin screens respond normally.</li>
+        <li>Core content and product browsing are in place.</li>
+      </ul>
+    </article>
+
+    <article class="msme-finding-card msme-finding-card--bad">
+      <span class="msme-tag msme-tag--red">Needs fixing</span>
+      <h2>What is blocking launch</h2>
+      <p>These need attention before a confident relaunch:</p>
+      <ul class="msme-cross-list">
+        <li>Checkout returns no shipping method, so orders cannot be placed.</li>
+        <li>Custom login shortcut can bypass normal protection.</li>
+        <li>Wholesale registration can create users without proper permission.</li>
+        <li>Customer name and email appear in redirect links.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="msme-section msme-section--soft">
+  <div class="msme-section-head">
+    <div>
+      <span class="msme-kicker">Inside the full document</span>
+      <h2>What you will see</h2>
+    </div>
+    <p class="msme-section-lead">The full audit keeps the detail out of the way until you need it.</p>
+  </div>
+  <div class="msme-feature-grid">
+    <div class="msme-feature"><span class="msme-feature-icon">01</span><h3>User journey table</h3><p>Every key screen mapped to the frontend and backend behaviour.</p></div>
+    <div class="msme-feature"><span class="msme-feature-icon">02</span><h3>Collapsible issues</h3><p>Open only the findings you want, without scrolling through noise.</p></div>
+    <div class="msme-feature"><span class="msme-feature-icon">03</span><h3>Clear status icons</h3><p>Working, not working and decision-required items are easy to spot.</p></div>
+  </div>
+</section>
+
+<section class="msme-cta-panel msme-cta-panel--compact">
+  <div>
+    <span class="msme-kicker">Next document</span>
+    <h2>Ready for the proposed plan?</h2>
+    <p>See the phases, options and approvals in the proposal.</p>
+  </div>
+  <a class="msme-button msme-button--light" href="{{ url_for('msme_proposal') }}">View proposal</a>
+</section>
+{% endblock %}

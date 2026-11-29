@@ -1,0 +1,32 @@
+{% extends 'msme/base.html' %}
+{% block title %}MSME Outlet — View Access | Parth Chopra{% endblock %}
+{% block meta_description %}Private view log access for MSME Outlet deliverables.{% endblock %}
+
+{% block content %}
+<section class="msme-page-hero msme-page-hero--admin">
+  <div class="msme-page-hero-inner">
+    <a class="msme-back" href="{{ url_for('msme_hub') }}">← Back to overview</a>
+    <span class="msme-eyebrow">Private access</span>
+    <h1>Deliverable view log</h1>
+    <p>Enter the access code to see who opened the audit and proposal pages, with device and browser details.</p>
+  </div>
+</section>
+
+<section class="msme-section">
+  <div class="msme-login-card">
+    {% if error %}
+    <div class="msme-alert">{{ error }}</div>
+    {% endif %}
+    {% if not token_configured %}
+    <div class="msme-alert msme-alert--warn">Admin access is not enabled yet. Set the <code>MSME_ADMIN_TOKEN</code> environment variable on the deployed app, then redeploy.</div>
+    {% endif %}
+    <form method="post" action="{{ url_for('msme_admin') }}">
+      <label for="token">Access code</label>
+      <div class="msme-login-row">
+        <input id="token" name="token" type="password" autocomplete="current-password" required>
+        <button class="msme-button msme-button--primary" type="submit">Unlock</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

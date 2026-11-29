@@ -1,2 +1,7 @@
 .env
 venv/
+__pycache__/
+utils/__pycache__/
+form_submissions.json
+data/msme_views.db
+data/msme_views.db-*
