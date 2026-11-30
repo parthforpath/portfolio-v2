@@ -25,10 +25,14 @@ logging.basicConfig(level=logging.DEBUG)
 load_dotenv()
 
 app = Flask(__name__)
-DATA_FILE = 'form_submissions.json'
+DATA_FILE = os.getenv('FORM_SUBMISSIONS_FILE') or (
+    '/tmp/form_submissions.json' if os.getenv('VERCEL') else 'form_submissions.json'
+)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MSME_DOC_DIR = os.path.join(BASE_DIR, 'audit')
-MSME_DB_PATH = os.path.join(BASE_DIR, 'data', 'msme_views.db')
+MSME_DB_PATH = os.getenv('MSME_DB_PATH') or (
+    '/tmp/msme_views.db' if os.getenv('VERCEL') else os.path.join(BASE_DIR, 'data', 'msme_views.db')
+)
 MSME_ADMIN_TOKEN = os.getenv('MSME_ADMIN_TOKEN')
 app.secret_key = os.getenv('MSME_ADMIN_SECRET') or secrets.token_hex(32)
 
@@ -52,9 +56,11 @@ MSME_TRACKABLE_PAGES = {
 
 
 def init_msme_views_db():
-    os.makedirs(os.path.dirname(MSME_DB_PATH), exist_ok=True)
-    conn = sqlite3.connect(MSME_DB_PATH)
-    conn.execute('''
+    global MSME_DB_PATH
+    candidates = [MSME_DB_PATH]
+    if MSME_DB_PATH != '/tmp/msme_views.db':
+        candidates.append('/tmp/msme_views.db')
+    schema = '''
         CREATE TABLE IF NOT EXISTS msme_views (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             created_at TEXT NOT NULL,
@@ -68,9 +74,22 @@ def init_msme_views_db():
             user_agent TEXT NOT NULL,
             referrer TEXT NOT NULL
         )
-    ''')
-    conn.commit()
-    conn.close()
+    '''
+    for db_path in candidates:
+        conn = None
+        try:
+            os.makedirs(os.path.dirname(db_path), exist_ok=True)
+            conn = sqlite3.connect(db_path)
+            conn.execute(schema)
+            conn.commit()
+            MSME_DB_PATH = db_path
+            return
+        except (OSError, sqlite3.OperationalError):
+            continue
+        finally:
+            if conn is not None:
+                conn.close()
+    raise RuntimeError('Unable to initialise MSME views database')
 
 
 def client_ip():
