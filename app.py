@@ -46,8 +46,8 @@ MSME_DOCUMENTS = {
     },
 }
 MSME_PDFS = {
-    'audit': ('msme-audit.pdf', 'MSME-Outlet-Audit-All-Sections-Expanded.pdf'),
-    'proposal': ('msme-proposal.pdf', 'MSME-Outlet-Remediation-Proposal.pdf'),
+    'audit': ('msme-audit-2026-11-30.pdf', 'MSME-Outlet-Audit-All-Sections-Expanded.pdf'),
+    'proposal': ('msme-proposal-2026-11-30.pdf', 'MSME-Outlet-Remediation-Proposal.pdf'),
 }
 MSME_TRACKABLE_PAGES = {
     'hub', 'audit', 'proposal', 'audit-document', 'proposal-document',
