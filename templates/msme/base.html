@@ -13,14 +13,15 @@
 <body class="msme-body">
   <div class="msme-shell">
     <header class="msme-topbar">
-      <a class="msme-brand" href="{{ url_for('msme_hub') }}">
+      <a class="msme-brand" href="{{ url_for('msme_hub') }}" rel="nofollow">
         <span class="msme-brand-mark">PC</span>
         <span class="msme-brand-copy"><strong>Parth Chopra</strong><span>Project deliverables</span></span>
       </a>
       <nav class="msme-nav" aria-label="MSME deliverables">
-        <a href="{{ url_for('msme_hub') }}" {% if request.path == '/projects/msme/' %}aria-current="page"{% endif %}>Overview</a>
-        <a href="{{ url_for('msme_audit') }}" {% if request.path.startswith('/projects/msme/audit') %}aria-current="page"{% endif %}>Audit</a>
-        <a href="{{ url_for('msme_proposal') }}" {% if request.path.startswith('/projects/msme/proposal') %}aria-current="page"{% endif %}>Proposal</a>
+        <a href="{{ url_for('msme_hub') }}" rel="nofollow" {% if request.path == '/projects/msme/' %}aria-current="page"{% endif %}>Timeline</a>
+        <a href="{{ url_for('msme_audit') }}" rel="nofollow" {% if request.path.startswith('/projects/msme/audit') %}aria-current="page"{% endif %}>Audit</a>
+        <a href="{{ url_for('msme_proposal') }}" rel="nofollow" {% if request.path.startswith('/projects/msme/proposal') %}aria-current="page"{% endif %}>Proposal</a>
+        <a href="{{ url_for('msme_qa') }}" rel="nofollow" {% if request.path.startswith('/projects/msme/qa') %}aria-current="page"{% endif %}>Dashboard QA</a>
       </nav>
     </header>
 

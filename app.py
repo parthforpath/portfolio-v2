@@ -44,13 +44,16 @@ MSME_DOCUMENTS = {
     'proposal': {
         '01-proposal-client.html': 'MSME-Outlet-Remediation-Proposal.html',
     },
+    'qa': {
+        'MSME-Outlet-Dashboard-UI-Test-Report.html': 'MSME-Outlet-Dashboard-UI-Test-Report.html',
+    },
 }
 MSME_PDFS = {
     'audit': ('msme-audit-2026-11-30.pdf', 'MSME-Outlet-Audit-All-Sections-Expanded.pdf'),
     'proposal': ('msme-proposal-2026-11-30.pdf', 'MSME-Outlet-Remediation-Proposal.pdf'),
 }
 MSME_TRACKABLE_PAGES = {
-    'hub', 'audit', 'proposal', 'audit-document', 'proposal-document',
+    'hub', 'audit', 'proposal', 'qa', 'audit-document', 'proposal-document',
     'audit-pdf', 'proposal-pdf',
 }
 
@@ -218,6 +221,12 @@ def work():
     return render_template('portfolio.html', current_page='work', projects=load_projects())
 
 
+@app.route('/project/msme')
+@app.route('/project/msme/')
+def project_msme_redirect():
+    return redirect(url_for('msme_hub'), code=301)
+
+
 @app.route('/project/<slug>/')
 def project_detail(slug):
     project = load_project_by_slug(slug)
@@ -242,14 +251,17 @@ def blog_detail(slug):
 
 @app.after_request
 def msme_noindex_headers(response):
-    if request.path.startswith('/projects/msme/'):
+    if request.path.startswith(('/projects/msme/', '/project/msme')):
         response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive, nosnippet'
     return response
 
 
 @app.route('/robots.txt')
 def robots_txt():
-    return Response('User-agent: *\nDisallow: /projects/msme/\n', mimetype='text/plain')
+    return Response(
+        'User-agent: *\nDisallow: /projects/msme/\nDisallow: /project/msme/\n',
+        mimetype='text/plain',
+    )
 
 
 @app.route('/projects/msme/')
@@ -268,6 +280,11 @@ def msme_audit():
 def msme_proposal():
     record_msme_view('proposal', 'view', request.path)
     return render_template('msme/proposal.html', current_page='work')
+
+
+@app.route('/projects/msme/qa/')
+def msme_qa():
+    return serve_msme_document('qa', 'MSME-Outlet-Dashboard-UI-Test-Report.html', 'qa')
 
 
 def serve_msme_document(folder, filename, page):

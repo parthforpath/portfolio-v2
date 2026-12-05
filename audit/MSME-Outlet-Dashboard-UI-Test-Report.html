@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>MSME Outlet Dashboard UI Test Map – QA, 5 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #eef1f5; --border: #d5dbe3;
+  --text: #1b2430; --muted: #566274; --accent: #1f4e8c;
+  --ok-bg: #dff3e6;   --ok-fg: #14602e;
+  --part-bg: #fdf0cf; --part-fg: #7a5200;
+  --bad-bg: #fbdfe0;  --bad-fg: #9b1c24;
+  --nt-bg: #e4e8ee;   --nt-fg: #3c4757;
+  --na-bg: #ecebf7;   --na-fg: #4a4592;
+  --bell-bg: #1f4e8c; --bell-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #12161c; --surface: #1a2029; --surface-2: #232b37; --border: #323d4c;
+    --text: #e8edf3; --muted: #9aa7b8; --accent: #7fb0ee;
+    --ok-bg: #173a25; --ok-fg: #8fdca8;
+    --part-bg: #41330f; --part-fg: #f0cd7a;
+    --bad-bg: #4a1d21; --bad-fg: #f5a1a7;
+    --nt-bg: #2b3442; --nt-fg: #b7c2d1;
+    --na-bg: #2a2850; --na-fg: #b9b5f0;
+    --bell-bg: #7fb0ee; --bell-fg: #0f1722;
+  }
+}
+html { height: 100%; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+.topbar-back { max-width: 1040px; margin: 0 auto; padding: 16px 16px 0; }
+.topbar-back a { color: var(--accent); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.topbar-back a:hover { text-decoration: underline; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; font-weight: 700; }
+h2 { font-size: 1.15rem; margin: 22px 0 10px; }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.toolbar .sp { flex: 1; }
+button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); padding: 8px 12px; min-height: 40px; border-radius: 8px; }
+button:hover { background: var(--surface-2); }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 18px; }
+.sumcard { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.sumcard b { display: block; font-size: 1.5rem; line-height: 1.1; }
+.sumcard span { color: var(--muted); font-size: .85rem; }
+.box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 16px 10px; margin-bottom: 18px; }
+.box ol, .box ul { margin: 8px 0; padding-left: 22px; }
+.box li { margin: 5px 0; }
+.box li b { font-weight: 700; }
+.sev { font-size: .75rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin-right: 6px; white-space: nowrap; }
+.sev.h { background: var(--bad-bg); color: var(--bad-fg); }
+.sev.m { background: var(--part-bg); color: var(--part-fg); }
+.sev.l { background: var(--nt-bg); color: var(--nt-fg); }
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+details + details { margin-top: 10px; }
+details.l2 { background: var(--surface-2); border-radius: 8px; margin: 8px 12px; }
+details.l2 + details.l2 { margin-top: 8px; }
+summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding: 12px 14px; min-height: 48px; border-radius: 10px; }
+summary::-webkit-details-marker { display: none; }
+.chev { width: 18px; height: 18px; flex: none; transition: transform .15s ease; color: var(--muted); }
+details[open] > summary > .chev { transform: rotate(90deg); }
+.title { font-weight: 700; font-size: 1.1rem; }
+details.l2 .title { font-size: 1rem; }
+.bell { display: inline-flex; align-items: center; gap: 4px; background: var(--bell-bg); color: var(--bell-fg);
+  border-radius: 999px; padding: 2px 9px 2px 7px; font-weight: 700; font-size: .85rem; }
+.bell svg { width: 14px; height: 14px; }
+.tally { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 1px 9px;
+  font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.s-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.s-part { background: var(--part-bg); color: var(--part-fg); }
+.s-bad { background: var(--bad-bg); color: var(--bad-fg); }
+.s-nt { background: var(--nt-bg); color: var(--nt-fg); }
+.s-na { background: var(--na-bg); color: var(--na-fg); }
+.snote { color: var(--muted); padding: 0 14px 10px 42px; margin: 0; font-size: .92rem; }
+.rows { padding: 0 12px 12px; }
+.row { display: grid; grid-template-columns: minmax(150px, 1.3fr) 110px 120px 110px minmax(160px, 2fr);
+  gap: 6px 12px; align-items: start; padding: 8px 4px; border-top: 1px solid var(--border); }
+.row.head { color: var(--muted); font-size: .82rem; font-weight: 600; border-top: 0; }
+.row .el { font-weight: 600; }
+.row .note { color: var(--muted); font-size: .92rem; }
+.lbl { display: none; color: var(--muted); font-size: .78rem; }
+.hidden { display: none !important; }
+code { font-size: .85em; background: var(--surface-2); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr 1fr; }
+  .row.head { display: none; }
+  .row .el, .row .note { grid-column: 1 / -1; }
+  .lbl { display: block; }
+  .tally { margin-left: 0; }
+}
+.legend { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--muted);
+  font-size: .9rem; margin: 0 0 10px; }
+.verdict { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+  border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; }
+.verdict b { font-weight: 700; }
+.verdict p { margin: 6px 0 0; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 8px 0; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); font-size: .92rem; vertical-align: top; overflow-wrap: anywhere; }
+th { color: var(--muted); font-size: .82rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="topbar-back"><a href="/projects/msme/" rel="nofollow">← Back to the MSME timeline</a></div>
+<div class="wrap">
+  <h1>MSME Outlet — Dashboard UI Test Map</h1>
+  <p class="sub">Customer dashboard, vendor dashboard, vendor onboarding and KYC flow — actual QA results.</p>
+  <div class="meta">
+    <span>QA date: 5 Dec 2026</span>
+    <span>Site: http://localhost:8088</span>
+    <span>Stack: WordPress 7.1.5 · WooCommerce 9.7.1 · Dokan Lite 5.2.1 / Pro 4.0.3 · PHP 8.4</span>
+    <span>Test data: audit users only</span>
+  </div>
+
+  <div class="verdict">
+    <b>Verdict:</b> the customer dashboard renders and shows real orders. The vendor dashboard renders and every menu route returns 200, but all selling actions are blocked because the test vendors are unverified. The 8-step KYC wizard <b>is implemented</b> (Shiprocket: Aadhaar → PAN → GST → Bank → Udyam → Certificates → Address → Phone; 9 steps when DL is enabled) but it is <b>switched off by a settings type bug</b>: <code>is_kyc_enabled()</code> requires the string <code>'1'</code> while the option stores boolean <code>true</code>. So no “Verify Account” menu appears and the KYC page says “KYC verification is not currently enabled.” The dashboard instead exposes Dokan’s 4 upload methods, and a second msme-kyc 9-step form is dead mock code.
+    <p>Where a result differs from the earlier “all working” summary, this map uses what the site actually returned today.</p>
+  </div>
+
+  <div class="summary" id="summary" aria-label="Totals"></div>
+
+  <h2>Bugs found (in dashboard scope)</h2>
+  <div class="box">
+    <ol>
+      <li><span class="sev h">High</span><b>The 8-step KYC wizard is hidden by a settings type bug.</b> <code>Shiprocket_KYC_Verification_Service::is_kyc_enabled()</code> requires <code>kyc_enabled === '1'</code>, but <code>shiprocket_kyc_settings['kyc_enabled']</code> is boolean <code>true</code>. Result: no “Verify Account” menu and the KYC page says “KYC verification is not currently enabled.” The msme-kyc activation hook wrote that boolean value.</li>
+      <li><span class="sev h">High</span><b>The KYC wizard page renders nothing.</b> <code>/dashboard/kyc-verification/</code> returns 200, but the article body is only the “not currently enabled” notice. None of the 8 steps (Aadhaar, PAN, GST, Bank, Udyam, Certificates, Address, Phone) render.</li>
+      <li><span class="sev h">High</span><b>A second 9-step form is dead code.</b> <code>[msme_vendor_kyc_verification]</code> is used on 0 pages, has no backend, and “Finish” calls an undefined <code>submitKYCForm()</code>. It duplicates the real Shiprocket wizard and should be removed or wired up.</li>
+      <li><span class="sev h">High</span><b>Customer sign-up skips onboarding.</b> The account page button is “Go to Vendor Dashboard” and links straight to <code>/dashboard/</code>. There is no “Sign up as Vendor” step and no redirect to the KYC flow.</li>
+      <li><span class="sev h">High</span><b>/vendor-registration/ cannot be used by a logged-in customer.</b> It returns “You are already logged in” instead of the onboarding form.</li>
+      <li><span class="sev h">High</span><b>All four vendor/customer test accounts are blocked from selling.</b> 235, 236, 237 and 238 all have <code>dokan_enable_selling=no</code> and <code>shiprocket_kyc_dormant=yes</code>. The dashboard shows “Your account is not enabled for selling”, so product add/remove, orders, finance and withdraw cannot be exercised.</li>
+      <li><span class="sev m">Medium</span><b>Cached orders page shows the login form to a logged-in customer.</b> <code>/my-account/orders/</code> without a cache-buster returned the anonymous login/register layout. With a cache-buster the order table appeared. WP Rocket is caching a logged-in page.</li>
+      <li><span class="sev m">Medium</span><b>Billing and shipping address endpoints return 404.</b> <code>/my-account/edit-address/billing/</code> and <code>/my-account/edit-address-shipping/</code> 404. <code>/my-account/edit-address-billing/</code> works, so the link and endpoint disagree.</li>
+      <li><span class="sev m">Medium</span><b>Duplicate “Returns &amp; Refunds” in account navigation.</b> The menu renders the item twice (returns + RMA).</li>
+      <li><span class="sev m">Medium</span><b>Order analytics tables are empty.</b> <code>wp_wc_order_stats</code> and <code>wp_wc_order_product_lookup</code> have 0 rows, so vendor reports/statements calculate 0 even though 3 orders exist.</li>
+      <li><span class="sev m">Medium</span><b>Customer test accounts are vendors.</b> audit_customer1 (237) and audit_customer2 (238) have role <code>seller</code>, not <code>customer</code>, so the pure customer dashboard was not exercised.</li>
+      <li><span class="sev l">Low</span><b>Copy and route polish.</b> “Your wholesale customer request send to the admin” (should be “sent”). Server-side URLs such as <code>/dashboard/statement/</code>, <code>/dashboard/finance/</code>, <code>/dashboard/announcements/</code> 404 — those pages are hash routes under <code>/dashboard/new/#…</code> and cannot be bookmarked.</li>
+    </ol>
+  </div>
+
+  <h2>Questions for the team</h2>
+  <div class="box">
+    <ul>
+      <li>Which verification is the source of truth: Dokan’s 4 document uploads, the Shiprocket 8-step wizard, or the msme-kyc 9-step form? Three exist; only one should be live, and the dashboard must show it.</li>
+      <li>Should “Go to Vendor Dashboard” become “Sign up as Vendor” and route to onboarding first, then to the KYC flow?</li>
+      <li>Should test vendors 235/236 be approved for selling so product, finance and withdraw actions can be tested? Right now every action is gated.</li>
+      <li>Is the empty <code>wc_order_stats</code> table expected after the HPOS migration, or does the analytics sync need to be run?</li>
+    </ul>
+  </div>
+
+  <h2>Test users (actual state)</h2>
+  <div class="box">
+    <table>
+      <thead><tr><th>User</th><th>ID</th><th>Role</th><th>Selling</th><th>KYC state</th></tr></thead>
+      <tbody>
+        <tr><td>audit_admin</td><td>234</td><td>administrator</td><td>—</td><td>—</td></tr>
+        <tr><td>audit_vendor1</td><td>235</td><td>seller</td><td>no</td><td>dormant / unverified</td></tr>
+        <tr><td>audit_vendor2</td><td>236</td><td>seller</td><td>no</td><td>dormant / unverified</td></tr>
+        <tr><td>audit_customer1</td><td>237</td><td>seller (not customer)</td><td>no</td><td>dormant / unverified</td></tr>
+        <tr><td>audit_customer2</td><td>238</td><td>seller (not customer)</td><td>no</td><td>dormant / unverified</td></tr>
+        <tr><td>audit_manager</td><td>239</td><td>shop_manager</td><td>—</td><td>—</td></tr>
+        <tr><td>audit_staff</td><td>240</td><td>vendor_staff</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:.9rem;margin:6px 0 2px;">The test accounts share one QA password (withheld from this hosted copy). The local accounts were verified with <code>wp user check-password</code>.</p>
+  </div>
+
+  <h2>Test data left in QA</h2>
+  <div class="box">
+    <ul>
+      <li>Orders: #25598 (audit_customer1, ₹499, completed), #25599 (audit_customer1, ₹999, payment received), #25600 (audit_customer2, ₹299, pending). Tax is 0.00 on all three.</li>
+      <li>Products: 3 published by audit_vendor1 — Pan Card Assistance, Passport Correction Service, Ration Card Service.</li>
+      <li>Withdraw: one legacy row for user 66 (₹494, approved). No withdraw rows for 235/236.</li>
+      <li>Dokan verification requests: 0 rows.</li>
+    </ul>
+  </div>
+
+  <h2>Changes applied during this task (with caveats)</h2>
+  <div class="box">
+    <ul>
+      <li><b>PHP 8.4 compatibility fix</b> in Dokan Pro <code>includes/Withdraw/Helper.php</code> — array cast around the <code>array_filter()</code> result. This stops the fatal error and keeps the site up.</li>
+      <li><b>Page 5056 (Vendor Registration)</b> set to <code>[dokan-vendor-registration]</code>. This shows Dokan’s registration form to logged-out visitors, but logged-in customers get “You are already logged in”.</li>
+      <li><b>Page 25283 (Vendor Onboarding)</b> set to <code>[msme_vendor_kyc_process]</code>. This is the static 9-step description only.</li>
+      <li><b>msme-kyc plugin 1.0 activated.</b> It adds a 9-step markup, but <code>[msme_vendor_kyc_verification]</code> is unused and there is no backend save. It is a duplicate of the Shiprocket wizard, not the flow the dashboard uses.</li>
+      <li><b>Dokan settings</b>: <code>new_seller_enable_selling=kyc_required</code>, <code>product_status=pending</code>, <code>admin_percentage=0</code>.</li>
+      <li><b>Shiprocket KYC</b>: <code>cert_enabled=1</code>, <code>cert_block_uncertified=1</code>, <code>enforce_pan_gst_match=1</code>, dormancy enabled at 72h. <code>kyc_enabled</code> was written as boolean <code>true</code>, which the enabler rejects.</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.9rem;margin:6px 0 2px;">Net effect: the gates are on and the wizard is coded, but the boolean/string mismatch keeps it disabled. The visible fallback is Dokan’s 4-document verification, so vendors stay blocked.</p>
+  </div>
+
+  <h2>How this was verified</h2>
+  <div class="box">
+    <ul>
+      <li>HTTP sweep of every dashboard, account and settings route as the relevant audit user (cache-buster on each request).</li>
+      <li>Rendered text compared with the database via WP-CLI / MySQL: users, roles, Dokan selling + KYC meta, products, orders, order totals, verification methods and requests.</li>
+      <li>Plugin and page inspection: page content, shortcode registration, and the <code>msme-kyc.php</code> JavaScript/handlers.</li>
+      <li>No payment, KYC or login secrets are reproduced in this report.</li>
+    </ul>
+  </div>
+
+  <h2>UI map</h2>
+  <div class="legend">
+    <span>Works column:</span>
+    <span class="pill s-ok">✓ Working</span>
+    <span class="pill s-bad">✕ Not working</span>
+    <span class="pill s-nt">○ Not tested</span>
+    <span class="pill s-na">– No content</span>
+    <span>Build column: Complete, Partial, Not built.</span>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="Map controls">
+    <button type="button" id="expand">Expand all</button>
+    <button type="button" id="collapse">Collapse all</button>
+    <span class="sp"></span>
+    <span style="color:var(--muted);font-size:.9rem">Show only:</span>
+    <button type="button" class="f" data-f="all" aria-pressed="true">All</button>
+    <button type="button" class="f" data-f="bad" aria-pressed="false">Not working</button>
+    <button type="button" class="f" data-f="part" aria-pressed="false">Partial build</button>
+    <button type="button" class="f" data-f="nt" aria-pressed="false">Not tested</button>
+  </div>
+
+  <div id="map"></div>
+</div>
+
+<script>
+var DATA = [
+ { name: "Customer Dashboard", subs: [
+  { name: "My Account › Dashboard", note: "/my-account", items: [
+   { el: "Page loads (logged in)", type: "Page", status: "ok", build: "Complete", note: "HTTP 200, body class logged-in, no fatal error." },
+   { el: "Account navigation", type: "Menu", status: "ok", build: "Partial", note: "12 links render. Returns & Refunds appears twice (returns + RMA)." },
+   { el: "Go to Vendor Dashboard button", type: "Button", status: "bad", build: "Partial", note: "Links straight to /dashboard/. No onboarding or KYC step. Label is not Sign up as Vendor." },
+   { el: "Wholesale request notice", type: "Text", status: "ok", build: "Partial", note: "Shows: Your wholesale customer request send to the admin. Please wait for approval. Grammar only." },
+   { el: "Billing address link", type: "Link", status: "bad", build: "Partial", note: "Body links to /my-account/edit-address-billing/ (200) while the endpoint /my-account/edit-address/billing/ 404s." },
+   { el: "Account details", type: "Form", status: "ok", build: "Complete", note: "/my-account/edit-account/ returns 200." },
+   { el: "Recent orders", type: "Table", status: "ok", build: "Complete", note: "audit_customer1 has #25599 (₹999, processing) and #25598 (₹499, delivered)." }
+  ]},
+  { name: "My Account › Orders", note: "/my-account/orders/", items: [
+   { el: "Order list (logged in)", type: "Table", status: "ok", build: "Complete", note: "Shows #25599 ₹999 Order Processing and #25598 ₹499 Delivered, 1 item each." },
+   { el: "Page cache behaviour", type: "Caching", status: "bad", build: "Partial", note: "Without a cache-buster the logged-in customer got the anonymous login/register layout. With ?nc= the order table appeared." },
+   { el: "Order totals", type: "Calculation", status: "ok", build: "Partial", note: "Displayed totals match the DB: 999.00 and 499.00 INR." },
+   { el: "Tax / shipping / discount lines", type: "Calculation", status: "nt", build: "n/a", note: "tax_amount is 0.00 on all test orders and there are no shipping/discount lines, so these calculations are unverified." },
+   { el: "Second customer", type: "Table", status: "ok", build: "Complete", note: "audit_customer2 has #25600 ₹299 pending." },
+   { el: "View / invoice actions", type: "Button", status: "nt", build: "n/a", note: "Buttons render. Order detail and invoice not opened." }
+  ]},
+  { name: "My Account › Other tabs", note: "Each tab opened as audit_customer1.", items: [
+   { el: "Downloads", type: "Page", status: "ok", build: "Complete", note: "HTTP 200." },
+   { el: "Addresses", type: "Page", status: "bad", build: "Partial", note: "Billing endpoint 404; shipping endpoint 404. Only the dash-form link works." },
+   { el: "Bank details", type: "Page", status: "ok", build: "Complete", note: "HTTP 200." },
+   { el: "Returns & Refunds", type: "Page", status: "ok", build: "Complete", note: "HTTP 200." },
+   { el: "Seller support tickets", type: "Page", status: "ok", build: "Complete", note: "HTTP 200." },
+   { el: "RMA requests", type: "Page", status: "ok", build: "Complete", note: "HTTP 200. This is the duplicate Returns entry." },
+   { el: "Subscriptions", type: "Page", status: "ok", build: "Complete", note: "HTTP 200." },
+   { el: "Following", type: "Page", status: "ok", build: "Complete", note: "HTTP 200." },
+   { el: "Track shipment", type: "Page", status: "nt", build: "n/a", note: "Link present; not opened." },
+   { el: "Logout", type: "Action", status: "nt", build: "n/a", note: "Link and nonce present; not clicked." }
+  ]},
+  { name: "Customer test accounts", note: "Data checks, not UI.", items: [
+   { el: "audit_customer1 role", type: "Data", status: "bad", build: "Not built", note: "Role is seller (Dokan vendor), not WooCommerce customer." },
+   { el: "audit_customer2 role", type: "Data", status: "bad", build: "Not built", note: "Role is seller (Dokan vendor), not WooCommerce customer." },
+   { el: "Selling / KYC state", type: "Data", status: "bad", build: "Partial", note: "Both have dokan_enable_selling=no and shiprocket_kyc_dormant=yes." }
+  ]}
+ ]},
+
+ { name: "Vendor Dashboard", subs: [
+  { name: "Access and gating", note: "/dashboard", items: [
+   { el: "Dashboard page", type: "Page", status: "ok", build: "Complete", note: "HTTP 200, no fatal error. Page is ~450 KB of HTML." },
+   { el: "Selling gate", type: "Banner", status: "bad", build: "Partial", note: "Error! Your account is not enabled for selling, please contact the admin. Blocks every selling action." },
+   { el: "Verification gate", type: "Banner", status: "ok", build: "Complete", note: "Admin Verification Required — Your store is awaiting verification." },
+   { el: "Dashboard menu", type: "Menu", status: "ok", build: "Complete", note: "All items in the client list render: Dashboard, Products, Orders, Coupons, Reports, Revenue, Variations, Categories, Stock, Statement, Reviews, Reverse Withdrawal, Followers, Announcements, Finance, Withdraw, Returns, Support, Settings, Store, Payment, Verification, Shipping, Social Profile." }
+  ]},
+  { name: "Menu routes", note: "Each real menu href requested with the audit_vendor1 session.", items: [
+   { el: "Dashboard / Products / Orders / Coupons", type: "Route", status: "ok", build: "Complete", note: "All return 200, no fatal." },
+   { el: "Reports", type: "Route", status: "ok", build: "Complete", note: "Revenue, Orders, Products, Categories, Stock, Variations and Statement tabs are hash routes under /dashboard/reports/?path=… and return 200." },
+   { el: "Finance", type: "Route", status: "ok", build: "Complete", note: "/dashboard/sr-finance/ returns 200. The old guess /dashboard/finance/ 404s." },
+   { el: "Withdraw", type: "Route", status: "ok", build: "Complete", note: "/dashboard/withdraw/ returns 200." },
+   { el: "Returns & Refunds", type: "Route", status: "ok", build: "Complete", note: "/dashboard/returns/ returns 200." },
+   { el: "Support", type: "Route", status: "ok", build: "Complete", note: "/dashboard/support-tickets/ returns 200." },
+   { el: "Settings (Store / Payment / Verification / Shipping / Social / RMA)", type: "Route", status: "ok", build: "Complete", note: "All six return 200." },
+   { el: "Followers", type: "Route", status: "ok", build: "Complete", note: "/dashboard/followers/ returns 200." },
+   { el: "Reviews", type: "Route", status: "ok", build: "Complete", note: "/dashboard/reviews/ returns 200." },
+   { el: "Reverse Withdrawal / Announcements / Statement", type: "Route", status: "nt", build: "Complete", note: "Menu uses /dashboard/new/#… hash routes. Base page loads 200; in-page action not tested." }
+  ]},
+  { name: "Verification / KYC", note: "/dashboard/settings/verification/", items: [
+   { el: "Verification page", type: "Page", status: "ok", build: "Complete", note: "HTTP 200. Header shows Verification → Visit Store." },
+   { el: "Verification methods", type: "Form", status: "bad", build: "Partial", note: "Only 4 Dokan methods, all required: Aadhaar, GST Certificate, PAN, Bank Cancelled Cheque. Each has Start Verification + Upload Files." },
+   { el: "Aadhaar upload", type: "Upload", status: "ok", build: "Complete", note: "Single upload: Please upload PDF of Aadhaar. This is the Aadhaar screen seen during testing; it is Dokan’s one-shot upload, not the Shiprocket wizard step." },
+   { el: "Shiprocket KYC wizard (the real 9-step flow)", type: "Section", status: "bad", build: "Partial", note: "Implemented in shiprocket-multivendor-plugin at /dashboard/kyc-verification/. 8 active steps: Aadhaar, PAN, GST, Bank, Udyam, Certificates, Address, Phone. Enabling the optional DL step makes 9. It does not render because the enable check fails." },
+   { el: "9-step KYC process in dashboard", type: "Section", status: "bad", build: "Partial", note: "The flow exists, but it is hidden. No Verify Account menu item appears and the page shows only the disabled notice, so a vendor never sees the steps." },
+   { el: "Verify Account menu item", type: "Menu", status: "bad", build: "Not built", note: "Absent from the Dokan menu because is_kyc_enabled() returns false on the boolean/string mismatch." },
+   { el: "KYC wizard page", type: "Page", status: "bad", build: "Partial", note: "/dashboard/kyc-verification/ returns 200, but the body is only “KYC verification is not currently enabled.” No step markup." },
+   { el: "Verification requests", type: "Data", status: "na", build: "n/a", note: "wp_dokan_vendor_verification_requests has 0 rows; shiprocket_kyc verification table also has no records for 235/236." },
+   { el: "Approve / reject flow", type: "Admin action", status: "nt", build: "n/a", note: "Not exercised; no request exists." }
+  ]},
+  { name: "Actions and calculations", note: "What the vendor can actually do today.", items: [
+   { el: "Products list", type: "Table", status: "ok", build: "Complete", note: "3 products by audit_vendor1 (Pan Card Assistance, Passport Correction, Ration Card), all publish." },
+   { el: "Add / remove product", type: "Action", status: "nt", build: "n/a", note: "Blocked by the selling gate. Not exercised." },
+   { el: "Orders", type: "Table", status: "na", build: "n/a", note: "0 Dokan orders for 235/236." },
+   { el: "Earnings / commission", type: "Calculation", status: "na", build: "n/a", note: "No vendor orders. admin_percentage is 0, so there is nothing to calculate for these accounts." },
+   { el: "Withdraw", type: "Action", status: "na", build: "n/a", note: "No balance for 235/236. One legacy withdraw row exists for user 66 (₹494, approved)." },
+   { el: "Analytics / report numbers", type: "Calculation", status: "bad", build: "Partial", note: "wp_wc_order_stats and wp_wc_order_product_lookup are empty (0 rows), so reports calculate 0 despite 3 orders." },
+   { el: "Store / Payment / Shipping / Social settings", type: "Form", status: "ok", build: "Complete", note: "All load 200. Values not edited during this test." }
+  ]}
+ ]},
+
+ { name: "Vendor Onboarding and Registration", subs: [
+  { name: "Entry from customer dashboard", note: "The flow the client described.", items: [
+   { el: "Sign up as Vendor button", type: "Button", status: "bad", build: "Not built", note: "No such button. The account page button is Go to Vendor Dashboard." },
+   { el: "Redirect to onboarding", type: "Flow", status: "bad", build: "Not built", note: "The button goes directly to /dashboard/; no onboarding screen is shown." },
+   { el: "Onboarding after account setup", type: "Flow", status: "bad", build: "Not built", note: "Completing Dokan onboarding lands on /dashboard/, not on the 9-step KYC." }
+  ]},
+  { name: "Vendor registration page", note: "/vendor-registration/ (page 5056)", items: [
+   { el: "Page as logged-out visitor", type: "Page", status: "ok", build: "Complete", note: "Renders the Dokan vendor registration form." },
+   { el: "Page as logged-in customer", type: "Page", status: "bad", build: "Partial", note: "Shows You are already logged in instead of onboarding." },
+   { el: "Shortcode", type: "Shortcode", status: "ok", build: "Complete", note: "[dokan-vendor-registration] is on page 5056." }
+  ]},
+  { name: "Vendor onboarding page", note: "/vendor-onboarding/ (page 25283)", items: [
+   { el: "9-step description", type: "Page", status: "ok", build: "Complete", note: "Renders all 9 steps: Email, PAN, GST, Aadhaar, Bank, Pickup Address, Business License, Identity Review, Final Approval." },
+   { el: "Shortcode", type: "Shortcode", status: "ok", build: "Complete", note: "[msme_vendor_kyc_process] is on page 25283." },
+   { el: "Dokan onboarding page setting", type: "Setting", status: "ok", build: "Complete", note: "dokan_pages.vendor_onboarding = 25283." }
+  ]},
+  { name: "Custom msme-kyc 9-step form (dead duplicate)", note: "msme-kyc plugin 1.0 — separate from the Shiprocket wizard", items: [
+   { el: "Verification shortcode placed", type: "Shortcode", status: "bad", build: "Not built", note: "[msme_vendor_kyc_verification] is registered but used on 0 pages. The working KYC lives in the Shiprocket wizard instead." },
+   { el: "Backend persistence", type: "Form", status: "bad", build: "Not built", note: "No REST route, AJAX handler or user-meta save in msme-kyc." },
+   { el: "Finish button", type: "Button", status: "bad", build: "Partial", note: "Calls submitKYCForm(), which is never defined. Clicking it throws a JS ReferenceError and nothing is submitted." },
+   { el: "Email verification", type: "Field", status: "bad", build: "Partial", note: "Client-side only. Shows Verification email sent without sending anything." },
+   { el: "Document uploads", type: "Upload", status: "bad", build: "Partial", note: "Only checks that a file input has a file; nothing is uploaded or stored." },
+   { el: "KYC enforcement settings", type: "Setting", status: "ok", build: "Partial", note: "Dokan new_seller_enable_selling=kyc_required and product_status=pending are on. Shiprocket kyc_enabled is stored as boolean true, which is exactly why the check fails." }
+  ]}
+ ]}
+];
+
+var BELL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5-6.7V3a2 2 0 0 0-4 0v1.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>';
+var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+var LABEL = { ok: "✓ Working", bad: "✕ Not working", nt: "○ Not tested", na: "– No content" };
+
+function tally(items) {
+  var t = { ok: 0, bad: 0, nt: 0, na: 0, part: 0 };
+  items.forEach(function (i) { t[i.status]++; if (i.build === "Partial" || i.build === "Not built") t.part++; });
+  return t;
+}
+function tallyHtml(t) {
+  var h = "";
+  if (t.ok) h += '<span class="pill s-ok">✓ ' + t.ok + '</span>';
+  if (t.bad) h += '<span class="pill s-bad">✕ ' + t.bad + '</span>';
+  if (t.part) h += '<span class="pill s-part">Partial ' + t.part + '</span>';
+  if (t.nt) h += '<span class="pill s-nt">○ ' + t.nt + '</span>';
+  if (t.na) h += '<span class="pill s-na">– ' + t.na + '</span>';
+  return h;
+}
+function bell(n, what) {
+  return '<span class="bell" title="' + n + ' ' + what + '" aria-label="' + n + ' ' + what + '">' + BELL + n + '</span>';
+}
+
+var all = { ok: 0, bad: 0, nt: 0, na: 0, part: 0, total: 0 };
+var html = "";
+DATA.forEach(function (sec, si) {
+  var items = [];
+  sec.subs.forEach(function (s) { items = items.concat(s.items); });
+  var t = tally(items);
+  Object.keys(t).forEach(function (k) { all[k] += t[k]; });
+  all.total += items.length;
+  html += '<details class="l1" ' + (si === 0 ? "open" : "") + '><summary>' + CHEV +
+    '<span class="title">' + sec.name + '</span>' + bell(sec.subs.length, "sub-sections") +
+    '<span class="tally">' + tallyHtml(t) + '</span></summary>';
+  sec.subs.forEach(function (sub, i) {
+    var st = tally(sub.items);
+    html += '<details class="l2" ' + (si === 0 && i === 0 ? "open" : "") + '><summary>' + CHEV +
+      '<span class="title">' + sub.name + '</span>' + bell(sub.items.length, "UI elements") +
+      '<span class="tally">' + tallyHtml(st) + '</span></summary>';
+    if (sub.note) html += '<p class="snote">' + sub.note + '</p>';
+    html += '<div class="rows"><div class="row head"><span>UI element</span><span>Component</span><span>Works?</span><span>Build</span><span>Note</span></div>';
+    sub.items.forEach(function (it) {
+      var part = (it.build === "Partial" || it.build === "Not built") ? "1" : "0";
+      html += '<div class="row" data-s="' + it.status + '" data-p="' + part + '">' +
+        '<span class="el">' + it.el + '</span>' +
+        '<span><span class="lbl">Component</span>' + it.type + '</span>' +
+        '<span><span class="lbl">Works?</span><span class="pill s-' + it.status + '">' + LABEL[it.status] + '</span></span>' +
+        '<span><span class="lbl">Build</span>' + (it.build === "Partial" ? '<span class="pill s-part">Partial</span>' : it.build === "Not built" ? '<span class="pill s-bad">Not built</span>' : it.build) + '</span>' +
+        '<span class="note">' + it.note + '</span></div>';
+    });
+    html += '</div></details>';
+  });
+  html += '</details>';
+});
+document.getElementById("map").innerHTML = html;
+
+document.getElementById("summary").innerHTML =
+  '<div class="sumcard"><b>' + all.total + '</b><span>UI elements mapped</span></div>' +
+  '<div class="sumcard"><b>' + all.ok + '</b><span>Working</span></div>' +
+  '<div class="sumcard"><b>' + all.bad + '</b><span>Not working</span></div>' +
+  '<div class="sumcard"><b>' + all.part + '</b><span>Partial or not built</span></div>' +
+  '<div class="sumcard"><b>' + all.nt + '</b><span>Not tested</span></div>' +
+  '<div class="sumcard"><b>12</b><span>Bugs logged</span></div>';
+
+function setAll(open) { document.querySelectorAll("details").forEach(function (d) { d.open = open; }); }
+document.getElementById("expand").onclick = function () { setAll(true); };
+document.getElementById("collapse").onclick = function () { setAll(false); };
+document.querySelectorAll(".f").forEach(function (b) {
+  b.onclick = function () {
+    var f = b.getAttribute("data-f");
+    document.querySelectorAll(".f").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    document.querySelectorAll(".row[data-s]").forEach(function (r) {
+      var show = f === "all" || (f === "part" ? r.getAttribute("data-p") === "1" : r.getAttribute("data-s") === f);
+      r.classList.toggle("hidden", !show);
+    });
+    document.querySelectorAll("details.l2").forEach(function (d) {
+      var any = d.querySelectorAll(".row[data-s]:not(.hidden)").length > 0;
+      d.classList.toggle("hidden", !any);
+      if (f !== "all" && any) d.open = true;
+    });
+    document.querySelectorAll("details.l1").forEach(function (d) {
+      var any = d.querySelectorAll("details.l2:not(.hidden)").length > 0;
+      d.classList.toggle("hidden", !any);
+      if (f !== "all" && any) d.open = true;
+    });
+  };
+});
+</script>
+</body>
+</html>

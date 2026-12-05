@@ -1,20 +1,20 @@
 {% extends 'msme/base.html' %}
 {% set track_page = 'hub' %}
-{% block title %}MSME Outlet — Review Hub | Parth Chopra{% endblock %}
-{% block meta_description %}Private review hub for MSME Outlet audit findings and remediation proposal.{% endblock %}
+{% block title %}MSME Outlet — Project Timeline | Parth Chopra{% endblock %}
+{% block meta_description %}Dated timeline of the MSME Outlet engagement: discovery call, deliverables, dashboard QA and the latest audit report.{% endblock %}
 
 {% block content %}
 <section class="msme-hero">
   <div class="msme-hero-glow"></div>
   <div class="msme-hero-inner">
     <div class="msme-eyebrow">Private client review</div>
-    <h1>MSME Outlet recovery, made clear.</h1>
-    <p>Two focused documents: what is working, what needs fixing, and the proposed path to get there. Everything is designed for a quick review on any device.</p>
+    <h1>MSME Outlet, from first call to today.</h1>
+    <p>A dated record of the engagement: the discovery call, the deliverables, the dashboard QA, and the latest audit report. Every milestone links to the document or page from that stage.</p>
     <div class="msme-hero-meta">
-      <span>Audit date: <strong>28 November 2026</strong></span>
-      <span><strong>368</strong> screens checked</span>
-      <span><strong>7</strong> user roles checked</span>
-      <span>Audited on the local test site</span>
+      <span>Started <strong>26 November 2026</strong></span>
+      <span><strong>4</strong> milestones</span>
+      <span>Last updated <strong>5 December 2026</strong></span>
+      <span>Private links · not indexed</span>
     </div>
   </div>
 </section>
@@ -22,90 +22,107 @@
 <section class="msme-section">
   <div class="msme-section-head">
     <div>
-      <span class="msme-kicker">Open a document</span>
-      <h2>Choose what you want to review</h2>
+      <span class="msme-kicker">Engagement timeline</span>
+      <h2>What happened, in order</h2>
     </div>
-    <p class="msme-section-lead">Start with the audit if you want to understand the current state. Start with the proposal if you want to understand the work plan.</p>
+    <p class="msme-section-lead">Start at the top for the original brief, or jump to the latest dashboard test report.</p>
   </div>
 
-  <div class="msme-card-grid">
-    <article class="msme-deliverable msme-deliverable--audit">
-      <div class="msme-deliverable-top">
-        <span class="msme-number">01</span>
-        <span class="msme-tag msme-tag--red">Current state</span>
-      </div>
-      <h3>What works and what needs fixing</h3>
-      <p>A plain-English audit of the platform: the journeys that already work, the issues that block sales, and the risks that need urgent attention.</p>
-      <ul class="msme-mini-list">
-        <li>Checkout and shipping problems</li>
-        <li>Four urgent security gaps</li>
-        <li>Role-by-role findings from 368 screens</li>
-      </ul>
-      <div class="msme-actions">
-        <a class="msme-button msme-button--primary" href="{{ url_for('msme_audit') }}">Review audit</a>
-        <a class="msme-button msme-button--ghost" href="{{ url_for('msme_audit_pdf') }}">Download PDF</a>
-      </div>
-    </article>
+  <ol class="msme-timeline">
+    <li class="msme-timeline-item">
+      <span class="msme-timeline-marker" aria-hidden="true"></span>
+      <div class="msme-timeline-body">
+        <div class="msme-timeline-date">
+          <time datetime="2026-11-26">26 November 2026</time>
+          <span class="msme-tag msme-tag--amber">Discovery</span>
+        </div>
+        <h3>Discover call &amp; minutes of meeting</h3>
+        <p>First walkthrough of the platform. We agreed on the audit approach, the journey to review, and the access needed to begin.</p>
 
-    <article class="msme-deliverable msme-deliverable--proposal">
-      <div class="msme-deliverable-top">
-        <span class="msme-number">02</span>
-        <span class="msme-tag msme-tag--green">Proposed plan</span>
-      </div>
-      <h3>Proposal and remediation plan</h3>
-      <p>A practical delivery plan with options, phases, acceptance checks and the decisions needed from the client before work begins.</p>
-      <ul class="msme-mini-list">
-        <li>Three scope options</li>
-        <li>Clear next steps and approvals</li>
-        <li>Verification and handover checklist</li>
-      </ul>
-      <div class="msme-actions">
-        <a class="msme-button msme-button--primary" href="{{ url_for('msme_proposal') }}">Review proposal</a>
-        <a class="msme-button msme-button--ghost" href="{{ url_for('msme_proposal_pdf') }}">Download PDF</a>
-      </div>
-    </article>
-  </div>
-</section>
+        <details class="msme-mom">
+          <summary>Read the MOM recap</summary>
+          <div class="msme-mom-body">
+            <p>Thanks for today's meeting. Here's a quick recap:</p>
 
-<section class="msme-section msme-section--soft">
-  <div class="msme-section-head">
-    <div>
-      <span class="msme-kicker">How to move forward</span>
-      <h2>Three simple next steps</h2>
-    </div>
-    <p class="msme-section-lead">No technical knowledge needed. Review, decide, then approve.</p>
-  </div>
-  <div class="msme-steps">
-    <div class="msme-step">
-      <span class="msme-step-number">1</span>
-      <div>
-        <h3>Read the two documents</h3>
-        <p>Open the audit and proposal on your phone or laptop. Each one has a download button and a clean mobile layout.</p>
+            <p><strong>What we agreed on</strong></p>
+            <ol>
+              <li>I'll go through the full A-Z user journey (vendor onboarding &rarr; delivery) and come back with two things &mdash; (a) what's built, and (b) what needs fixing.</li>
+              <li>We'll move to the next module (financial/commercial model) after that.</li>
+            </ol>
+
+            <p><strong>What I need from you</strong></p>
+            <ul>
+              <li>Platform/WordPress access &mdash; server, code location, hosting &amp; dashboard access</li>
+              <li>Any existing documentation of the current flow</li>
+            </ul>
+
+            <p>I'll start on this and revert with findings. Thanks!</p>
+          </div>
+        </details>
       </div>
-    </div>
-    <div class="msme-step">
-      <span class="msme-step-number">2</span>
-      <div>
-        <h3>Confirm the decisions</h3>
-        <p>Agree the scope, payment method to test, finance decision, and any timeline changes before kick-off.</p>
+    </li>
+
+    <li class="msme-timeline-item">
+      <span class="msme-timeline-marker" aria-hidden="true"></span>
+      <div class="msme-timeline-body">
+        <div class="msme-timeline-date">
+          <time datetime="2026-11-30">30 November 2026</time>
+          <span class="msme-tag msme-tag--green">Deliverables</span>
+        </div>
+        <h3>Deliverables published</h3>
+        <p>The deliverables page now links to the current pages that exist: the audit summary and the remediation proposal.</p>
+        <div class="msme-actions">
+          <a class="msme-button msme-button--primary" href="{{ url_for('msme_audit') }}" rel="nofollow">Open the audit</a>
+          <a class="msme-button msme-button--ghost" href="{{ url_for('msme_proposal') }}" rel="nofollow">Open the proposal</a>
+        </div>
       </div>
-    </div>
-    <div class="msme-step">
-      <span class="msme-step-number">3</span>
-      <div>
-        <h3>Approve and schedule</h3>
-        <p>Once approved, work starts with backup and staging safety checks, then moves through the fixes in order.</p>
+    </li>
+
+    <li class="msme-timeline-item">
+      <span class="msme-timeline-marker" aria-hidden="true"></span>
+      <div class="msme-timeline-body">
+        <div class="msme-timeline-date">
+          <time datetime="2026-12-01">1 December 2026 · Tuesday</time>
+          <span class="msme-tag msme-tag--green">Meeting</span>
+        </div>
+        <h3>Meeting deliverables — customer dashboard &amp; vendor dashboard QA</h3>
+        <p>Tuesday's meeting covered the dashboard testing deliverables: the customer dashboard and the vendor dashboard QA, including the onboarding and KYC path.</p>
+        <ul class="msme-mini-list msme-timeline-list">
+          <li>Customer dashboard: account, orders, addresses and cache behaviour</li>
+          <li>Vendor dashboard: menu routes, verification/KYC, finance and selling gates</li>
+          <li>Onboarding: registration, the 9-step KYC flow and the dashboard hand-off</li>
+        </ul>
+        <div class="msme-actions">
+          <a class="msme-button msme-button--ghost" href="{{ url_for('msme_qa') }}" rel="nofollow">Open the dashboard QA report</a>
+        </div>
       </div>
-    </div>
-  </div>
+    </li>
+
+    <li class="msme-timeline-item">
+      <span class="msme-timeline-marker" aria-hidden="true"></span>
+      <div class="msme-timeline-body">
+        <div class="msme-timeline-date">
+          <time datetime="2026-12-05">5 December 2026</time>
+          <span class="msme-tag msme-tag--red">Current</span>
+        </div>
+        <h3>Dashboard UI test report</h3>
+        <p>The audit HTML is now hosted on this portfolio. It maps the customer dashboard, vendor dashboard and onboarding/KYC flow with the results actually observed, including the 9-step KYC findings and the defects found along the way.</p>
+        <div class="msme-actions">
+          <a class="msme-button msme-button--primary" href="{{ url_for('msme_qa') }}" rel="nofollow">Open the dashboard test report</a>
+          <a class="msme-button msme-button--ghost" href="{{ url_for('msme_qa', download=1) }}" rel="nofollow">Download the HTML</a>
+        </div>
+        <p class="msme-timeline-note">This timeline and every document linked from it are set to noindex, nofollow, noarchive and nosnippet.</p>
+      </div>
+    </li>
+  </ol>
 </section>
 
 <section class="msme-cta-panel">
   <div>
-    <span class="msme-kicker">Need to discuss a change?</span>
+    <span class="msme-kicker">Need something changed?</span>
     <h2>Tell me what you want adjusted.</h2>
-    <p>Timeline changes, scope choices and commercial figures can be updated before the final proposal is sent.</p>
+    <p>Scope, timeline or commercial figures can be updated before the next module starts.</p>
   </div>
-  <a class="msme-button msme-button--light" href="https://wa.me/917015615471?text=Hi%20Parth%2C%20I%20want%20to%20share%20my%20notes%20on%20the%20MSME%20project." target="_blank" rel="noopener">Send your notes on WhatsApp</a>
+  <a class="msme-button msme-button--light" href="https://wa.me/917015615471?text=Hi%20Parth%2C%20I%20want%20to%20share%20my%20notes%20on%20the%20MSME%20project." target="_blank" rel="noopener nofollow">Send your notes on WhatsApp</a>
 </section>
 {% endblock %}
