@@ -1,5 +1,6 @@
 {% extends 'msme/base.html' %}
 {% set track_page = 'hub' %}
+{% set hide_chrome = true %}
 {% block title %}MSME Outlet — Project Timeline | Parth Chopra{% endblock %}
 {% block meta_description %}Dated timeline of the MSME Outlet engagement: discovery call, deliverables, dashboard QA and the latest audit report.{% endblock %}
 
@@ -7,8 +8,8 @@
 <section class="msme-hero">
   <div class="msme-hero-glow"></div>
   <div class="msme-hero-inner">
-    <div class="msme-eyebrow">Private client review</div>
-    <h1>MSME Outlet, from first call to today.</h1>
+    <div class="msme-eyebrow">MSME Outlet</div>
+    <h1>Project timeline</h1>
     <p>A dated record of the engagement: the discovery call, the deliverables, the dashboard QA, and the latest audit report. Every milestone links to the document or page from that stage.</p>
     <div class="msme-hero-meta">
       <span>Started <strong>26 November 2026</strong></span>
@@ -92,9 +93,6 @@
           <li>Vendor dashboard: menu routes, verification/KYC, finance and selling gates</li>
           <li>Onboarding: registration, the 9-step KYC flow and the dashboard hand-off</li>
         </ul>
-        <div class="msme-actions">
-          <a class="msme-button msme-button--ghost" href="{{ url_for('msme_qa') }}" rel="nofollow">Open the dashboard QA report</a>
-        </div>
       </div>
     </li>
 
@@ -115,14 +113,5 @@
       </div>
     </li>
   </ol>
-</section>
-
-<section class="msme-cta-panel">
-  <div>
-    <span class="msme-kicker">Need something changed?</span>
-    <h2>Tell me what you want adjusted.</h2>
-    <p>Scope, timeline or commercial figures can be updated before the next module starts.</p>
-  </div>
-  <a class="msme-button msme-button--light" href="https://wa.me/917015615471?text=Hi%20Parth%2C%20I%20want%20to%20share%20my%20notes%20on%20the%20MSME%20project." target="_blank" rel="noopener nofollow">Send your notes on WhatsApp</a>
 </section>
 {% endblock %}

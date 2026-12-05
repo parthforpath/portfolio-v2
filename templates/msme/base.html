@@ -12,6 +12,7 @@
 </head>
 <body class="msme-body">
   <div class="msme-shell">
+    {% if not hide_chrome %}
     <header class="msme-topbar">
       <a class="msme-brand" href="{{ url_for('msme_hub') }}" rel="nofollow">
         <span class="msme-brand-mark">PC</span>
@@ -24,15 +25,18 @@
         <a href="{{ url_for('msme_qa') }}" rel="nofollow" {% if request.path.startswith('/projects/msme/qa') %}aria-current="page"{% endif %}>Dashboard QA</a>
       </nav>
     </header>
+    {% endif %}
 
     <main>
       {% block content %}{% endblock %}
     </main>
 
+    {% if not hide_chrome %}
     <footer class="msme-footer">
       <span>MSME Outlet recovery project</span>
       <span>Private review links · Not indexed by search engines</span>
     </footer>
+    {% endif %}
   </div>
 
   {% if track_page %}

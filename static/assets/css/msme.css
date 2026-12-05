@@ -1,14 +1,14 @@
 body.msme-body {
-  --msme-ink: #131a2a;
-  --msme-muted: #5d6a7d;
-  --msme-bg: #f4f6fb;
+  --msme-ink: #1b2430;
+  --msme-muted: #566274;
+  --msme-bg: #f6f7f9;
   --msme-card: #ffffff;
-  --msme-line: #dfe5ef;
-  --msme-primary: #5b2bd9;
-  --msme-primary-dark: #3d1a9b;
-  --msme-green: #0f8a4a;
-  --msme-red: #c62828;
-  --msme-amber: #9a6200;
+  --msme-line: #d5dbe3;
+  --msme-primary: #1f4e8c;
+  --msme-primary-dark: #163a68;
+  --msme-green: #14602e;
+  --msme-red: #9b1c24;
+  --msme-amber: #7a5200;
   background: var(--msme-bg);
   color: var(--msme-ink);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -114,7 +114,7 @@ body.msme-body {
   position: relative;
   overflow: hidden;
   color: #fff;
-  background: linear-gradient(135deg, #111c35 0%, #1f3b72 52%, #5b2bd9 100%);
+  background: linear-gradient(135deg, #101c2e 0%, #1f4e8c 58%, #2f6fb8 100%);
 }
 
 .msme-hero {
@@ -128,7 +128,7 @@ body.msme-body {
   right: -140px;
   top: -220px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(150, 112, 255, 0.55), rgba(150, 112, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(127, 176, 238, 0.5), rgba(127, 176, 238, 0) 70%);
   pointer-events: none;
 }
 
@@ -346,18 +346,18 @@ body.msme-body {
 }
 
 .msme-tag--red {
-  background: rgba(198, 40, 40, 0.1);
-  color: var(--msme-red);
+  background: #fbdfe0;
+  color: #9b1c24;
 }
 
 .msme-tag--green {
-  background: rgba(15, 138, 74, 0.11);
-  color: var(--msme-green);
+  background: #dff3e6;
+  color: #14602e;
 }
 
 .msme-tag--amber {
-  background: rgba(154, 98, 0, 0.12);
-  color: var(--msme-amber);
+  background: #fdf0cf;
+  color: #7a5200;
 }
 
 .msme-deliverable h3,
@@ -448,13 +448,13 @@ body.msme-body {
   transform: translateY(-2px);
 }
 
-.msme-button--primary {
+.msme-body .msme-button--primary {
   background: var(--msme-primary);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(91, 43, 217, 0.22);
+  box-shadow: 0 10px 24px rgba(31, 78, 140, 0.22);
 }
 
-.msme-button--primary:hover {
+.msme-body .msme-button--primary:hover {
   background: var(--msme-primary-dark);
   color: #fff;
 }
@@ -464,13 +464,13 @@ body.msme-body {
   color: #fff !important;
 }
 
-.msme-button--ghost {
+.msme-body .msme-button--ghost {
   border-color: #cbd3e1;
   background: #fff;
   color: var(--msme-ink);
 }
 
-.msme-button--ghost:hover {
+.msme-body .msme-button--ghost:hover {
   border-color: var(--msme-primary);
   color: var(--msme-primary);
 }
