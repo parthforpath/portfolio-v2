@@ -2,7 +2,7 @@
 {% set track_page = 'hub' %}
 {% set hide_chrome = true %}
 {% block title %}MSME Outlet — Project Timeline | Parth Chopra{% endblock %}
-{% block meta_description %}Dated timeline of the MSME Outlet engagement: discovery call, deliverables, dashboard QA and the latest audit report.{% endblock %}
+{% block meta_description %}Dated timeline of the MSME Outlet engagement: discovery call, deliverables, dashboard QA, the audit report and the dashboard bug-fix proposal.{% endblock %}
 
 {% block content %}
 <section class="msme-hero">
@@ -101,13 +101,29 @@
       <div class="msme-timeline-body">
         <div class="msme-timeline-date">
           <time datetime="2026-12-05">5 December 2026</time>
-          <span class="msme-tag msme-tag--red">Current</span>
+          <span class="msme-tag msme-tag--green">QA report</span>
         </div>
         <h3>Dashboard UI test report</h3>
         <p>The audit HTML is now hosted on this portfolio. It maps the customer dashboard, vendor dashboard and onboarding/KYC flow with the results actually observed, including the 9-step KYC findings and the defects found along the way.</p>
         <div class="msme-actions">
           <a class="msme-button msme-button--primary" href="{{ url_for('msme_qa') }}" rel="nofollow">Open the dashboard test report</a>
           <a class="msme-button msme-button--ghost" href="{{ url_for('msme_qa', download=1) }}" rel="nofollow">Download the HTML</a>
+        </div>
+      </div>
+    </li>
+
+    <li class="msme-timeline-item">
+      <span class="msme-timeline-marker" aria-hidden="true"></span>
+      <div class="msme-timeline-body">
+        <div class="msme-timeline-date">
+          <time datetime="2026-12-10">10 December 2026</time>
+          <span class="msme-tag msme-tag--red">Current</span>
+        </div>
+        <h3>Dashboard bug-fix proposal</h3>
+        <p>The complete-flow re-test is done and the findings are priced. The proposal lists every dashboard issue found, the proposed fix for each, a 4-day delivery timeline and the budget in INR.</p>
+        <div class="msme-actions">
+          <a class="msme-button msme-button--primary" href="{{ url_for('msme_proposal_fix_plan') }}" rel="nofollow">Open the bug-fix proposal</a>
+          <a class="msme-button msme-button--ghost" href="{{ url_for('msme_proposal_fix_plan', download=1) }}" rel="nofollow">Download the HTML</a>
         </div>
         <p class="msme-timeline-note">This timeline and every document linked from it are set to noindex, nofollow, noarchive and nosnippet.</p>
       </div>

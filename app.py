@@ -43,6 +43,7 @@ MSME_DOCUMENTS = {
     },
     'proposal': {
         '01-proposal-client.html': 'MSME-Outlet-Remediation-Proposal.html',
+        'MSME-Outlet-Dashboard-QA-Bug-Fix-Proposal.html': 'MSME-Outlet-Dashboard-QA-Bug-Fix-Proposal.html',
     },
     'qa': {
         'MSME-Outlet-Dashboard-UI-Test-Report.html': 'MSME-Outlet-Dashboard-UI-Test-Report.html',
@@ -53,7 +54,7 @@ MSME_PDFS = {
     'proposal': ('msme-proposal-2026-11-30.pdf', 'MSME-Outlet-Remediation-Proposal.pdf'),
 }
 MSME_TRACKABLE_PAGES = {
-    'hub', 'audit', 'proposal', 'qa', 'audit-document', 'proposal-document',
+    'hub', 'audit', 'proposal', 'qa', 'proposal-fix', 'audit-document', 'proposal-document',
     'audit-pdf', 'proposal-pdf',
 }
 
@@ -287,6 +288,11 @@ def msme_qa():
     return serve_msme_document('qa', 'MSME-Outlet-Dashboard-UI-Test-Report.html', 'qa')
 
 
+@app.route('/projects/msme/proposal/fix-plan/')
+def msme_proposal_fix_plan():
+    return serve_msme_document('proposal', 'MSME-Outlet-Dashboard-QA-Bug-Fix-Proposal.html', 'proposal-fix')
+
+
 def serve_msme_document(folder, filename, page):
     if filename not in MSME_DOCUMENTS.get(folder, {}):
         abort(404)
@@ -343,7 +349,7 @@ def msme_proposal_document(filename):
 def msme_track():
     payload = request.get_json(silent=True) or {}
     page = payload.get('page')
-    if page not in {'hub', 'audit', 'proposal'}:
+    if page not in {'hub', 'audit', 'proposal', 'qa', 'proposal-fix'}:
         return '', 204
     record_msme_view(page, payload.get('event_type', 'view'), payload.get('path') or request.referrer or request.path)
     return '', 204

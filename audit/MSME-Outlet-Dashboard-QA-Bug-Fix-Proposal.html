@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>MSME Outlet — Dashboard QA Bug Fix Proposal</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--surface:#fff;--surface2:#eef1f5;--border:#d5dbe3;--text:#1b2430;--muted:#566274;--accent:#1f4e8c;--ok:#dff3e6;--okf:#14602e;--warn:#fdf0cf;--warnf:#7a5200;--bad:#fbdfe0;--badf:#9b1c24;--low:#e4e8ee;--lowf:#3c4757}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:1.7rem;margin:0 0 6px;line-height:1.2}h2{font-size:1.15rem;margin:28px 0 10px}h3{font-size:1rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}.stat b{display:block;font-size:1.45rem;line-height:1.1}.stat span{color:var(--muted);font-size:.84rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:#f8fafc}
+tr:last-child td{border-bottom:0}
+.sev{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.h{background:var(--bad);color:var(--badf)}.m{background:var(--warn);color:var(--warnf)}.l{background:var(--low);color:var(--lowf)}.q{background:#e8f0fa;color:var(--accent)}
+code{font-size:.86em;background:var(--surface2);padding:0 4px;border-radius:4px;overflow-wrap:anywhere;word-break:break-word}
+.note{color:var(--muted);font-size:.9rem}
+ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+.total-row td{font-weight:700;background:#f8fafc}
+.footer{margin-top:28px;color:var(--muted);font-size:.84rem}
+.badge{display:inline-block;background:#e8f0fa;color:var(--accent);padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:10px}
+a{color:var(--accent)}
+.back{max-width:1040px;margin:0 auto;padding:18px 18px 0;font-size:.9rem}.back a{text-decoration:none}
+.ok{color:var(--okf);font-weight:700}.bad{color:var(--badf);font-weight:700}
+@media (max-width:720px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--border);padding:8px 0}td{border:0;padding:4px 0}td::before{content:attr(data-label);display:block;color:var(--muted);font-size:.76rem;font-weight:700;text-transform:uppercase;margin-bottom:2px}.total-row td::before{display:none}}
+@media print{body{background:#fff}.wrap{padding:0;max-width:none}.card,.stat{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="back"><a href="/projects/msme/" rel="nofollow">← Back to the MSME timeline</a></div>
+<div class="wrap">
+  <div class="badge">MSME Outlet · Private client document</div>
+  <h1>Dashboard QA — Bug Fix Proposal</h1>
+  <p class="sub">Scope based on the dashboard audit and the complete-flow re-test completed on 10 December 2026 (customer dashboard, vendor dashboard, registration, KYC and selling activation).</p>
+  <div class="meta">
+    <span>Prepared: 10 December 2026</span>
+    <span>Prepared by: Parth Chopra</span>
+    <span>Environment: local QA clone · not the live portal</span>
+    <span>Reference: <a href="https://www.parthchopra.online/projects/msme/qa/">Dashboard QA report</a></span>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><b>14</b><span>Issues identified</span></div>
+    <div class="stat"><b>4</b><span>High priority</span></div>
+    <div class="stat"><b>8</b><span>Medium priority</span></div>
+    <div class="stat"><b>2</b><span>Low priority</span></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Summary</h2>
+    <p style="margin:0">The re-test confirmed the first blocker and found the next one. The 8-step Shiprocket KYC wizard is real and renders correctly once <code>kyc_enabled</code> is stored as the string <code>'1'</code>. However, the wizard still cannot be completed: the Cashfree verification client does not send the required <code>x-cf-signature</code> header, so the very first call (Aadhaar OTP) fails with “x-cf-signature missing in the request header”. Even with KYC simulated as complete, selling stays gated behind an admin-assigned Shiprocket pickup code and phone verification, and product management unlocks only after both. The proposal below covers the 14 issues found, regression testing, deployment and a live smoke test.</p>
+  </div>
+
+  <h2>What the complete-flow audit verified</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Flow step</th><th>Result</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Flow step">KYC enable + menu</td><td data-label="Result"><span class="ok">Works after fix</span></td><td data-label="Evidence">With <code>kyc_enabled='1'</code>, “Verify Account” appears in the Dokan menu and the wizard page loads.</td></tr>
+        <tr><td data-label="Flow step">8-step wizard render</td><td data-label="Result"><span class="ok">Works</span></td><td data-label="Evidence">Aadhaar, PAN, GST, Bank, Udyam, Certificates, Address, Phone all render; step 1 is active and later steps stay gated.</td></tr>
+        <tr><td data-label="Flow step">Aadhaar OTP</td><td data-label="Result"><span class="bad">Blocked</span></td><td data-label="Evidence">AJAX reaches Cashfree and returns “x-cf-signature missing in the request header”. No OTP is sent.</td></tr>
+        <tr><td data-label="Flow step">KYC completion view</td><td data-label="Result"><span class="ok">Works when simulated</span></td><td data-label="Evidence">With all steps marked complete, the page shows “Account Verified Successfully” and the certificate section.</td></tr>
+        <tr><td data-label="Flow step">Selling activation</td><td data-label="Result"><span class="bad">Blocked</span></td><td data-label="Evidence">After KYC, “Pickup Code Required” blocks product management; after a pickup code, “Phone Verification Pending” remains.</td></tr>
+        <tr><td data-label="Flow step">Add product</td><td data-label="Result"><span class="ok">Works after gates</span></td><td data-label="Evidence">With KYC + pickup code + phone simulated, the product editor form renders (<code>post_title</code>, Dokan product form).</td></tr>
+        <tr><td data-label="Flow step">Customer → vendor upgrade</td><td data-label="Result"><span class="ok">Works</span></td><td data-label="Evidence">“Become a Vendor” opens <code>/my-account/account-migration/</code> with name, shop, URL, phone and T&amp;C fields.</td></tr>
+        <tr><td data-label="Flow step">Vendor sign-up form</td><td data-label="Result"><span class="ok">Works</span></td><td data-label="Evidence">“I am a vendor” reveals required shop fields; creates a seller account. Login then requires Dokan email verification.</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0">These results are from a local QA clone with test users and test data. No live vendor settings or live KYC credentials were changed.</p>
+  </div>
+
+  <h2>Bug list and fix scope</h2>
+  <div class="card" style="padding:0;overflow:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Severity</th>
+          <th>Issue found</th>
+          <th>Proposed fix</th>
+          <th>Estimate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="#">1</td>
+          <td data-label="Severity"><span class="sev h">High</span></td>
+          <td data-label="Issue found"><b>KYC wizard hidden by settings type mismatch.</b><br><span class="note"><code>is_kyc_enabled()</code> requires <code>'1'</code>, but the option was saved as boolean <code>true</code>. No “Verify Account” menu appeared.</span></td>
+          <td data-label="Proposed fix">Normalise the stored value and make the enable check accept both boolean and string; migrate the existing option. Confirm the menu and wizard render.</td>
+          <td data-label="Estimate">2.5 hrs</td>
+        </tr>
+        <tr>
+          <td data-label="#">2</td>
+          <td data-label="Severity"><span class="sev h">High</span></td>
+          <td data-label="Issue found"><b>All Cashfree KYC verification calls fail.</b><br><span class="note">The client sends <code>x-client-id</code> and <code>x-client-secret</code> only. Cashfree returns “x-cf-signature missing in the request header”, so Aadhaar OTP cannot be sent; PAN, GST, bank, Udyam and DL calls will fail the same way.</span></td>
+          <td data-label="Proposed fix">Implement the required Cashfree signature header (HMAC per the Secure ID API spec), add it to every verification request, and re-test each endpoint against sandbox credentials.</td>
+          <td data-label="Estimate">4 hrs</td>
+        </tr>
+        <tr>
+          <td data-label="#">3</td>
+          <td data-label="Severity"><span class="sev h">High</span></td>
+          <td data-label="Issue found"><b>Second 9-step form is dead code.</b><br><span class="note">Unused <code>[msme_vendor_kyc_verification]</code> shortcode has no backend and calls an undefined submit handler.</span></td>
+          <td data-label="Proposed fix">Remove or disable the dead shortcode/markup path so there is one KYC source of truth.</td>
+          <td data-label="Estimate">1.5 hrs</td>
+        </tr>
+        <tr>
+          <td data-label="#">4</td>
+          <td data-label="Severity"><span class="sev h">High</span></td>
+          <td data-label="Issue found"><b>Selling activation has dead ends.</b><br><span class="note">After KYC, “Pickup Code Required” blocks product management and offers only “Contact Admin” with no request action. After a pickup code is assigned, “Phone Verification Pending” remains until Shiprocket verifies the pickup phone.</span></td>
+          <td data-label="Proposed fix">Add a clear admin-visible pickup-code request path (notification/queue), explain the phone-verification dependency, and stop the dashboard from presenting a dead end. Keep the actual unlock admin-controlled.</td>
+          <td data-label="Estimate">3 hrs</td>
+        </tr>
+        <tr>
+          <td data-label="#">5</td>
+          <td data-label="Severity"><span class="sev m">Medium</span></td>
+          <td data-label="Issue found"><b><code>/vendor-registration/</code> is a dead end for logged-in users.</b><br><span class="note">Shows “You are already logged in”. The working path is My Account → Become a Vendor → account migration, but the registration page does not redirect there.</span></td>
+          <td data-label="Proposed fix">Redirect logged-in customers to the account-migration form (or show an inline upgrade CTA) instead of the dead-end notice.</td>
+          <td data-label="Estimate">2 hrs</td>
+        </tr>
+        <tr>
+          <td data-label="#">6</td>
+          <td data-label="Severity"><span class="sev m">Medium</span></td>
+          <td data-label="Issue found"><b>Vendor sign-up requires email verification with no warning.</b><br><span class="note">Dokan Pro creates the seller, then blocks first login until the email is verified. The form does not say this, and local mail is not configured.</span></td>
+          <td data-label="Proposed fix">Add the verification notice to the form and success screen, confirm transactional email delivery, and document the required mailbox setup.</td>
+          <td data-label="Estimate">1 hr</td>
+        </tr>
+        <tr>
+          <td data-label="#">7</td>
+          <td data-label="Severity"><span class="sev m">Medium</span></td>
+          <td data-label="Issue found"><b>Cached orders page shows login/register to a logged-in customer.</b><br><span class="note">WP Rocket serves the anonymous layout for <code>/my-account/orders/</code> without a cache-buster.</span></td>
+          <td data-label="Proposed fix">Exclude My Account/order endpoints from page cache and verify customer-specific pages are never publicly cached.</td>
+          <td data-label="Estimate">1.5 hrs</td>
+        </tr>
+        <tr>
+          <td data-label="#">8</td>
+          <td data-label="Severity"><span class="sev m">Medium</span></td>
+          <td data-label="Issue found"><b>Billing/shipping address endpoints return 404.</b><br><span class="note">Endpoint/link format mismatch (<code>edit-address/billing</code> vs <code>edit-address-billing</code>).</span></td>
+          <td data-label="Proposed fix">Align WooCommerce endpoint slugs and links; confirm both edit screens open from the account page.</td>
+          <td data-label="Estimate">1.5 hrs</td>
+        </tr>
+        <tr>
+          <td data-label="#">9</td>
+          <td data-label="Severity"><span class="sev m">Medium</span></td>
+          <td data-label="Issue found"><b>Duplicate “Returns &amp; Refunds” in account navigation.</b><br><span class="note">Returns and RMA both render under the same label.</span></td>
+          <td data-label="Proposed fix">Deduplicate or rename so Returns and RMA are distinct and each appears once.</td>
+          <td data-label="Estimate">1 hr</td>
+        </tr>
+        <tr>
+          <td data-label="#">10</td>
+          <td data-label="Severity"><span class="sev m">Medium</span></td>
+          <td data-label="Issue found"><b>Order analytics tables are empty.</b><br><span class="note"><code>wc_order_stats</code> and the product lookup table have 0 rows; reports show 0 despite orders existing.</span></td>
+          <td data-label="Proposed fix">Run/repair the WooCommerce analytics sync, verify HPOS/report settings, and confirm vendor reports reflect real orders.</td>
+          <td data-label="Estimate">2 hrs</td>
+        </tr>
+        <tr>
+          <td data-label="#">11</td>
+          <td data-label="Severity"><span class="sev m">Medium</span></td>
+          <td data-label="Issue found"><b>Vendor notifications script 404s.</b><br><span class="note"><code>vendor-notifications.js</code> is enqueued from <code>/wp-content/plugins/public/…</code> (one directory too high), so the file never loads.</span></td>
+          <td data-label="Proposed fix">Correct the plugin URL depth so the script resolves to <code>/wp-content/plugins/shiprocket-multivendor-plugin/public/js/…</code>.</td>
+          <td data-label="Estimate">0.5 hr</td>
+        </tr>
+        <tr>
+          <td data-label="#">12</td>
+          <td data-label="Severity"><span class="sev m">Medium</span></td>
+          <td data-label="Issue found"><b>JavaScript error on dashboard pages.</b><br><span class="note">An inline AddressValidator script uses bare <code>$</code> while WordPress jQuery is in no-conflict mode, throwing “$ is not a function” and stopping the rest of that script.</span></td>
+          <td data-label="Proposed fix">Wrap the inline script with <code>jQuery(function($){…})</code> and verify the address/pickup UI still behaves.</td>
+          <td data-label="Estimate">1 hr</td>
+        </tr>
+        <tr>
+          <td data-label="#">13</td>
+          <td data-label="Severity"><span class="sev l">Low</span></td>
+          <td data-label="Issue found"><b>Duplicate DOM IDs on My Account.</b><br><span class="note">Two <code>#username</code>/<code>#password</code> inputs exist (main login form and sidebar login form), which is invalid HTML and can confuse autofill/JS.</span></td>
+          <td data-label="Proposed fix">Give the sidebar form unique IDs or remove the duplicate login form from the My Account template.</td>
+          <td data-label="Estimate">0.5 hr</td>
+        </tr>
+        <tr>
+          <td data-label="#">14</td>
+          <td data-label="Severity"><span class="sev l">Low</span></td>
+          <td data-label="Issue found"><b>Copy and route polish.</b><br><span class="note">“Your wholesale customer request send to the admin” should be “sent”. Some hash routes 404 when opened directly.</span></td>
+          <td data-label="Proposed fix">Fix copy and add safe redirects/links for common dashboard routes where needed.</td>
+          <td data-label="Estimate">1 hr</td>
+        </tr>
+        <tr>
+          <td data-label="#">15</td>
+          <td data-label="Severity"><span class="sev q">QA</span></td>
+          <td data-label="Issue found"><b>Regression testing and live verification.</b><br><span class="note">Required to confirm fixes do not break existing vendor/customer flows.</span></td>
+          <td data-label="Proposed fix">Re-test every fix on staging, then verify on live after deployment; provide a short pass/fail status note.</td>
+          <td data-label="Estimate">4 hrs</td>
+        </tr>
+        <tr class="total-row">
+          <td data-label="" colspan="4">Estimated total (implementation + QA)</td>
+          <td data-label="Estimate">27 hrs</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Timeline</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Phase</th><th>Work</th><th>Duration</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Phase">Day 1</td><td data-label="Work">Fix KYC enable/storage, add the Cashfree signature header, re-test the verification calls, remove the dead duplicate form.</td><td data-label="Duration">1 working day</td></tr>
+        <tr><td data-label="Phase">Day 2</td><td data-label="Work">Fix the registration dead ends, email-verification notice, pickup-code/phone activation path, and selling-state handling.</td><td data-label="Duration">1 working day</td></tr>
+        <tr><td data-label="Phase">Day 3</td><td data-label="Work">Fix cache, address endpoints, menu duplication, analytics sync, notification script path, JS error and copy issues.</td><td data-label="Duration">1 working day</td></tr>
+        <tr><td data-label="Phase">Day 4</td><td data-label="Work">Staging regression QA, deploy approved fixes to live, live smoke test and client walkthrough.</td><td data-label="Duration">1 working day</td></tr>
+        <tr class="total-row"><td data-label="Phase">Total</td><td data-label="Work">End-to-end fix + QA + live verification</td><td data-label="Duration">4 working days</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0">Timeline starts after access confirmation and confirmation that the Shiprocket 8-step wizard is the single source of truth. Live deployment is scheduled in a low-traffic window.</p>
+  </div>
+
+  <h2>Budget estimate (INR)</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Item</th><th>Hours</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Item">Dashboard bug fixes (14 issues)</td><td data-label="Hours">23 hrs</td><td data-label="Amount">₹23,000</td></tr>
+        <tr><td data-label="Item">QA, staging/live verification &amp; deployment support</td><td data-label="Hours">4 hrs</td><td data-label="Amount">₹4,000</td></tr>
+        <tr class="total-row"><td data-label="Item">Total estimated budget</td><td data-label="Hours">27 hrs</td><td data-label="Amount">₹27,000</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0">Estimate based on 27 hours at ₹1,000/hour. Taxes extra if applicable. This covers the dashboard-audit issues listed above only; new issues found outside this scope, third-party API plan/credential costs, or major redesign work will be estimated separately.</p>
+  </div>
+
+  <h2>Assumptions &amp; dependencies</h2>
+  <div class="card">
+    <ul>
+      <li>The Shiprocket 8-step wizard is confirmed as the single KYC flow; the msme-kyc duplicate is removed.</li>
+      <li>Cashfree Secure ID verification credentials and the signature specification are available, or a sandbox account is provided for testing.</li>
+      <li>Shiprocket admin access is available so pickup-code assignment and phone verification can be tested end to end.</li>
+      <li>Staging and live admin/hosting access is provided for deployment and verification.</li>
+      <li>The PHP 8.4 Dokan Pro <code>Withdraw/Helper.php</code> compatibility fix already applied in the QA environment will be reviewed for live as part of deployment.</li>
+      <li>Selling/KYC enforcement settings will not be enabled for real live vendors without explicit confirmation.</li>
+    </ul>
+  </div>
+
+  <h2>Acceptance criteria</h2>
+  <div class="card">
+    <ul>
+      <li>The Verify Account menu and all 8 wizard steps render for an enabled vendor.</li>
+      <li>Aadhaar OTP, PAN, GST, bank, Udyam and certificate calls return clean success/validation responses from Cashfree.</li>
+      <li>An approved vendor can complete KYC, receive a pickup code, pass phone verification, and add a product without a dead end.</li>
+      <li>A logged-in customer can reach the vendor upgrade form; <code>/vendor-registration/</code> no longer dead-ends.</li>
+      <li>My Account orders and address pages load correctly for a logged-in customer.</li>
+      <li>Vendor reports show correct values after the analytics sync.</li>
+      <li>No JavaScript errors from the Shiprocket inline scripts on dashboard pages.</li>
+      <li>A post-fix QA checklist is shared with pass/fail status for each item.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Private document — prepared for MSME Outlet review. Not indexed. Reference audit: <a href="https://www.parthchopra.online/projects/msme/qa/">https://www.parthchopra.online/projects/msme/qa/</a>. This proposal describes work to be done; it does not claim that dashboard fixes are already live.</p>
+</div>
+</body>
+</html>

@@ -125,15 +125,15 @@ th { color: var(--muted); font-size: .82rem; font-weight: 600; }
   <h1>MSME Outlet — Dashboard UI Test Map</h1>
   <p class="sub">Customer dashboard, vendor dashboard, vendor onboarding and KYC flow — actual QA results.</p>
   <div class="meta">
-    <span>QA date: 5 Dec 2026</span>
+    <span>QA date: 5 Dec 2026 · re-tested 10 Dec 2026</span>
     <span>Site: http://localhost:8088</span>
     <span>Stack: WordPress 7.1.5 · WooCommerce 9.7.1 · Dokan Lite 5.2.1 / Pro 4.0.3 · PHP 8.4</span>
     <span>Test data: audit users only</span>
   </div>
 
   <div class="verdict">
-    <b>Verdict:</b> the customer dashboard renders and shows real orders. The vendor dashboard renders and every menu route returns 200, but all selling actions are blocked because the test vendors are unverified. The 8-step KYC wizard <b>is implemented</b> (Shiprocket: Aadhaar → PAN → GST → Bank → Udyam → Certificates → Address → Phone; 9 steps when DL is enabled) but it is <b>switched off by a settings type bug</b>: <code>is_kyc_enabled()</code> requires the string <code>'1'</code> while the option stores boolean <code>true</code>. So no “Verify Account” menu appears and the KYC page says “KYC verification is not currently enabled.” The dashboard instead exposes Dokan’s 4 upload methods, and a second msme-kyc 9-step form is dead mock code.
-    <p>Where a result differs from the earlier “all working” summary, this map uses what the site actually returned today.</p>
+    <b>Verdict (updated 10 Dec 2026):</b> the first blocker is confirmed and the next one is now identified. The 8-step Shiprocket KYC wizard is real and <b>renders correctly once <code>kyc_enabled</code> is stored as the string <code>'1'</code></b> — “Verify Account” appears and all eight steps load. But the flow still cannot be completed: the Cashfree client does not send the required <code>x-cf-signature</code> header, so the Aadhaar OTP call fails with “x-cf-signature missing in the request header”. Even with KYC simulated as complete, selling stays gated behind an admin-assigned Shiprocket pickup code and phone verification. Customer-to-vendor upgrade works via “Become a Vendor” → account migration; <code>/vendor-registration/</code> remains a dead end for logged-in users. All results are from a local QA clone, not the live portal.
+    <p>Where a result differs from the earlier “all working” summary, this map uses what the site actually returned.</p>
   </div>
 
   <div class="summary" id="summary" aria-label="Totals"></div>
@@ -141,27 +141,30 @@ th { color: var(--muted); font-size: .82rem; font-weight: 600; }
   <h2>Bugs found (in dashboard scope)</h2>
   <div class="box">
     <ol>
-      <li><span class="sev h">High</span><b>The 8-step KYC wizard is hidden by a settings type bug.</b> <code>Shiprocket_KYC_Verification_Service::is_kyc_enabled()</code> requires <code>kyc_enabled === '1'</code>, but <code>shiprocket_kyc_settings['kyc_enabled']</code> is boolean <code>true</code>. Result: no “Verify Account” menu and the KYC page says “KYC verification is not currently enabled.” The msme-kyc activation hook wrote that boolean value.</li>
-      <li><span class="sev h">High</span><b>The KYC wizard page renders nothing.</b> <code>/dashboard/kyc-verification/</code> returns 200, but the article body is only the “not currently enabled” notice. None of the 8 steps (Aadhaar, PAN, GST, Bank, Udyam, Certificates, Address, Phone) render.</li>
-      <li><span class="sev h">High</span><b>A second 9-step form is dead code.</b> <code>[msme_vendor_kyc_verification]</code> is used on 0 pages, has no backend, and “Finish” calls an undefined <code>submitKYCForm()</code>. It duplicates the real Shiprocket wizard and should be removed or wired up.</li>
-      <li><span class="sev h">High</span><b>Customer sign-up skips onboarding.</b> The account page button is “Go to Vendor Dashboard” and links straight to <code>/dashboard/</code>. There is no “Sign up as Vendor” step and no redirect to the KYC flow.</li>
-      <li><span class="sev h">High</span><b>/vendor-registration/ cannot be used by a logged-in customer.</b> It returns “You are already logged in” instead of the onboarding form.</li>
-      <li><span class="sev h">High</span><b>All four vendor/customer test accounts are blocked from selling.</b> 235, 236, 237 and 238 all have <code>dokan_enable_selling=no</code> and <code>shiprocket_kyc_dormant=yes</code>. The dashboard shows “Your account is not enabled for selling”, so product add/remove, orders, finance and withdraw cannot be exercised.</li>
+      <li><span class="sev h">High</span><b>KYC wizard hidden by a settings type mismatch.</b> <code>Shiprocket_KYC_Verification_Service::is_kyc_enabled()</code> requires <code>kyc_enabled === '1'</code>, but the option was saved as boolean <code>true</code>. With <code>'1'</code> the “Verify Account” menu and wizard appear, which confirms the root cause.</li>
+      <li><span class="sev h">High</span><b>All Cashfree KYC verification calls fail.</b> The client sends <code>x-client-id</code> and <code>x-client-secret</code> only. Cashfree returns <b>“x-cf-signature missing in the request header”</b>, so no Aadhaar OTP is sent. PAN, GST, bank, Udyam and DL calls use the same client and will fail the same way.</li>
+      <li><span class="sev h">High</span><b>A second 9-step form is dead code.</b> <code>[msme_vendor_kyc_verification]</code> is used on 0 pages, has no backend, and “Finish” calls an undefined <code>submitKYCForm()</code>.</li>
+      <li><span class="sev h">High</span><b>Selling activation has dead ends.</b> After KYC, product management is blocked by a “Pickup Code Required” modal that offers only “Contact Admin” with no request action. After a pickup code is assigned, “Phone Verification Pending” remains until Shiprocket verifies the pickup phone.</li>
+      <li><span class="sev m">Medium</span><b><code>/vendor-registration/</code> cannot be used by a logged-in customer.</b> It returns “You are already logged in”. The working path is My Account → Become a Vendor → <code>/my-account/account-migration/</code>, but the registration page does not redirect there.</li>
+      <li><span class="sev m">Medium</span><b>Vendor sign-up requires email verification with no warning.</b> Dokan Pro creates the seller, then blocks first login until the email is verified. The form does not say this, and local mail is not configured, so the new account is created but unusable.</li>
       <li><span class="sev m">Medium</span><b>Cached orders page shows the login form to a logged-in customer.</b> <code>/my-account/orders/</code> without a cache-buster returned the anonymous login/register layout. With a cache-buster the order table appeared. WP Rocket is caching a logged-in page.</li>
       <li><span class="sev m">Medium</span><b>Billing and shipping address endpoints return 404.</b> <code>/my-account/edit-address/billing/</code> and <code>/my-account/edit-address-shipping/</code> 404. <code>/my-account/edit-address-billing/</code> works, so the link and endpoint disagree.</li>
       <li><span class="sev m">Medium</span><b>Duplicate “Returns &amp; Refunds” in account navigation.</b> The menu renders the item twice (returns + RMA).</li>
-      <li><span class="sev m">Medium</span><b>Order analytics tables are empty.</b> <code>wp_wc_order_stats</code> and <code>wp_wc_order_product_lookup</code> have 0 rows, so vendor reports/statements calculate 0 even though 3 orders exist.</li>
-      <li><span class="sev m">Medium</span><b>Customer test accounts are vendors.</b> audit_customer1 (237) and audit_customer2 (238) have role <code>seller</code>, not <code>customer</code>, so the pure customer dashboard was not exercised.</li>
+      <li><span class="sev m">Medium</span><b>Order analytics tables are empty.</b> <code>wp_wc_order_stats</code> and <code>wp_wc_order_product_lookup</code> have 0 rows, so vendor reports/statements calculate 0 even though orders exist.</li>
+      <li><span class="sev m">Medium</span><b>Vendor notifications script 404s.</b> <code>vendor-notifications.js</code> is enqueued from <code>/wp-content/plugins/public/…</code> — one directory too high — so the file never loads.</li>
+      <li><span class="sev m">Medium</span><b>JavaScript error on dashboard pages.</b> An inline AddressValidator script uses bare <code>$</code> while WordPress jQuery is in no-conflict mode, throwing “$ is not a function” and stopping the rest of that script.</li>
+      <li><span class="sev l">Low</span><b>Duplicate DOM IDs on My Account.</b> Two <code>#username</code>/<code>#password</code> inputs exist (main login form and sidebar login form), which is invalid HTML and can confuse autofill/JS.</li>
       <li><span class="sev l">Low</span><b>Copy and route polish.</b> “Your wholesale customer request send to the admin” (should be “sent”). Server-side URLs such as <code>/dashboard/statement/</code>, <code>/dashboard/finance/</code>, <code>/dashboard/announcements/</code> 404 — those pages are hash routes under <code>/dashboard/new/#…</code> and cannot be bookmarked.</li>
+      <li><span class="sev l">Low</span><b>Test customer accounts were vendors.</b> audit_customer1 (237) and audit_customer2 (238) had role <code>seller</code>. 237 was corrected to <code>customer</code> during this re-test; 238 remains a seller.</li>
     </ol>
   </div>
 
   <h2>Questions for the team</h2>
   <div class="box">
     <ul>
-      <li>Which verification is the source of truth: Dokan’s 4 document uploads, the Shiprocket 8-step wizard, or the msme-kyc 9-step form? Three exist; only one should be live, and the dashboard must show it.</li>
-      <li>Should “Go to Vendor Dashboard” become “Sign up as Vendor” and route to onboarding first, then to the KYC flow?</li>
-      <li>Should test vendors 235/236 be approved for selling so product, finance and withdraw actions can be tested? Right now every action is gated.</li>
+      <li>Confirm the Shiprocket 8-step wizard is the single source of truth, so the Dokan uploads and the msme-kyc 9-step form can be retired.</li>
+      <li>Provide Cashfree Secure ID credentials and the signature specification (or a sandbox account) so the missing <code>x-cf-signature</code> header can be implemented and tested.</li>
+      <li>Who assigns the Shiprocket pickup code after KYC, and how should the vendor request it? The dashboard currently only says “Contact Admin”.</li>
       <li>Is the empty <code>wc_order_stats</code> table expected after the HPOS migration, or does the analytics sync need to be run?</li>
     </ul>
   </div>
@@ -172,12 +175,13 @@ th { color: var(--muted); font-size: .82rem; font-weight: 600; }
       <thead><tr><th>User</th><th>ID</th><th>Role</th><th>Selling</th><th>KYC state</th></tr></thead>
       <tbody>
         <tr><td>audit_admin</td><td>234</td><td>administrator</td><td>—</td><td>—</td></tr>
-        <tr><td>audit_vendor1</td><td>235</td><td>seller</td><td>no</td><td>dormant / unverified</td></tr>
-        <tr><td>audit_vendor2</td><td>236</td><td>seller</td><td>no</td><td>dormant / unverified</td></tr>
-        <tr><td>audit_customer1</td><td>237</td><td>seller (not customer)</td><td>no</td><td>dormant / unverified</td></tr>
-        <tr><td>audit_customer2</td><td>238</td><td>seller (not customer)</td><td>no</td><td>dormant / unverified</td></tr>
+        <tr><td>audit_vendor1</td><td>235</td><td>seller</td><td>yes (KYC simulated)</td><td>complete in QA</td></tr>
+        <tr><td>audit_vendor2</td><td>236</td><td>seller</td><td>no</td><td>unverified</td></tr>
+        <tr><td>audit_customer1</td><td>237</td><td>customer (corrected)</td><td>no</td><td>—</td></tr>
+        <tr><td>audit_customer2</td><td>238</td><td>seller (still)</td><td>no</td><td>unverified</td></tr>
         <tr><td>audit_manager</td><td>239</td><td>shop_manager</td><td>—</td><td>—</td></tr>
         <tr><td>audit_staff</td><td>240</td><td>vendor_staff</td><td>—</td><td>—</td></tr>
+        <tr><td>auditvendornew</td><td>242</td><td>seller (new)</td><td>yes</td><td>email not verified</td></tr>
       </tbody>
     </table>
     <p style="color:var(--muted);font-size:.9rem;margin:6px 0 2px;">The test accounts share one QA password (withheld from this hosted copy). The local accounts were verified with <code>wp user check-password</code>.</p>
@@ -190,6 +194,8 @@ th { color: var(--muted); font-size: .82rem; font-weight: 600; }
       <li>Products: 3 published by audit_vendor1 — Pan Card Assistance, Passport Correction Service, Ration Card Service.</li>
       <li>Withdraw: one legacy row for user 66 (₹494, approved). No withdraw rows for 235/236.</li>
       <li>Dokan verification requests: 0 rows.</li>
+      <li>New vendor account: auditvendornew (242, seller) created through the “I am a vendor” registration form; login is pending Dokan email verification.</li>
+      <li>QA-only KYC simulation: 235 has all document steps, certificate step, address and phone marked complete, plus a test pickup code, to exercise the selling/product flow. These flags are test data, not live settings.</li>
     </ul>
   </div>
 
@@ -197,13 +203,32 @@ th { color: var(--muted); font-size: .82rem; font-weight: 600; }
   <div class="box">
     <ul>
       <li><b>PHP 8.4 compatibility fix</b> in Dokan Pro <code>includes/Withdraw/Helper.php</code> — array cast around the <code>array_filter()</code> result. This stops the fatal error and keeps the site up.</li>
-      <li><b>Page 5056 (Vendor Registration)</b> set to <code>[dokan-vendor-registration]</code>. This shows Dokan’s registration form to logged-out visitors, but logged-in customers get “You are already logged in”.</li>
-      <li><b>Page 25283 (Vendor Onboarding)</b> set to <code>[msme_vendor_kyc_process]</code>. This is the static 9-step description only.</li>
-      <li><b>msme-kyc plugin 1.0 activated.</b> It adds a 9-step markup, but <code>[msme_vendor_kyc_verification]</code> is unused and there is no backend save. It is a duplicate of the Shiprocket wizard, not the flow the dashboard uses.</li>
+      <li><b>Shiprocket KYC enabled for QA:</b> <code>shiprocket_kyc_settings['kyc_enabled']</code> changed from boolean <code>true</code> to string <code>'1'</code>. This proves the settings mismatch was the reason the wizard was hidden. The same correction must be applied in code/migration, not just the database.</li>
+      <li><b>Dormancy and selling gates adjusted for QA only:</b> dormancy disabled, <code>dokan_enable_selling=yes</code> for 235/236, and KYC document/address/certificate steps plus a test pickup code marked complete on 235 to exercise downstream pages.</li>
+      <li><b>Page 5056 (Vendor Registration)</b> set to <code>[dokan-vendor-registration]</code>. Logged-out visitors get the form; logged-in customers still get “You are already logged in”.</li>
+      <li><b>Page 25283 (Vendor Onboarding)</b> set to <code>[msme_vendor_kyc_process]</code> — the static 9-step description only.</li>
+      <li><b>msme-kyc plugin 1.0 activated.</b> It adds a 9-step markup, but <code>[msme_vendor_kyc_verification]</code> is unused and has no backend save. It is a duplicate of the Shiprocket wizard.</li>
       <li><b>Dokan settings</b>: <code>new_seller_enable_selling=kyc_required</code>, <code>product_status=pending</code>, <code>admin_percentage=0</code>.</li>
-      <li><b>Shiprocket KYC</b>: <code>cert_enabled=1</code>, <code>cert_block_uncertified=1</code>, <code>enforce_pan_gst_match=1</code>, dormancy enabled at 72h. <code>kyc_enabled</code> was written as boolean <code>true</code>, which the enabler rejects.</li>
+      <li><b>Shiprocket KYC:</b> <code>cert_enabled=1</code>, <code>cert_block_uncertified=1</code>, <code>enforce_pan_gst_match=1</code>.</li>
     </ul>
-    <p style="color:var(--muted);font-size:.9rem;margin:6px 0 2px;">Net effect: the gates are on and the wizard is coded, but the boolean/string mismatch keeps it disabled. The visible fallback is Dokan’s 4-document verification, so vendors stay blocked.</p>
+    <p style="color:var(--muted);font-size:.9rem;margin:6px 0 2px;">Net effect: the wizard is enabled and renders, but Cashfree verification still fails on the missing signature header. The selling state was exercised with QA-only simulated flags. No live portal settings or credentials were changed.</p>
+  </div>
+
+  <h2>Complete-flow re-test (after enabling KYC)</h2>
+  <div class="box">
+    <table>
+      <thead><tr><th>Step</th><th>Result</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Verify Account menu</td><td>Pass</td><td>Appears in the Dokan menu when <code>kyc_enabled='1'</code>.</td></tr>
+        <tr><td>8-step wizard render</td><td>Pass</td><td>Aadhaar, PAN, GST, Bank, Udyam, Certificates, Address, Phone render; step 1 is active and later panels stay gated.</td></tr>
+        <tr><td>Aadhaar OTP</td><td>Fail</td><td>AJAX reaches Cashfree; response is “x-cf-signature missing in the request header”. No OTP sent.</td></tr>
+        <tr><td>KYC completion view</td><td>Pass (simulated)</td><td>With all steps marked complete, “Account Verified Successfully” and the certificate section render.</td></tr>
+        <tr><td>Selling activation</td><td>Blocked</td><td>“Pickup Code Required” modal blocks product management; after a test pickup code, “Phone Verification Pending” remains.</td></tr>
+        <tr><td>Add product editor</td><td>Pass after gates</td><td>With KYC + pickup code simulated, the Dokan product form renders with <code>post_title</code>.</td></tr>
+        <tr><td>Customer → vendor upgrade</td><td>Pass</td><td>“Become a Vendor” opens the account-migration form (name, shop, URL, phone, T&amp;C).</td></tr>
+        <tr><td>Vendor sign-up</td><td>Pass with caveat</td><td>“I am a vendor” reveals required shop fields and creates a seller; first login needs Dokan email verification.</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <h2>How this was verified</h2>
@@ -211,7 +236,8 @@ th { color: var(--muted); font-size: .82rem; font-weight: 600; }
     <ul>
       <li>HTTP sweep of every dashboard, account and settings route as the relevant audit user (cache-buster on each request).</li>
       <li>Rendered text compared with the database via WP-CLI / MySQL: users, roles, Dokan selling + KYC meta, products, orders, order totals, verification methods and requests.</li>
-      <li>Plugin and page inspection: page content, shortcode registration, and the <code>msme-kyc.php</code> JavaScript/handlers.</li>
+      <li>Plugin and page inspection: page content, shortcode registration, the Cashfree client request headers, and the <code>msme-kyc.php</code> JavaScript/handlers.</li>
+      <li>Browser console/network capture confirming the Cashfree error, the <code>vendor-notifications.js</code> 404, and the <code>$ is not a function</code> TypeError.</li>
       <li>No payment, KYC or login secrets are reproduced in this report.</li>
     </ul>
   </div>
