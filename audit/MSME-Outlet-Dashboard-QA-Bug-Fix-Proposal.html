@@ -242,7 +242,7 @@ a{color:var(--accent);overflow-wrap:anywhere}
         <tr class="total-row"><td data-label="Phase">Total</td><td data-label="Work">End-to-end fix + QA + live verification</td><td data-label="Duration">1–1.5 weeks (7 working days)</td></tr>
       </tbody>
     </table>
-    <p class="note" style="margin:10px 0 0">Timeline starts after access confirmation and confirmation that the Shiprocket 8-step wizard is the single source of truth. The 7 working days are spread across 1–1.5 calendar weeks to allow for the Cashfree and Shiprocket verification cycles. Live deployment is scheduled in a low-traffic window.</p>
+    <p class="note" style="margin:10px 0 0">Timeline starts after access confirmation and confirmation that the Shiprocket 8-step wizard is the single source of truth. The 7 working days are spread across 1–1.5 calendar weeks to allow for the Cashfree and Shiprocket verification cycles. If those integration checks need additional cycles, the timeline can extend to 2 weeks; this is tentative and will be confirmed after the first verification pass. Live deployment is scheduled in a low-traffic window.</p>
   </div>
 
   <h2>Budget estimate (INR)</h2>
@@ -265,6 +265,7 @@ a{color:var(--accent);overflow-wrap:anywhere}
       <li>The Shiprocket 8-step wizard is confirmed as the single KYC flow; the msme-kyc duplicate is removed.</li>
       <li>Cashfree Secure ID verification credentials and the signature specification are available, or a sandbox account is provided for testing.</li>
       <li>Shiprocket admin access is available so pickup-code assignment and phone verification can be tested end to end.</li>
+      <li>The 1–1.5 week timeline is an estimate. If Cashfree/Shiprocket integration verification needs more cycles, it can extend to 2 weeks; this is tentative until the first verification pass.</li>
       <li>Staging and live admin/hosting access is provided for deployment and verification.</li>
       <li>The PHP 8.4 Dokan Pro <code>Withdraw/Helper.php</code> compatibility fix already applied in the QA environment will be reviewed for live as part of deployment.</li>
       <li>Selling/KYC enforcement settings will not be enabled for real live vendors without explicit confirmation.</li>
