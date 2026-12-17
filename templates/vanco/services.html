@@ -1,0 +1,26 @@
+{% extends 'vanco/base.html' %}
+{% block title %}Services & Pricing — Vanco Beauty | Parth Chopra{% endblock %}
+{% block meta_description %}Service and pricing reference images shared for the Vanco Beauty website project.{% endblock %}
+{% block content %}
+<section class="msme-page-hero vanco-page-hero">
+  <div class="msme-page-hero-inner">
+    <a class="msme-back" href="{{ url_for('vanco_timeline') }}" rel="nofollow">← Back to project timeline</a>
+    <span class="msme-eyebrow">Shared 7 December 2026</span>
+    <h1>Service &amp; pricing references</h1>
+    <p>The two price-list images Sapna shared for the website content.</p>
+  </div>
+</section>
+<section class="msme-section">
+  <div class="msme-section-head"><div><span class="msme-kicker">Client materials</span><h2>Original price lists</h2></div><p class="msme-section-lead">Select an image to view it at full size.</p></div>
+  <div class="vanco-price-list-grid">
+    <figure class="vanco-price-list-card">
+      <a href="{{ url_for('vanco_file', filename='service-pricing-01.jpg') }}" rel="nofollow"><img src="{{ url_for('vanco_file', filename='service-pricing-01.jpg') }}" alt="Vanco Beauty price list: facial, skincare, makeup and hairstyling"></a>
+      <figcaption><strong>Facial, skincare, makeup &amp; hairstyling</strong><a href="{{ url_for('vanco_file', filename='service-pricing-01.jpg') }}" rel="nofollow">Open full-size image ↗</a></figcaption>
+    </figure>
+    <figure class="vanco-price-list-card">
+      <a href="{{ url_for('vanco_file', filename='service-pricing-02.jpg') }}" rel="nofollow"><img src="{{ url_for('vanco_file', filename='service-pricing-02.jpg') }}" alt="Vanco Beauty price list: threading and waxing"></a>
+      <figcaption><strong>Threading &amp; waxing</strong><a href="{{ url_for('vanco_file', filename='service-pricing-02.jpg') }}" rel="nofollow">Open full-size image ↗</a></figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

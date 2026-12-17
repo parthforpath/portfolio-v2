@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="{% block meta_description %}Vanco Beauty website project timeline and shared materials.{% endblock %}">
+  <title>{% block title %}Vanco Beauty | Project Timeline{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('msme_static', filename='assets/img/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('msme_static', filename='assets/css/msme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('msme_static', filename='assets/css/vanco.css') }}">
+</head>
+<body class="msme-body vanco-body">
+  <div class="msme-shell">
+    <header class="msme-topbar vanco-topbar">
+      <a class="msme-brand" href="{{ url_for('vanco_timeline') }}" rel="nofollow">
+        <span class="vanco-brand-mark">VB</span>
+        <span class="msme-brand-copy"><strong>Vanco Beauty</strong><span>Website project</span></span>
+      </a>
+      <nav class="msme-nav" aria-label="Vanco Beauty project pages">
+        <a href="{{ url_for('vanco_timeline') }}" rel="nofollow" {% if current_page == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
+        <a href="{{ url_for('vanco_brief') }}" rel="nofollow" {% if current_page == 'brief' %}aria-current="page"{% endif %}>Client brief</a>
+        <a href="{{ url_for('vanco_services') }}" rel="nofollow" {% if current_page == 'services' %}aria-current="page"{% endif %}>Services &amp; pricing</a>
+        <a href="{{ url_for('vanco_proposal') }}" rel="nofollow" {% if current_page == 'proposal' %}aria-current="page"{% endif %}>Proposal</a>
+      </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer class="msme-footer vanco-footer">
+      <span>Vanco Beauty By Sapna · Website project</span>
+      <span>Project page · Not indexed by search engines</span>
+    </footer>
+  </div>
+</body>
+</html>

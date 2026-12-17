@@ -1,0 +1,30 @@
+{% extends 'vanco/base.html' %}
+{% block title %}Discovery Call — Vanco Beauty | Parth Chopra{% endblock %}
+{% block meta_description %}Discovery call record for the Vanco Beauty website project.{% endblock %}
+{% block content %}
+<section class="msme-page-hero vanco-page-hero">
+  <div class="msme-page-hero-inner">
+    <a class="msme-back" href="{{ url_for('vanco_timeline') }}" rel="nofollow">← Back to project timeline</a>
+    <span class="msme-eyebrow">Call records</span>
+    <h1>Discovery and project planning</h1>
+    <p>Call dates and durations recorded in the WhatsApp export.</p>
+    <div class="msme-hero-meta"><span>First discovery call <strong>2 December · 9 minutes</strong></span><span>Follow-up call <strong>15 December · 13 minutes</strong></span></div>
+  </div>
+</section>
+<section class="msme-section">
+  <div class="msme-section-head"><div><span class="msme-kicker">Call log</span><h2>Discovery and planning</h2></div></div>
+  <div class="vanco-detail-grid">
+    <article class="vanco-content-card">
+      <span class="msme-kicker">2 December 2026 · Discovery</span>
+      <h2>First completed call</h2>
+      <p>Call duration: 9 minutes. The export does not include a recording or transcript, so this record contains only the date and duration.</p>
+      <p>The written website brief and domain were shared on 3 December. <a href="{{ url_for('vanco_brief') }}" rel="nofollow">Open the client brief</a>.</p>
+    </article>
+    <article class="vanco-content-card">
+      <span class="msme-kicker">15 December 2026 · Follow-up</span>
+      <h2>Project planning call</h2>
+      <p>Call duration: 13 minutes. The export confirms the call but does not include a recording or transcript.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

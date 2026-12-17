@@ -1,0 +1,89 @@
+{% extends 'vanco/base.html' %}
+{% block title %}Vanco Beauty — Project Timeline | Parth Chopra{% endblock %}
+{% block meta_description %}A dated project timeline for the Vanco Beauty website, from discovery call and client materials to proposal and next steps.{% endblock %}
+{% block content %}
+<section class="msme-hero vanco-hero">
+  <div class="msme-hero-glow vanco-hero-glow"></div>
+  <div class="msme-hero-inner">
+    <div class="msme-eyebrow">Vanco Beauty By Sapna · Metro Vancouver</div>
+    <h1>Website project timeline</h1>
+    <p>A shared record of the discovery, project materials, proposal and upcoming delivery milestones.</p>
+    <div class="msme-hero-meta">
+      <span>Engagement began <strong>2 December 2026</strong></span>
+      <span><strong>9</strong> project updates</span>
+      <span>Updated <strong>17 December 2026</strong></span>
+      <span>Estimated delivery <strong>2–3 weeks from kickoff</strong></span>
+    </div>
+  </div>
+</section>
+
+<section class="msme-section">
+  <div class="msme-section-head">
+    <div><span class="msme-kicker">Engagement timeline</span><h2>Progress, in order</h2></div>
+    <p class="msme-section-lead">Select a milestone to open its notes or the material shared at that stage.</p>
+  </div>
+
+  <ol class="msme-timeline vanco-timeline">
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-02">2 December 2026</time><span class="msme-tag msme-tag--amber">Discovery</span></div>
+      <h3>First discovery call</h3><p>First completed project call, lasting 9 minutes. Sapna shared the written website brief the following day.</p>
+      <div class="msme-actions"><a class="msme-button msme-button--primary" href="{{ url_for('vanco_discovery') }}" rel="nofollow">Open discovery call record</a></div>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-03">3 December 2026</time><span class="msme-tag msme-tag--green">Client brief</span></div>
+      <h3>Website requirements and domain shared</h3><p>Client brief received for a women-only mobile beauty service, with booking, service areas, reviews and a responsive website. The domain was also shared.</p>
+      <div class="msme-actions"><a class="msme-button msme-button--primary" href="{{ url_for('vanco_brief') }}" rel="nofollow">Open the client brief</a></div>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-04">4 December 2026</time><span class="msme-tag msme-tag--green">Project access</span></div>
+      <h3>Wix access shared</h3><p>Wix access was shared privately for project setup. Login details are not displayed on this project page.</p>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-05">5 December 2026</time><span class="msme-tag msme-tag--amber">Scope follow-up</span></div>
+      <h3>Stripe payment option requested</h3><p>Online payments through Stripe were requested. This has been recorded for scope confirmation during project setup.</p>
+      <div class="msme-actions"><a class="msme-button msme-button--ghost" href="{{ url_for('vanco_brief') }}" rel="nofollow">View the requirements notes</a></div>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-07">7 December 2026</time><span class="msme-tag msme-tag--green">Client materials</span></div>
+      <h3>Service and pricing lists received</h3><p>Pricing references were shared for facials and skincare, makeup and hairstyling, threading, and waxing.</p>
+      <div class="msme-actions"><a class="msme-button msme-button--primary" href="{{ url_for('vanco_services') }}" rel="nofollow">Open service &amp; pricing materials</a></div>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-10">10 December 2026</time><span class="msme-tag msme-tag--green">Project estimate</span></div>
+      <h3>Wix direction and project fee shared</h3><p>Wix was reviewed as the website platform, and a ₹30,000 estimate for custom design and website functionality was shared.</p>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-15">15 December 2026</time><span class="msme-tag msme-tag--amber">Planning call</span></div>
+      <h3>Follow-up project call</h3><p>A 13-minute call to continue planning the website and next steps.</p>
+      <div class="msme-actions"><a class="msme-button msme-button--ghost" href="{{ url_for('vanco_discovery') }}" rel="nofollow">Open call records</a></div>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-16">16 December 2026</time><span class="msme-tag msme-tag--green">Progress update</span></div>
+      <h3>Design references and proposal in preparation</h3><p>Parth shared that the Wix template references and proposal were being finalised for sharing the following day.</p>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-17">17 December 2026</time><span class="msme-tag msme-tag--green">Proposal shared</span></div>
+      <h3>Proposal, visual references and advance QR shared</h3><p>The final proposal was shared with dark and light Wix visual references, followed by the QR code for the ₹10,000 advance payment.</p>
+      <div class="msme-actions"><a class="msme-button msme-button--primary" href="{{ url_for('vanco_proposal') }}" rel="nofollow">Open the proposal &amp; design references</a></div>
+    </div></li>
+  </ol>
+</section>
+
+<section class="msme-section msme-section--soft vanco-next-section"><div class="vanco-next-card">
+  <span class="msme-kicker">Next step</span><h2>Project kickoff</h2>
+  <p>The first ₹10,000 installment starts the project. The estimated 2–3 week delivery window begins once the advance is confirmed.</p>
+  <div class="vanco-phase-grid">
+    <div><span>Week 1</span><strong>Design direction and page layouts</strong></div>
+    <div><span>1–1.5 weeks</span><strong>First core page designs ready · second installment</strong></div>
+    <div><span>2–2.5 weeks</span><strong>Build complete · final review and installment before publishing</strong></div>
+  </div>
+</div></section>
+{% endblock %}

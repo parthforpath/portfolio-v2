@@ -30,6 +30,7 @@ DATA_FILE = os.getenv('FORM_SUBMISSIONS_FILE') or (
 )
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MSME_DOC_DIR = os.path.join(BASE_DIR, 'audit')
+VANCO_MATERIAL_DIR = os.path.join(BASE_DIR, 'project_materials', 'vanco-beauty')
 MSME_DB_PATH = os.getenv('MSME_DB_PATH') or (
     '/tmp/msme_views.db' if os.getenv('VERCEL') else os.path.join(BASE_DIR, 'data', 'msme_views.db')
 )
@@ -252,7 +253,7 @@ def blog_detail(slug):
 
 @app.after_request
 def msme_noindex_headers(response):
-    if request.path.startswith(('/projects/msme/', '/project/msme')):
+    if request.path.startswith(('/projects/msme/', '/project/msme', '/projects/vanco-beauty')):
         response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive, nosnippet'
     return response
 
@@ -262,6 +263,48 @@ def robots_txt():
     return Response(
         'User-agent: *\nDisallow: /projects/msme/\nDisallow: /project/msme/\n',
         mimetype='text/plain',
+    )
+
+
+@app.route('/projects/vanco-beauty/')
+def vanco_timeline():
+    return render_template('vanco/timeline.html', current_page='timeline')
+
+
+@app.route('/projects/vanco-beauty/discovery/')
+def vanco_discovery():
+    return render_template('vanco/discovery.html', current_page='discovery')
+
+
+@app.route('/projects/vanco-beauty/brief/')
+def vanco_brief():
+    return render_template('vanco/brief.html', current_page='brief')
+
+
+@app.route('/projects/vanco-beauty/services/')
+def vanco_services():
+    return render_template('vanco/services.html', current_page='services')
+
+
+@app.route('/projects/vanco-beauty/proposal/')
+def vanco_proposal():
+    return render_template('vanco/proposal.html', current_page='proposal')
+
+
+@app.route('/projects/vanco-beauty/files/<filename>')
+def vanco_file(filename):
+    allowed = {
+        'proposal.pdf': 'vanco-beauty-final-proposal.pdf',
+        'service-pricing-01.jpg': 'service-pricing-01.jpg',
+        'service-pricing-02.jpg': 'service-pricing-02.jpg',
+    }
+    if filename not in allowed:
+        abort(404)
+    return send_from_directory(
+        VANCO_MATERIAL_DIR,
+        allowed[filename],
+        as_attachment=request.args.get('download') == '1',
+        download_name=allowed[filename],
     )
 
 

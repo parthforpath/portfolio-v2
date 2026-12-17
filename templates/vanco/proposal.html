@@ -1,0 +1,21 @@
+{% extends 'vanco/base.html' %}
+{% block title %}Proposal & Visual References — Vanco Beauty | Parth Chopra{% endblock %}
+{% block meta_description %}Website proposal and visual references shared with Vanco Beauty on 17 December 2026.{% endblock %}
+{% block content %}
+<section class="msme-page-hero vanco-page-hero">
+  <div class="msme-page-hero-inner">
+    <a class="msme-back" href="{{ url_for('vanco_timeline') }}" rel="nofollow">← Back to project timeline</a>
+    <span class="msme-eyebrow">Shared 17 December 2026</span>
+    <h1>Proposal &amp; visual references</h1>
+    <p>The proposal and two Wix template references shared for review.</p>
+    <div class="msme-actions">
+      <a class="msme-button msme-button--primary" href="{{ url_for('vanco_file', filename='proposal.pdf', download=1) }}" rel="nofollow">Download proposal PDF</a>
+      <a class="msme-button msme-button--ghost" href="https://www.wix.com/website-template/view/html/wh-1341?originUrl=https%3A%2F%2Fwww.wix.com%2Fwebsite%2Ftemplates%2Fhtml%2Fbeauty-and-hair&amp;esi=76dc19f3-cc1c-4fb2-98dc-d7a27f0e7b8e" rel="nofollow noopener" target="_blank">View dark reference ↗</a>
+      <a class="msme-button msme-button--ghost" href="https://www.wix.com/website-template/view/html/wh-1045?originUrl=https%3A%2F%2Fwww.wix.com%2Fwebsite%2Ftemplates%2Fhtml%2Fbeauty-and-hair&amp;esi=74393d65-7133-4fd4-9b4c-e730d19480e8" rel="nofollow noopener" target="_blank">View light reference ↗</a>
+    </div>
+  </div>
+</section>
+<section class="msme-section vanco-proposal-section">
+  <div class="vanco-proposal-frame"><iframe title="Vanco Beauty website proposal PDF" src="{{ url_for('vanco_file', filename='proposal.pdf') }}#view=FitH"></iframe></div>
+</section>
+{% endblock %}
