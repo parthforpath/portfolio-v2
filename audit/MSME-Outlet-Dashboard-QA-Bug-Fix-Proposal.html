@@ -222,9 +222,16 @@ a{color:var(--accent);overflow-wrap:anywhere}
           <td data-label="Proposed fix">Re-test every fix on staging, then verify on live after deployment; provide a short pass/fail status note.</td>
           <td data-label="Estimate">8 hrs</td>
         </tr>
+        <tr>
+          <td data-label="#">16</td>
+          <td data-label="Severity"><span class="sev q">Buffer</span></td>
+          <td data-label="Issue found"><b>Integration buffer (Cashfree/Shiprocket).</b><br><span class="note">Extra pass for real-credential verification, pickup-code/phone checks and any re-work found during those cycles.</span></td>
+          <td data-label="Proposed fix">Re-test the full KYC and vendor activation flow against live/sandbox credentials; handle small fixes surfaced by the integration cycle.</td>
+          <td data-label="Estimate">9 hrs</td>
+        </tr>
         <tr class="total-row">
-          <td data-label="" colspan="4">Estimated total <span class="tot-extra">(itemised fixes + QA)</span></td>
-          <td data-label="Estimate">31 hrs</td>
+          <td data-label="" colspan="4">Estimated total <span class="tot-extra">(fixes + QA + integration buffer)</span></td>
+          <td data-label="Estimate">40 hrs</td>
         </tr>
       </tbody>
     </table>
@@ -239,10 +246,10 @@ a{color:var(--accent);overflow-wrap:anywhere}
         <tr><td data-label="Phase">Week 1 · Days 3–4</td><td data-label="Work">Fix the registration dead ends, email-verification notice, pickup-code/phone activation path, and selling-state handling.</td><td data-label="Duration">2 working days</td></tr>
         <tr><td data-label="Phase">Week 1–2 · Days 5–6</td><td data-label="Work">Fix cache, address endpoints, menu duplication, analytics sync, notification script path, JS error and copy issues.</td><td data-label="Duration">2 working days</td></tr>
         <tr><td data-label="Phase">Week 2 · Day 7</td><td data-label="Work">Staging regression QA, deploy approved fixes to live, live smoke test and client walkthrough.</td><td data-label="Duration">1 working day</td></tr>
-        <tr class="total-row"><td data-label="Phase">Total</td><td data-label="Work">End-to-end fix + QA + live verification</td><td data-label="Duration">1–1.5 weeks (7 working days)</td></tr>
+        <tr class="total-row"><td data-label="Phase">Total</td><td data-label="Work">End-to-end fix + QA + integration buffer + live verification</td><td data-label="Duration">1–1.5 weeks (7 working days)</td></tr>
       </tbody>
     </table>
-    <p class="note" style="margin:10px 0 0">Timeline starts after access confirmation and confirmation that the Shiprocket 8-step wizard is the single source of truth. The 7 working days are spread across 1–1.5 calendar weeks to allow for the Cashfree and Shiprocket verification cycles. If those integration checks need additional cycles, the timeline can extend to 2 weeks; this is tentative and will be confirmed after the first verification pass. Live deployment is scheduled in a low-traffic window.</p>
+    <p class="note" style="margin:10px 0 0">Timeline starts after access confirmation and confirmation that the Shiprocket 8-step wizard is the single source of truth. The 40-hour estimate is spread across 7 working days (1–1.5 calendar weeks) to allow for Cashfree and Shiprocket verification cycles. If those integration checks need additional cycles, the timeline can extend to 2 weeks; this is tentative and will be confirmed after the first verification pass. Live deployment is scheduled in a low-traffic window.</p>
   </div>
 
   <h2>Budget estimate (INR)</h2>
