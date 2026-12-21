@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Vanco Beauty by Sapna</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="description" content="Vanco Beauty by Sapna — at-home beauty services for women across Metro Vancouver. Facials, threading, waxing, makeup and hairstyle. Book your appointment online, 9 AM – 6 PM." />
+  <meta name="theme-color" content="#3d3835" />
+  <link rel="icon" type="image/webp" href="assets/fav-logo-black.webp" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= TOP PROMO BANNER (every page) ================= -->
+  <div class="promo-bar" role="region" aria-label="Promotions">
+    <div class="promo-track">
+      <div class="promo-group">
+        <span>15% OFF ON FIRST BOOKING</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+        <span>AT-HOME BEAUTY ACROSS METRO VANCOUVER</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+        <span>FREE CONSULTATION ON WHATSAPP</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+        <span>15% OFF ON FIRST BOOKING</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+        <span>OPEN DAILY 9:00 AM – 6:00 PM</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+      </div>
+      <div class="promo-group" aria-hidden="true">
+        <span>15% OFF ON FIRST BOOKING</span>
+        <span class="promo-dot">·</span>
+        <span>AT-HOME BEAUTY ACROSS METRO VANCOUVER</span>
+        <span class="promo-dot">·</span>
+        <span>FREE CONSULTATION ON WHATSAPP</span>
+        <span class="promo-dot">·</span>
+        <span>15% OFF ON FIRST BOOKING</span>
+        <span class="promo-dot">·</span>
+        <span>OPEN DAILY 9:00 AM – 6:00 PM</span>
+        <span class="promo-dot">·</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER (iOS Liquid Glass + dark gradient scrim) ================= -->
+  <header class="site-header" id="site-header">
+    <a class="glass-surface logo" href="#home" aria-label="Vanco Beauty by Sapna — Home">
+      <img class="brand-logo header-logo" src="assets/fav-logo-black.webp" alt="Vanco Beauty" width="512" height="399" />
+      <span class="logo-text">Vanco Beauty</span>
+    </a>
+
+    <nav class="glass-surface glass-nav" aria-label="Primary">
+      <a class="glass-nav-link" href="#locations">About</a>
+      <a class="glass-nav-link" href="#treatments">Services</a>
+      <a class="glass-nav-link" href="#reviews">Reviews</a>
+      <a class="glass-nav-link" href="#curated-grid">Catalogue</a>
+      <a class="glass-nav-link glass-nav-cta" href="#booking">Book Now</a>
+    </nav>
+
+    <div class="glass-surface header-right">
+      <a class="icon-btn liquid-call-btn" href="tel:+16047350029" aria-label="Call Sapna at +1 604-735-0029" title="Call +1 604-735-0029">
+        <svg class="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+        </svg>
+      </a>
+
+      <button class="login-btn" type="button" aria-label="Log In">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.5" fill="currentColor"/>
+          <circle cx="16" cy="12.5" r="4.5" class="icon-cutout"/>
+          <path d="M7.5 25.5c1.6-4.2 4.8-6.4 8.5-6.4s6.9 2.2 8.5 6.4" class="icon-cutout"/>
+        </svg>
+        <span>Log In</span>
+      </button>
+
+      <a class="icon-btn" href="#booking" aria-label="Book an appointment">
+        <svg class="icon icon-bag" viewBox="0 0 24 28" aria-hidden="true">
+          <path d="M8 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M4.5 9h15l1.2 16.5H3.3L4.5 9z" fill="currentColor"/>
+        </svg>
+        <span class="bag-badge" id="header-bag-count" hidden>0</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile / hamburger menu -->
+  <div class="menu-panel" id="mobile-menu" aria-hidden="true">
+    <nav class="menu-nav" aria-label="Site">
+      <a href="#home">Home</a>
+      <a href="#locations">About &amp; Areas</a>
+      <a href="#treatments">Services</a>
+      <a href="#reviews">Google Reviews</a>
+      <a href="#curated-grid">Service Catalogue</a>
+      <a href="#booking">Book an Appointment</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="menu-foot">
+      <div class="menu-foot-actions">
+        <a class="pill pill-dark" href="#booking">Book an Appointment</a>
+        <a class="pill pill-outline" href="tel:+16047350029">Call +1 604-735-0029</a>
+        <a class="pill pill-outline" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener">Free consultation · Chat now</a>
+      </div>
+      <p>At-home beauty for women · Metro Vancouver<br><a href="tel:+16047350029">+1 604-735-0029</a> · <a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener">@vancobeauty</a></p>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home" aria-label="Vanco Beauty by Sapna">
+      <img class="hero-img" src="assets/hero.jpg" alt="Soft, glowing skin — Vanco Beauty by Sapna" fetchpriority="high" />
+
+      <div class="hero-card hero-card-title">
+        <img class="brand-logo logo-black hero-logo" src="assets/logo-black.webp" alt="Vanco Beauty by Sapna" width="1400" height="836" />
+      </div>
+
+      <a class="hero-card hero-card-explore hero-link" href="#treatments">
+        <div class="hero-link-head">
+          <span class="hero-link-text">Explore<br>Treatments</span>
+          <svg class="arrow" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M8 40 40 8M14 8h26v26" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <div class="hero-link-foot">
+          <span class="hero-promo-tag">15% OFF First Booking</span>
+          <span class="hero-sub-list">Facials · Threading · Waxing · Makeup</span>
+        </div>
+      </a>
+
+      <a class="hero-card hero-card-book hero-link" href="#booking">
+        <div class="hero-link-head">
+          <span class="hero-link-text">Book an<br>Appointment</span>
+          <svg class="arrow" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M8 40 40 8M14 8h26v26" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <div class="hero-link-foot">
+          <span class="hero-cities">Surrey · Vancouver · Burnaby</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- ================= SIGNATURE TREATMENTS (parallax zoom + top/bottom dark fade) ================= -->
+    <section class="treatments" id="treatments" aria-labelledby="treatments-title">
+      <div class="treatments-bg-wrap" aria-hidden="true">
+        <img class="treatments-bg-img" src="assets/signature-eye.jpg" alt="" loading="lazy" />
+      </div>
+      <div class="treatments-fade-top" aria-hidden="true"></div>
+      <div class="treatments-fade-bottom" aria-hidden="true"></div>
+
+      <div class="treatments-inner">
+        <div class="treatments-head">
+          <div>
+            <p class="eyebrow eyebrow-light">CRAFTED FOR YOUR GLOW</p>
+            <h2 class="serif-h2" id="treatments-title">Our Signature<br>Treatments</h2>
+          </div>
+          <p class="sub">Our services are tailored to modern women who value detail, hygiene, and an unhurried at-home experience.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="service-row">
+            <span class="srv-num" aria-hidden="true">01</span>
+            <h3 class="srv-title"><button type="button" class="srv-title-btn" data-book="facials">Facials &amp; Skincare</button></h3>
+            <p class="srv-desc">Detan, cleanups, fruit facials and advanced facials for every skin concern.</p>
+            <p class="srv-price"><span class="srv-ring" aria-hidden="true"></span><span>$15–$110+</span></p>
+            <button class="btn-view" type="button" data-book="facials" aria-label="View and book Facials and Skincare">View</button>
+          </article>
+
+          <article class="service-row">
+            <span class="srv-num" aria-hidden="true">02</span>
+            <h3 class="srv-title"><button type="button" class="srv-title-btn" data-book="threading">Threading</button></h3>
+            <p class="srv-desc">Eyebrow tint, eyebrow threading, upper lip, forehead and full-face threading.</p>
+            <p class="srv-price"><span class="srv-ring" aria-hidden="true"></span><span>$5–$30+</span></p>
+            <button class="btn-view" type="button" data-book="threading" aria-label="View and book Threading">View</button>
+          </article>
+
+          <article class="service-row">
+            <span class="srv-num" aria-hidden="true">03</span>
+            <h3 class="srv-title"><button type="button" class="srv-title-btn" data-book="waxing">Waxing</button></h3>
+            <p class="srv-desc">Normal and bean wax options for face and body, including full body with Brazilian.</p>
+            <p class="srv-price"><span class="srv-ring" aria-hidden="true"></span><span>$6–$130+</span></p>
+            <button class="btn-view" type="button" data-book="waxing" aria-label="View and book Waxing">View</button>
+          </article>
+
+          <article class="service-row">
+            <span class="srv-num" aria-hidden="true">04</span>
+            <h3 class="srv-title"><button type="button" class="srv-title-btn" data-book="makeup">Makeup &amp; Hairstyle</button></h3>
+            <p class="srv-desc">Party makeup, saree draping, curls, hair styling and complete makeovers.</p>
+            <p class="srv-price"><span class="srv-ring" aria-hidden="true"></span><span>$30–$150+</span></p>
+            <button class="btn-view" type="button" data-book="makeup" aria-label="View and book Makeup and Hairstyle">View</button>
+          </article>
+        </div>
+
+        <p class="menu-note">All prices are starting prices in CAD (“&amp; up”). Final pricing depends on hair/skin and service length — tap <strong>View</strong> to see every treatment and book online.</p>
+      </div>
+    </section>
+
+    <!-- ================= GOOGLE REVIEWS ================= -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews-stage">
+        <img class="reviews-bg" src="assets/patients-bg.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <div class="reviews-stage-copy">
+          <p class="eyebrow">GOOGLE REVIEWS</p>
+          <h2 class="serif-h2" id="reviews-title">Loved by<br><em>Our Clients</em></h2>
+          <p class="reviews-stage-sub">Real words from women across Metro Vancouver — facials, threading, waxing, makeup and hair, brought to your door.</p>
+        </div>
+        <div class="reviews-score">
+          <div class="score-line">
+            <span class="score-num">5.0</span>
+            <span class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</span>
+          </div>
+          <p>Rated 5.0 by clients across Metro Vancouver on Google Reviews.</p>
+          <a class="pill pill-dark" href="https://www.google.com/search?q=Vanco+Beauty+by+Sapna+Surrey+BC+reviews" target="_blank" rel="noopener">Read reviews on Google <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-top">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="g-mark" aria-label="Google review"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+          </div>
+          <blockquote><p>“The results are stunning. I feel like a refreshed version of myself.”</p></blockquote>
+          <div class="review-author">
+            <span class="avatar" aria-hidden="true">SK</span>
+            <div class="review-meta"><strong>Simran K.</strong><span>Google review · Surrey</span></div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="g-mark" aria-label="Google review"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+          </div>
+          <blockquote><p>“An incredibly reassuring experience from start to finish.”</p></blockquote>
+          <div class="review-author">
+            <span class="avatar" aria-hidden="true">PM</span>
+            <div class="review-meta"><strong>Priya M.</strong><span>Google review · Delta</span></div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="g-mark" aria-label="Google review"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+          </div>
+          <blockquote><p>“Sapna is immaculate — professional, gentle, and the atmosphere is so calming.”</p></blockquote>
+          <div class="review-author">
+            <span class="avatar" aria-hidden="true">NG</span>
+            <div class="review-meta"><strong>Neha G.</strong><span>Google review · White Rock</span></div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="g-mark" aria-label="Google review"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+          </div>
+          <blockquote><p>“Truly transformative. My confidence has soared!”</p></blockquote>
+          <div class="review-author">
+            <span class="avatar" aria-hidden="true">JS</span>
+            <div class="review-meta"><strong>Jasleen S.</strong><span>Google review · Vancouver</span></div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="g-mark" aria-label="Google review"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+          </div>
+          <blockquote><p>“Honest advice and exceptional care. I felt safe and supported throughout.”</p></blockquote>
+          <div class="review-author">
+            <span class="avatar" aria-hidden="true">AD</span>
+            <div class="review-meta"><strong>Amrit D.</strong><span>Google review · Burnaby</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="reviews-cta">
+        <p>Had a great experience with Sapna? Share the love on Google.</p>
+        <a class="pill pill-outline" href="https://www.google.com/search?q=Vanco+Beauty+by+Sapna+Surrey+BC+reviews" target="_blank" rel="noopener">Leave a Google review <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ================= LOCATION / SERVICE AREAS (full-bleed map + right-side dark scrim) ================= -->
+    <section class="locations" id="locations" aria-labelledby="locations-title">
+      <div class="loc-stage">
+        <div class="loc-map-canvas" id="service-map" role="region" aria-label="Interactive map of Metro Vancouver service areas served by Vanco Beauty by Sapna">
+          <noscript>
+            <p class="map-fallback-msg">Serving Surrey, Delta, White Rock, Langley, Vancouver, Burnaby, Coquitlam &amp; New Westminster.</p>
+          </noscript>
+        </div>
+
+        <div class="loc-scrim" aria-hidden="true"></div>
+
+        <div class="loc-content">
+          <p class="eyebrow eyebrow-light">SERVICE AREAS · METRO VANCOUVER</p>
+          <h2 class="serif-h2 loc-heading" id="locations-title">Where We <em>Serve</em></h2>
+          <p class="sub loc-sub">At-home beauty, brought to your door</p>
+
+          <div class="loc-base-note">
+            <span class="loc-base-dot" aria-hidden="true"></span>
+            <p><strong>Based in Surrey, BC</strong> · Tap any city to highlight</p>
+          </div>
+
+          <p class="loc-copy">Vanco Beauty by Sapna is a mobile beauty service for women — bringing salon treatments, hygienic tools, and calm care directly to your home.</p>
+
+          <ul class="loc-chips loc-chips-2col" id="loc-chips" aria-label="Service areas and ratings">
+            <li><button type="button" class="loc-chip is-active" data-city="Surrey"><span>Surrey</span><span class="chip-rate">4.9 ★</span></button></li>
+            <li><button type="button" class="loc-chip" data-city="Delta"><span>Delta</span><span class="chip-rate">4.8 ★</span></button></li>
+            <li><button type="button" class="loc-chip" data-city="White Rock"><span>White Rock</span><span class="chip-rate">4.7 ★</span></button></li>
+            <li><button type="button" class="loc-chip" data-city="Langley"><span>Langley</span><span class="chip-rate">4.6 ★</span></button></li>
+            <li><button type="button" class="loc-chip" data-city="Vancouver"><span>Vancouver</span><span class="chip-rate">4.9 ★</span></button></li>
+            <li><button type="button" class="loc-chip" data-city="Burnaby"><span>Burnaby</span><span class="chip-rate">4.8 ★</span></button></li>
+            <li><button type="button" class="loc-chip" data-city="Coquitlam"><span>Coquitlam</span><span class="chip-rate">4.5 ★</span></button></li>
+            <li><button type="button" class="loc-chip" data-city="New Westminster"><span>New Westminster</span><span class="chip-rate">4.7 ★</span></button></li>
+          </ul>
+
+          <div class="loc-btns">
+            <a class="pill pill-light" href="#booking">Book at Home</a>
+            <a class="loc-icon-btn" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener" aria-label="Ask on WhatsApp" title="Ask on WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32A10 10 0 0 0 12.05 22C17.6 22 22.1 17.5 22.1 11.95 22.1 6.5 17.6 2 12.05 2zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.93-.2-.3a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.1-8.12 8.1z"/></svg>
+            </a>
+            <a class="loc-icon-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Surrey%2C+British+Columbia%2C+Canada" target="_blank" rel="noopener" aria-label="Open in Google Maps" title="Open in Google Maps">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Sub-Categories & Upcoming Products (replaces redundant room/city gallery) -->
+      <div class="curated-grid-wrap" id="curated-grid">
+        <div class="curated-head">
+          <div>
+            <p class="eyebrow">SERVICE CATALOGUE · COMING SOON: SKINCARE SHOP</p>
+            <h3 class="serif-h2 curated-title">Curated Sub-Categories<br><em>&amp; Rituals</em></h3>
+          </div>
+          <p class="curated-sub">Tap any mini-category to jump straight into booking, or explore upcoming at-home aftercare products.</p>
+        </div>
+
+        <div class="curated-grid">
+          <button type="button" class="curated-card" data-book="facials">
+            <div class="curated-card-media"><img src="assets/signature-cream.jpg" alt="Facials and Skincare rituals" loading="lazy" /></div>
+            <div class="curated-card-body">
+              <span class="curated-idx">01 · FACIALS</span>
+              <h4>Glow &amp; Glass Skin</h4>
+              <p>Detan, Jelly Mask Cleanups, Hydra Glow, O3+ &amp; Korean Glass Skin.</p>
+              <span class="curated-meta">16 treatments · from $15+</span>
+            </div>
+          </button>
+
+          <button type="button" class="curated-card" data-book="threading">
+            <div class="curated-card-media"><img src="assets/room-02.jpg" alt="Threading and Brow shaping" loading="lazy" /></div>
+            <div class="curated-card-body">
+              <span class="curated-idx">02 · BROWS &amp; FACE</span>
+              <h4>Precision Threading</h4>
+              <p>Eyebrow Thread &amp; Tint, Upper Lip, Forehead, Side Locks &amp; Full Face.</p>
+              <span class="curated-meta">7 treatments · from $5+</span>
+            </div>
+          </button>
+
+          <button type="button" class="curated-card" data-book="waxing">
+            <div class="curated-card-media"><img src="assets/room-04.jpg" alt="Normal and Bean Waxing" loading="lazy" /></div>
+            <div class="curated-card-body">
+              <span class="curated-idx">03 · SMOOTH SKIN</span>
+              <h4>Normal &amp; Bean Wax</h4>
+              <p>Gentle Bean Wax, Brazilian, Full Arms/Legs &amp; Full Body Packages.</p>
+              <span class="curated-meta">18 treatments · from $6+</span>
+            </div>
+          </button>
+
+          <button type="button" class="curated-card" data-book="makeup">
+            <div class="curated-card-media"><img src="assets/room-06.jpg" alt="Makeup and Hairstyling" loading="lazy" /></div>
+            <div class="curated-card-body">
+              <span class="curated-idx">04 · EVENTS</span>
+              <h4>Makeup &amp; Saree</h4>
+              <p>Party Makeup, Saree Draping, Up-Dos, Curls &amp; Complete Makeovers.</p>
+              <span class="curated-meta">6 treatments · from $30+</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="curated-products-strip">
+          <span class="cp-badge">COMING SOON</span>
+          <p><strong>Vanco Beauty Home Care Products</strong> — Kojic Detan Packs, Soothing Jelly Masks &amp; Post-Wax Aloe Serums will soon be available to add directly to your appointment.</p>
+          <a class="pill pill-outline" href="#booking">Book Services Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPLETE BOOKING (borderless split: left = compact iOS wheel pickers, right = checkout + 15% off) ================= -->
+    <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="booking-shell" id="booking-shell">
+
+        <!-- LEFT: Compact iOS Wheel Pickers for Services + Date & Time -->
+        <div class="booking-left" id="booking-left">
+          <div class="booking-left-head">
+            <p class="eyebrow">COMPLETE BOOKING · 15% OFF FIRST VISIT</p>
+            <h2 class="serif-h2" id="booking-title">Book Your <em>Appointment</em></h2>
+            <p class="booking-left-lead">Spin or tap the wheels to pick a category, multi-select services, and choose a time between 9:00 AM and 6:00 PM.</p>
+          </div>
+
+          <!-- iOS Dual Wheel: Category + Sub-Services -->
+          <div class="bk-block" id="booking-services" aria-labelledby="bk-services-label">
+            <div class="bk-block-head">
+              <h3 id="bk-services-label"><span class="bk-idx">01</span> Services Wheel</h3>
+              <span class="bk-status" id="services-status">0 selected</span>
+            </div>
+
+            <div class="ios-wheels-grid">
+              <!-- Wheel 1: Category -->
+              <div class="ios-wheel-col">
+                <span class="wheel-label">Category</span>
+                <div class="ios-wheel" id="cat-wheel" role="listbox" aria-label="Service categories">
+                  <div class="ios-wheel-highlight" aria-hidden="true"></div>
+                  <div class="ios-wheel-list" id="cat-tabs"></div>
+                </div>
+              </div>
+
+              <!-- Wheel 2: Sub-services (multi-select) -->
+              <div class="ios-wheel-col ios-wheel-col-wide">
+                <span class="wheel-label">Sub-Services (tap to add/remove)</span>
+                <div class="ios-wheel ios-wheel-services" id="service-wheel">
+                  <div class="ios-wheel-highlight" aria-hidden="true"></div>
+                  <div class="ios-wheel-list" id="service-picker" role="group" aria-label="Treatments"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Date & Time (9 AM – 6 PM) -->
+          <div class="bk-block bk-block-schedule" id="booking-schedule" aria-labelledby="bk-schedule-label">
+            <div class="bk-block-head">
+              <h3 id="bk-schedule-label"><span class="bk-idx">02</span> Date &amp; Time</h3>
+              <span class="bk-status" id="schedule-status">9:00 AM – 6:00 PM</span>
+            </div>
+
+            <div class="date-nav">
+              <button type="button" class="date-arrow" id="date-prev" aria-label="Earlier dates">←</button>
+              <div class="date-strip" id="date-strip" role="group" aria-label="Available dates"></div>
+              <button type="button" class="date-arrow" id="date-next" aria-label="Later dates">→</button>
+            </div>
+
+            <div class="time-head">
+              <span>Time Wheel (9 AM – 6 PM)</span>
+              <span class="time-note" id="time-note">Daily · 30-min intervals</span>
+            </div>
+            <div class="time-grid" id="time-grid" role="group" aria-label="Available time slots from 9:00 AM to 6:00 PM"></div>
+            <p class="pane-note" id="time-message" role="status"></p>
+          </div>
+        </div>
+
+        <!-- RIGHT: Complete Checkout Screen (15% OFF applied + compact details + confirm) -->
+        <aside class="booking-checkout" id="booking-checkout" aria-label="Checkout and appointment confirmation">
+          <div class="checkout-brand">
+            <img class="brand-logo logo-invert checkout-logo" src="assets/logo-black.webp" alt="Vanco Beauty by Sapna" width="1400" height="836" />
+            <span class="checkout-promo-pill">15% OFF APPLIED</span>
+          </div>
+
+          <form id="booking-form" novalidate>
+            <!-- Order / booking summary -->
+            <div class="checkout-summary" aria-live="polite">
+              <p class="summary-title">Your Booking Summary</p>
+              <ul class="summary-list" id="summary-list">
+                <li class="summary-empty">No services selected yet — pick treatments on the left.</li>
+              </ul>
+
+              <dl class="summary-totals">
+                <div><dt>Duration</dt><dd id="summary-duration">0 min</dd></div>
+                <div><dt>Date &amp; time</dt><dd id="summary-when">Not selected</dd></div>
+                <div><dt>Area</dt><dd id="summary-area">Not selected</dd></div>
+                <div><dt>Subtotal</dt><dd id="summary-subtotal">$0</dd></div>
+                <div class="summary-row-discount"><dt>First Booking (15% OFF)</dt><dd id="summary-discount">-$0</dd></div>
+                <div class="summary-row-total"><dt>Estimated total</dt><dd id="summary-total">$0</dd></div>
+                <div class="summary-row-due"><dt>Due online today</dt><dd>$0</dd></div>
+              </dl>
+
+              <div class="payment-box">
+                <div class="payment-box-top">
+                  <span class="pay-badge">Pay at appointment</span>
+                  <span class="pay-methods">Cash · e-Transfer</span>
+                </div>
+                <p>15% first-booking discount applied. Final CAD total confirmed by Sapna on arrival.</p>
+              </div>
+            </div>
+
+            <!-- Shortened Customer & OpenStreetMap Location Details -->
+            <div class="checkout-details">
+              <p class="summary-title">Quick Details &amp; Location</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bk-name">Full name *</label>
+                  <input id="bk-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Simran Kaur" />
+                  <p class="field-error" data-error-for="bk-name"></p>
+                </div>
+                <div class="field">
+                  <label for="bk-phone">Phone *</label>
+                  <input id="bk-phone" name="phone" type="tel" autocomplete="tel" required placeholder="604-555-0123" />
+                  <p class="field-error" data-error-for="bk-phone"></p>
+                </div>
+                <div class="field">
+                  <label for="bk-city">City *</label>
+                  <select id="bk-city" name="city" required>
+                    <option value="">Select city</option>
+                    <option value="Surrey">Surrey</option>
+                    <option value="Delta">Delta</option>
+                    <option value="White Rock">White Rock</option>
+                    <option value="Langley">Langley</option>
+                    <option value="Vancouver">Vancouver</option>
+                    <option value="Burnaby">Burnaby</option>
+                    <option value="Coquitlam">Coquitlam</option>
+                    <option value="New Westminster">New Westminster</option>
+                  </select>
+                  <p class="field-error" data-error-for="bk-city"></p>
+                </div>
+                <div class="field">
+                  <label for="bk-address">Location / Address *</label>
+                  <div class="address-input-wrap">
+                    <input id="bk-address" name="address" type="text" autocomplete="street-address" required placeholder="Street, unit / buzzer" />
+                    <button type="button" class="loc-detect-btn" id="detect-location" title="Detect location via OpenStreetMap" aria-label="Detect my location">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+                    </button>
+                  </div>
+                  <p class="field-error" data-error-for="bk-address"></p>
+                </div>
+                <div class="field field-wide">
+                  <label for="bk-notes">Notes <span class="opt">(optional)</span></label>
+                  <input id="bk-notes" name="notes" type="text" placeholder="Buzzer, parking, or email for receipt…" />
+                </div>
+              </div>
+
+              <p class="form-error" id="booking-error" role="alert"></p>
+
+              <button type="submit" class="btn-checkout" id="confirm-booking">
+                <span>Confirm Booking (15% Off)</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <p class="checkout-hint" id="checkout-hint">Select at least one service and a date &amp; time to complete booking.</p>
+            </div>
+          </form>
+
+          <!-- Confirmed receipt view -->
+          <div class="confirm-pane" id="checkout-confirmed" hidden aria-live="polite">
+            <div class="confirm-mark" aria-hidden="true">✓</div>
+            <h3 id="wz-4">Booking request received</h3>
+            <p class="confirm-lead">Thank you, <strong id="confirm-name">…</strong>! Your reference is <strong id="confirm-ref">VB-000000</strong>.</p>
+            <div class="confirm-card" id="confirm-summary"></div>
+            <p class="confirm-note">Sapna will confirm your appointment on WhatsApp shortly.</p>
+            <div class="confirm-actions">
+              <a class="pill pill-light" id="confirm-wa" href="https://wa.me/16047350029" target="_blank" rel="noopener">Send details on WhatsApp <span aria-hidden="true">↗</span></a>
+              <button type="button" class="pill pill-ghost-light" id="book-another">Book another appointment</button>
+            </div>
+          </div>
+
+          <div class="booking-side-foot">
+            <p>Prefer to chat first? Ask Sapna anything.</p>
+            <a class="pill pill-ghost-light" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener">Free consultation · Chat now <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ================= 172PX BRAND MARQUEE ABOVE FOOTER ================= -->
+    <section class="brand-marquee" aria-hidden="true">
+      <div class="brand-marquee-track">
+        <div class="brand-marquee-group">
+          <span>Vanco Beauty</span>
+          <span class="bm-dot">·</span>
+          <span>At-Home Beauty by Sapna</span>
+          <span class="bm-dot">·</span>
+          <span>Vanco Beauty</span>
+          <span class="bm-dot">·</span>
+        </div>
+        <div class="brand-marquee-group">
+          <span>Vanco Beauty</span>
+          <span class="bm-dot">·</span>
+          <span>At-Home Beauty by Sapna</span>
+          <span class="bm-dot">·</span>
+          <span>Vanco Beauty</span>
+          <span class="bm-dot">·</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-left">
+      <p class="footer-lead">Join our community for at-home beauty tips, new services, and exclusive offers delivered straight to your inbox.</p>
+
+      <form class="subscribe" id="subscribe-form" novalidate>
+        <label class="sub-label" for="sub-email">Email <span aria-hidden="true">*</span></label>
+        <input class="sub-input" id="sub-email" type="email" name="email" required />
+        <label class="sub-check">
+          <input type="checkbox" id="sub-check" required />
+          <span>Yes, subscribe me to your newsletter <span aria-hidden="true">*</span></span>
+        </label>
+        <button class="sub-btn" type="submit">SUBSCRIBE</button>
+        <p class="sub-msg" id="sub-msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <a class="footer-logo" href="#home" aria-label="Vanco Beauty by Sapna — Home">
+        <img class="brand-logo logo-black footer-logo-img" src="assets/logo-black.webp" alt="Vanco Beauty by Sapna" width="1400" height="836" loading="lazy" />
+      </a>
+    </div>
+
+    <div class="footer-right">
+      <nav class="footer-nav" aria-label="Footer">
+        <a class="active" href="#home">Home</a>
+        <a href="#treatments">Signature Treatments</a>
+        <a href="#reviews">Google Reviews</a>
+        <a href="#locations">Service Areas</a>
+        <a href="#booking">Book an Appointment</a>
+      </nav>
+
+      <div class="socials" aria-label="Social">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#3d3835"/><path d="M20.2 28V19.6h2.7l.4-3.2h-3.1v-2c0-.9.3-1.6 1.6-1.6h1.7V10c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2h-2.8v3.2h2.8V28h3.4z" fill="#fff"/></svg>
+        </a>
+        <a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener" aria-label="Instagram — @vancobeauty">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#3d3835"/><rect x="10" y="10" width="16" height="16" rx="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="18" cy="18" r="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="22.8" cy="13.2" r="1.1" fill="#fff"/></svg>
+        </a>
+        <a href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#3d3835"/><path transform="translate(8.5 8.5) scale(0.79)" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32A10 10 0 0 0 12.05 22C17.6 22 22.1 17.5 22.1 11.95 22.1 6.5 17.6 2 12.05 2zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.93-.2-.3a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.1-8.12 8.1z" fill="#fff"/></svg>
+        </a>
+      </div>
+
+      <div class="footer-contact">
+        <p><a href="tel:+16047350029">+1 604-735-0029</a></p>
+        <p><a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener">@vancobeauty</a><br>Mobile beauty service for women — at your home across Metro Vancouver. Based in Surrey, BC.</p>
+      </div>
+
+      <div class="footer-policies">
+        <p><a href="#contact">Cancellation Policy</a></p>
+        <p><a href="#contact">Terms &amp; Conditions</a></p>
+        <p><a href="#contact">Privacy Policy</a></p>
+        <p><a href="#contact">Accessibility Statement</a></p>
+      </div>
+
+      <p class="footer-copy">© 2026 Vanco Beauty by Sapna. All rights reserved. · Draft preview for review.</p>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING WHATSAPP / FREE CONSULTATION ================= -->
+  <div class="wa-widget" aria-label="Chat with Vanco Beauty">
+    <a class="wa-pill" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener">
+      <span class="wa-dot" aria-hidden="true"></span> Free consultation · Chat now
+    </a>
+    <a class="wa-fab" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32A10 10 0 0 0 12.05 22C17.6 22 22.1 17.5 22.1 11.95 22.1 6.5 17.6 2 12.05 2zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.93-.2-.3a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.1-8.12 8.1z"/></svg>
+    </a>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

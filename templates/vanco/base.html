@@ -17,18 +17,97 @@
         <span class="vanco-brand-mark">VB</span>
         <span class="msme-brand-copy"><strong>Vanco Beauty</strong><span>Website project</span></span>
       </a>
-      <nav class="msme-nav" aria-label="Vanco Beauty project pages">
+      <nav class="msme-nav vanco-header-nav" aria-label="Vanco Beauty project pages">
         <a href="{{ url_for('vanco_timeline') }}" rel="nofollow" {% if current_page == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
         <a href="{{ url_for('vanco_brief') }}" rel="nofollow" {% if current_page == 'brief' %}aria-current="page"{% endif %}>Client brief</a>
         <a href="{{ url_for('vanco_services') }}" rel="nofollow" {% if current_page == 'services' %}aria-current="page"{% endif %}>Services &amp; pricing</a>
         <a href="{{ url_for('vanco_proposal') }}" rel="nofollow" {% if current_page == 'proposal' %}aria-current="page"{% endif %}>Proposal</a>
+        <a href="{{ url_for('vanco_payments') }}" rel="nofollow" {% if current_page == 'payments' %}aria-current="page"{% endif %}>Payments</a>
+        <a class="vanco-nav-preview" href="{{ url_for('vanco_preview') }}" rel="nofollow" target="_blank">Live Draft ↗</a>
       </nav>
+      <button type="button" class="vanco-glass-burger" id="vanco-sidebar-toggle" aria-label="Open project menu" aria-expanded="false" aria-controls="vanco-glass-sidebar">
+        <span></span><span></span><span></span>
+      </button>
     </header>
+
+    <!-- iOS Liquid Glass Sidebar Drawer -->
+    <div class="vanco-glass-backdrop" id="vanco-glass-backdrop" hidden></div>
+    <aside class="vanco-glass-sidebar" id="vanco-glass-sidebar" aria-label="Project navigation" aria-hidden="true">
+      <div class="vanco-sidebar-head">
+        <div class="vanco-sidebar-brand">
+          <span class="vanco-brand-mark">VB</span>
+          <div>
+            <strong>Vanco Beauty</strong>
+            <span>Project Hub</span>
+          </div>
+        </div>
+        <button type="button" class="vanco-glass-close" id="vanco-sidebar-close" aria-label="Close project menu">✕</button>
+      </div>
+
+      <nav class="vanco-sidebar-nav" aria-label="Sidebar links">
+        <a href="{{ url_for('vanco_timeline') }}" rel="nofollow" {% if current_page == 'timeline' %}aria-current="page"{% endif %}>
+          <span>Timeline</span><small>Progress &amp; updates</small>
+        </a>
+        <a href="{{ url_for('vanco_brief') }}" rel="nofollow" {% if current_page == 'brief' %}aria-current="page"{% endif %}>
+          <span>Client brief</span><small>Requirements &amp; scope</small>
+        </a>
+        <a href="{{ url_for('vanco_services') }}" rel="nofollow" {% if current_page == 'services' %}aria-current="page"{% endif %}>
+          <span>Services &amp; pricing</span><small>47 treatments · CAD</small>
+        </a>
+        <a href="{{ url_for('vanco_proposal') }}" rel="nofollow" {% if current_page == 'proposal' %}aria-current="page"{% endif %}>
+          <span>Proposal</span><small>Scope &amp; Wix references</small>
+        </a>
+        <a href="{{ url_for('vanco_payments') }}" rel="nofollow" {% if current_page == 'payments' %}aria-current="page"{% endif %}>
+          <span>Payments</span><small>Confirmed &amp; upcoming</small>
+        </a>
+        <a href="{{ url_for('vanco_discovery') }}" rel="nofollow" {% if current_page == 'discovery' %}aria-current="page"{% endif %}>
+          <span>Discovery calls</span><small>Call logs</small>
+        </a>
+        <a class="vanco-sidebar-cta" href="{{ url_for('vanco_preview') }}" rel="nofollow" target="_blank">
+          <span>Live Homepage Draft ↗</span><small>Interactive UI v3.0</small>
+        </a>
+      </nav>
+
+      <div class="vanco-sidebar-foot">
+        <p>Private review workspace · No-index enabled</p>
+      </div>
+    </aside>
+
     <main>{% block content %}{% endblock %}</main>
     <footer class="msme-footer vanco-footer">
       <span>Vanco Beauty By Sapna · Website project</span>
       <span>Project page · Not indexed by search engines</span>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('vanco-sidebar-toggle');
+      var closeBtn = document.getElementById('vanco-sidebar-close');
+      var sidebar = document.getElementById('vanco-glass-sidebar');
+      var backdrop = document.getElementById('vanco-glass-backdrop');
+      if (!btn || !sidebar || !backdrop) return;
+
+      function setOpen(open) {
+        sidebar.classList.toggle('is-open', open);
+        sidebar.setAttribute('aria-hidden', String(!open));
+        btn.setAttribute('aria-expanded', String(open));
+        backdrop.hidden = !open;
+        document.body.classList.toggle('vanco-sidebar-open', open);
+      }
+
+      btn.addEventListener('click', function () {
+        setOpen(!sidebar.classList.contains('is-open'));
+      });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+      backdrop.addEventListener('click', function () { setOpen(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

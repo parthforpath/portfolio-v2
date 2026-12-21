@@ -31,6 +31,7 @@ DATA_FILE = os.getenv('FORM_SUBMISSIONS_FILE') or (
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MSME_DOC_DIR = os.path.join(BASE_DIR, 'audit')
 VANCO_MATERIAL_DIR = os.path.join(BASE_DIR, 'project_materials', 'vanco-beauty')
+VANCO_DRAFT_DIR = os.path.join(BASE_DIR, 'static', 'vanco-draft')
 MSME_DB_PATH = os.getenv('MSME_DB_PATH') or (
     '/tmp/msme_views.db' if os.getenv('VERCEL') else os.path.join(BASE_DIR, 'data', 'msme_views.db')
 )
@@ -253,15 +254,14 @@ def blog_detail(slug):
 
 @app.after_request
 def msme_noindex_headers(response):
-    if request.path.startswith(('/projects/msme/', '/project/msme', '/projects/vanco-beauty')):
-        response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive, nosnippet'
+    response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive, nosnippet'
     return response
 
 
 @app.route('/robots.txt')
 def robots_txt():
     return Response(
-        'User-agent: *\nDisallow: /projects/msme/\nDisallow: /project/msme/\n',
+        'User-agent: *\nDisallow: /\n',
         mimetype='text/plain',
     )
 
@@ -289,6 +289,17 @@ def vanco_services():
 @app.route('/projects/vanco-beauty/proposal/')
 def vanco_proposal():
     return render_template('vanco/proposal.html', current_page='proposal')
+
+
+@app.route('/projects/vanco-beauty/payments/')
+def vanco_payments():
+    return render_template('vanco/payments.html', current_page='payments')
+
+
+@app.route('/projects/vanco-beauty/preview/')
+@app.route('/projects/vanco-beauty/preview/<path:filename>')
+def vanco_preview(filename='index.html'):
+    return send_from_directory(VANCO_DRAFT_DIR, filename)
 
 
 @app.route('/projects/vanco-beauty/files/<filename>')
