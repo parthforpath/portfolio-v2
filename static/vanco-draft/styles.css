@@ -3736,3 +3736,22 @@ main.premium-page[data-page="areas"] .editorial-hero h1 {
     font-size: clamp(48px, 14vw, 68px) !important;
   }
 }
+
+
+/* Premium page typography guard: keep editorial display headings on the bundled font. */
+.premium-page .editorial-hero h1,
+.premium-home .home2-copy h1,
+.premium-home .home2-section h2,
+.premium-home .home2-booking h2 {
+  font-family: var(--serif) !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+}
+.premium-page .editorial-hero h1 {
+  font-size: clamp(54px, 7.4vw, 104px);
+  line-height: .94;
+  letter-spacing: -.045em;
+}
+@media (max-width: 600px) {
+  .premium-page .editorial-hero h1 { font-size: clamp(48px, 14vw, 68px); }
+}
