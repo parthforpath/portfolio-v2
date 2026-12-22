@@ -3720,3 +3720,19 @@ body.wa-compact .wa-pill {
 @media(max-width:850px){.editorial-hero,.home2-hero{grid-template-columns:1fr;min-height:0}.editorial-hero-media,.editorial-hero-mark{min-height:300px}.editorial-hero-media img{min-height:300px}.premium-page .steps-grid{grid-template-columns:1fr 1fr}.premium-page .area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home2-story{grid-template-columns:1fr}.home2-booking{grid-template-columns:1fr}}
 @media(max-width:600px){.premium-page{padding-top:calc(var(--promo-h) + var(--header-h) + 24px)}.editorial-hero{padding:24px 20px;border-radius:22px;gap:24px}.editorial-hero h1{font-size:clamp(48px,14vw,68px)}.editorial-kicker{margin-bottom:16px}.editorial-lead{margin-top:18px;font-size:15px}.editorial-actions{margin-top:24px}.editorial-hero-media,.editorial-hero-mark{min-height:250px}.editorial-hero-media img{min-height:250px}.premium-page .content-grid,.premium-page .steps-grid,.premium-page .price-list,.premium-page .area-grid{grid-template-columns:1fr}.premium-page .content-section{margin:58px 0}.premium-page .page-cta{padding:28px 22px}.premium-page[data-page="booking"] .step-card{grid-template-columns:50px minmax(0,1fr)}.premium-page[data-page="booking"] .step-card>span{font-size:28px}.home2-hero{padding:36px 20px 52px}.home2-copy h1{font-size:clamp(58px,17vw,82px)}.home2-image{min-height:320px}.home2-section{padding:56px 20px}.home2-services{grid-template-columns:1fr}.home2-booking{margin:0 20px;padding:30px 24px}.home2-booking .home2-links{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.premium-page *, .premium-page *::before,.premium-page *::after,.premium-home *, .premium-home *::before,.premium-home *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Service Areas hero correction — keep the same editorial serif hierarchy as Book Appointment. */
+main.premium-page[data-page="areas"] .editorial-hero h1 {
+  font-family: "Instrument Serif", var(--serif), Georgia, serif !important;
+  font-size: clamp(54px, 7.4vw, 104px) !important;
+  font-weight: 400 !important;
+  line-height: .94 !important;
+  letter-spacing: -.045em !important;
+  max-width: 10ch;
+}
+@media (max-width: 600px) {
+  main.premium-page[data-page="areas"] .editorial-hero h1 {
+    font-size: clamp(48px, 14vw, 68px) !important;
+  }
+}
