@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Vanco Beauty by Sapna</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="description" content="Vanco Beauty by Sapna — at-home beauty services for women across Metro Vancouver. Facials, threading, waxing, makeup and hairstyle. Book your appointment online, 9 AM – 6 PM." />
+  <meta name="theme-color" content="#3d3835" />
+  <link rel="icon" type="image/webp" href="assets/fav-logo-black.webp" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-simple="true">
+
+<!-- ================= TOP PROMO BANNER (every page) ================= -->
+  <div class="promo-bar" role="region" aria-label="Promotions">
+    <div class="promo-track">
+      <div class="promo-group">
+        <span>15% OFF ON FIRST BOOKING</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+        <span>AT-HOME BEAUTY ACROSS METRO VANCOUVER</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+        <span>FREE CONSULTATION ON WHATSAPP</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+        <span>15% OFF ON FIRST BOOKING</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+        <span>OPEN DAILY 9:00 AM – 6:00 PM</span>
+        <span class="promo-dot" aria-hidden="true">·</span>
+      </div>
+      <div class="promo-group" aria-hidden="true">
+        <span>15% OFF ON FIRST BOOKING</span>
+        <span class="promo-dot">·</span>
+        <span>AT-HOME BEAUTY ACROSS METRO VANCOUVER</span>
+        <span class="promo-dot">·</span>
+        <span>FREE CONSULTATION ON WHATSAPP</span>
+        <span class="promo-dot">·</span>
+        <span>15% OFF ON FIRST BOOKING</span>
+        <span class="promo-dot">·</span>
+        <span>OPEN DAILY 9:00 AM – 6:00 PM</span>
+        <span class="promo-dot">·</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER (iOS Liquid Glass + dark gradient scrim) ================= -->
+  <header class="site-header" id="site-header">
+    <a class="glass-surface logo" href="index.html" aria-label="Vanco Beauty by Sapna — Home">
+      <img class="brand-logo header-logo" src="assets/fav-logo-black.webp" alt="Vanco Beauty" width="512" height="399" />
+      <span class="logo-text">Vanco Beauty</span>
+    </a>
+
+    <nav class="glass-surface glass-nav" aria-label="Primary">
+      <a class="glass-nav-link" href="about.html" data-nav="about">About</a>
+      <div class="glass-nav-dropdown" id="nav-dropdown">
+        <a class="glass-nav-link" href="services.html" data-nav="services">Services &amp; Pricing</a>
+        <button class="dropdown-caret" id="dropdown-toggle" type="button" aria-label="Toggle service categories" aria-expanded="false" aria-controls="services-menu">▾</button>
+        <div class="glass-surface dropdown-menu" id="services-menu">
+          <a href="facial-skincare.html">Facial &amp; Skincare</a>
+          <a href="threading.html">Threading</a>
+          <a href="waxing.html">Waxing</a>
+          <a href="makeup.html">Makeup</a>
+          <a href="hairstyling.html">Hairstyling</a>
+          <a href="hair-colour-haircut.html">Hair Colour &amp; Haircut</a>
+        </div>
+      </div>
+      <a class="glass-nav-link" href="service-areas.html" data-nav="areas">Service Areas</a>
+      <a class="glass-nav-link glass-nav-cta" href="book-appointment.html" data-nav="book">Book Appointment</a>
+    </nav>
+
+    <div class="glass-surface header-right">
+      <a class="icon-btn liquid-call-btn" href="tel:+16047350029" aria-label="Call Sapna at +1 604-735-0029" title="Call +1 604-735-0029">
+        <svg class="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+        </svg>
+      </a>
+
+      <button class="login-btn" type="button" aria-label="Log In">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.5" fill="currentColor"/>
+          <circle cx="16" cy="12.5" r="4.5" class="icon-cutout"/>
+          <path d="M7.5 25.5c1.6-4.2 4.8-6.4 8.5-6.4s6.9 2.2 8.5 6.4" class="icon-cutout"/>
+        </svg>
+        <span>Log In</span>
+      </button>
+
+      <a class="icon-btn" href="#booking" aria-label="Book an appointment">
+        <svg class="icon icon-bag" viewBox="0 0 24 28" aria-hidden="true">
+          <path d="M8 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M4.5 9h15l1.2 16.5H3.3L4.5 9z" fill="currentColor"/>
+        </svg>
+        <span class="bag-badge" id="header-bag-count" hidden>0</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+<!-- Mobile / hamburger menu -->
+  <div class="menu-panel" id="mobile-menu" aria-hidden="true">
+    <nav class="menu-nav" aria-label="Site">
+      <a href="about.html">About</a>
+      <div class="mobile-cat-group">
+        <a href="services.html">Services &amp; Pricing</a>
+        <button class="mobile-cat-toggle" id="mobile-cat-toggle" type="button" aria-expanded="false" aria-controls="mobile-cat-list" aria-label="Toggle service categories">▾</button>
+        <div class="mobile-cat-list" id="mobile-cat-list">
+          <a href="facial-skincare.html">Facial &amp; Skincare</a>
+          <a href="threading.html">Threading</a>
+          <a href="waxing.html">Waxing</a>
+          <a href="makeup.html">Makeup</a>
+          <a href="hairstyling.html">Hairstyling</a>
+          <a href="hair-colour-haircut.html">Hair Colour &amp; Haircut</a>
+        </div>
+      </div>
+      <a href="service-areas.html">Service Areas</a>
+      <a href="book-appointment.html">Book Appointment</a>
+    </nav>
+    <div class="menu-foot">
+      <div class="menu-foot-actions">
+        <a class="pill pill-dark" href="#booking">Book an Appointment</a>
+        <a class="pill pill-outline" href="tel:+16047350029">Call +1 604-735-0029</a>
+        <a class="pill pill-outline" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener">Free consultation · Chat now</a>
+      </div>
+      <p>At-home beauty for women · Metro Vancouver<br><a href="tel:+16047350029">+1 604-735-0029</a> · <a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener">@vancobeauty</a></p>
+    </div>
+  </div>
+
+  <main class="simple-main page-main" id="main"><p class="simple-eyebrow">About Vanco Beauty</p><h1 class="simple-title">Beauty care, brought to your home.</h1><p class="simple-lead">Vanco Beauty by Sapna is a women-only mobile beauty service. Choose from beauty treatments and enjoy them in the comfort of your own home across Metro Vancouver.</p><section class="content-section"><p class="section-kicker">The service</p><h2>A more convenient way to book beauty care</h2><div class="content-grid"><article class="info-card"><span class="card-kicker">01 · At home</span><h3>Comfort of your own space</h3><p>Services are delivered at the customer’s home. Vanco Beauty does not operate a walk-in salon location.</p></article><article class="info-card"><span class="card-kicker">02 · For women</span><h3>Women-only service</h3><p>The mobile beauty service is intended for women across the listed Metro Vancouver service areas.</p></article><article class="info-card"><span class="card-kicker">03 · Choose your treatment</span><h3>Multiple service categories</h3><p>Explore skincare, threading, waxing, makeup and hairstyling options in the service catalogue.</p></article></div></section><section class="content-section"><p class="section-kicker">How to get started</p><h2>Three simple steps</h2><div class="steps-grid"><article class="step-card"><span>01</span><h3>Explore services</h3><p>Browse the treatment categories and their listed starting prices.</p></article><article class="step-card"><span>02</span><h3>Check your area</h3><p>Review the eight listed service areas to see whether your location is covered.</p></article><article class="step-card"><span>03</span><h3>Contact Sapna</h3><p>Get in touch to discuss the treatment, availability and appointment details.</p></article></div></section><section class="content-section"><p class="section-kicker">Where we serve</p><h2>At-home appointments across Metro Vancouver</h2><div class="area-grid"><article class="info-card"><span class="card-kicker">Service area</span><h3>Surrey</h3><p>At-home appointments for women in Surrey.</p></article><article class="info-card"><span class="card-kicker">Service area</span><h3>Delta</h3><p>At-home appointments for women in Delta.</p></article><article class="info-card"><span class="card-kicker">Service area</span><h3>White Rock</h3><p>At-home appointments for women in White Rock.</p></article><article class="info-card"><span class="card-kicker">Service area</span><h3>Langley</h3><p>At-home appointments for women in Langley.</p></article><article class="info-card"><span class="card-kicker">Service area</span><h3>Vancouver</h3><p>At-home appointments for women in Vancouver.</p></article><article class="info-card"><span class="card-kicker">Service area</span><h3>Burnaby</h3><p>At-home appointments for women in Burnaby.</p></article><article class="info-card"><span class="card-kicker">Service area</span><h3>Coquitlam</h3><p>At-home appointments for women in Coquitlam.</p></article><article class="info-card"><span class="card-kicker">Service area</span><h3>New Westminster</h3><p>At-home appointments for women in New Westminster.</p></article></div></section><section class="page-cta"><div><p class="section-kicker">Your next step</p><h2>Beauty care, at home.</h2><p>Explore the services and get in touch with Sapna to discuss your appointment.</p></div><div class="cta-actions"><a class="simple-btn simple-btn-dark" href="book-appointment.html">Book Appointment</a><a class="simple-btn" href="contact.html">Contact Us</a></div></section></main>
+
+<!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-left">
+      <p class="footer-lead">Join our community for at-home beauty tips, new services, and exclusive offers delivered straight to your inbox.</p>
+
+      <form class="subscribe" id="subscribe-form" novalidate>
+        <label class="sub-label" for="sub-email">Email <span aria-hidden="true">*</span></label>
+        <input class="sub-input" id="sub-email" type="email" name="email" required />
+        <label class="sub-check">
+          <input type="checkbox" id="sub-check" required />
+          <span>Yes, subscribe me to your newsletter <span aria-hidden="true">*</span></span>
+        </label>
+        <button class="sub-btn" type="submit">SUBSCRIBE</button>
+        <p class="sub-msg" id="sub-msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <a class="footer-logo" href="index.html" aria-label="Vanco Beauty by Sapna — Home">
+        <img class="brand-logo logo-black footer-logo-img" src="assets/logo-black.webp" alt="Vanco Beauty by Sapna" width="1400" height="836" loading="lazy" />
+      </a>
+    </div>
+
+    <div class="footer-right">
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services &amp; Pricing</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="book-appointment.html">Book Appointment</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+
+      <div class="socials" aria-label="Social">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#3d3835"/><path d="M20.2 28V19.6h2.7l.4-3.2h-3.1v-2c0-.9.3-1.6 1.6-1.6h1.7V10c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2h-2.8v3.2h2.8V28h3.4z" fill="#fff"/></svg>
+        </a>
+        <a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener" aria-label="Instagram — @vancobeauty">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#3d3835"/><rect x="10" y="10" width="16" height="16" rx="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="18" cy="18" r="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="22.8" cy="13.2" r="1.1" fill="#fff"/></svg>
+        </a>
+        <a href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#3d3835"/><path transform="translate(8.5 8.5) scale(0.79)" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32A10 10 0 0 0 12.05 22C17.6 22 22.1 17.5 22.1 11.95 22.1 6.5 17.6 2 12.05 2zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.93-.2-.3a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.1-8.12 8.1z" fill="#fff"/></svg>
+        </a>
+      </div>
+
+      <div class="footer-contact">
+        <p><a href="tel:+16047350029">+1 604-735-0029</a></p>
+        <p><a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener">@vancobeauty</a><br>Mobile beauty service for women — at your home across Metro Vancouver. Based in Surrey, BC.</p>
+      </div>
+
+      <div class="footer-policies">
+        <p><a href="booking-cancellation-policy.html">Cancellation Policy</a></p>
+        <p><a href="terms-conditions.html">Terms &amp; Conditions</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+      </div>
+
+      <p class="footer-copy">© 2026 Vanco Beauty by Sapna. All rights reserved. · Draft preview for review.</p>
+    </div>
+  </footer>
+
+<!-- ================= FLOATING WHATSAPP / FREE CONSULTATION ================= -->
+  <div class="wa-widget" aria-label="Chat with Vanco Beauty">
+    <a class="wa-pill" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener">
+      <span class="wa-dot" aria-hidden="true"></span> Free consultation · Chat now
+    </a>
+    <a class="wa-fab" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32A10 10 0 0 0 12.05 22C17.6 22 22.1 17.5 22.1 11.95 22.1 6.5 17.6 2 12.05 2zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.93-.2-.3a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.1-8.12 8.1z"/></svg>
+    </a>
+  </div>
+
+  <script src="nav.js" defer></script>
+</body>
+</html>
