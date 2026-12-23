@@ -499,8 +499,16 @@ body.vanco-sidebar-open {
   font-size: 0.78rem;
   color: var(--msme-muted);
 }
+.vanco-pay-confirmed {
+  border-color: #c8ded0;
+  background: #f5fbf7;
+}
+.vanco-payments-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 @media (max-width: 860px) {
-  .vanco-payments-grid {
+  .vanco-payments-grid,
+  .vanco-payments-grid--two {
     grid-template-columns: 1fr;
   }
   .vanco-header-nav {
