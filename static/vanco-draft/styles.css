@@ -3755,3 +3755,170 @@ main.premium-page[data-page="areas"] .editorial-hero h1 {
 @media (max-width: 600px) {
   .premium-page .editorial-hero h1 { font-size: clamp(48px, 14vw, 68px); }
 }
+
+
+/* 22 Dec client feedback — Vanco brand system and responsive refinements */
+.logo { gap: 9px; }
+.logo-wordmark { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; }
+.logo-text { font-family:var(--serif); font-weight:700; font-size:22px; letter-spacing:-.025em; }
+.logo-subtext { display:block; font-family:var(--font); font-size:8px; line-height:1; font-weight:650; letter-spacing:.24em; text-transform:uppercase; }
+.header-logo { height:29px; }
+.price-row strong { font-size:clamp(17px,1.7vw,22px); font-weight:800; letter-spacing:-.025em; color:#171513; }
+.price-row { padding-top:19px; padding-bottom:19px; }
+.vanco-trustbar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding:24px clamp(22px,7vw,110px); background:var(--paper-warm); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+.vanco-trustbar div { display:flex; flex-direction:column; gap:5px; text-align:center; }
+.vanco-trustbar strong { font-family:var(--serif); font-size:clamp(22px,2.5vw,32px); font-weight:400; line-height:1; }
+.vanco-trustbar span { font-size:10px; letter-spacing:.14em; text-transform:uppercase; opacity:.72; }
+.home2-video video { display:block; width:100%; height:100%; min-height:inherit; object-fit:cover; }
+.home2-video { position:relative; }
+.home2-services .home2-service { cursor:pointer; }
+.home2-services .home2-service h3 { font-size:clamp(27px,3vw,40px); }
+.vanco-google-reviews { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:clamp(42px,6vw,80px) clamp(22px,7vw,110px); background:#f7f4f0; }
+.vanco-google-reviews h2 { max-width:12ch; font-family:var(--serif); font-size:clamp(38px,5vw,64px); line-height:.98; font-weight:400; margin:10px 0 14px; }
+.vanco-google-reviews p:not(.editorial-kicker) { max-width:48ch; line-height:1.7; }
+.vanco-brand-marquee { overflow:hidden; padding:22px 0 18px; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); white-space:nowrap; }
+.vanco-brand-marquee span { display:inline-block; padding-left:100%; font-family:var(--serif); font-size:clamp(38px,6.5vw,86px); font-weight:700; letter-spacing:.015em; line-height:1; animation:vancoMarquee 22s linear infinite; }
+@keyframes vancoMarquee { from { transform:translateX(0); } to { transform:translateX(-100%); } }
+.credential-panel { display:grid; grid-template-columns:90px 1fr; align-items:center; gap:24px; max-width:850px; padding:28px; border:1px solid var(--line-soft); background:var(--paper-warm); }
+.credential-mark { display:grid; place-items:center; width:76px; height:76px; border:1px solid var(--ink); border-radius:50%; font-family:var(--serif); font-size:32px; }
+.credential-panel h3 { font-family:var(--serif); font-size:28px; font-weight:400; margin-bottom:8px; }
+.credential-panel p { max-width:60ch; line-height:1.7; margin-bottom:14px; }
+.certification-section .simple-note { margin-top:14px; }
+@media(max-width:850px) {
+  .site-header { justify-content:center; }
+  .site-header .logo { position:absolute; left:50%; transform:translateX(-50%); max-width:calc(100% - 150px); }
+  .site-header .logo-wordmark { align-items:center; }
+  .site-header .header-right { position:absolute; right:12px; }
+  .site-header .glass-nav { display:none; }
+  .header-logo { height:25px; }
+  .logo-text { font-size:19px; }
+  .logo-subtext { font-size:7px; }
+  .vanco-trustbar { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:20px; padding:22px; }
+  .vanco-google-reviews { align-items:flex-start; flex-direction:column; }
+}
+@media(max-width:520px) {
+  .site-header .logo { left:12px; transform:none; max-width:calc(100% - 112px); }
+  .site-header .header-right { right:10px; }
+  .logo { gap:6px; }
+  .header-logo { height:22px; }
+  .logo-text { font-size:17px; }
+  .logo-subtext { font-size:6px; letter-spacing:.18em; }
+  .credential-panel { grid-template-columns:1fr; padding:22px; }
+  .home2-services { grid-template-columns:1fr; }
+}
+
+
+/* Approved Vanco Beauty refinement pass — shared brand, pricing and mobile details. */
+:root {
+  --ink: #3d3835;
+  --paper: #ffffff;
+  --paper-warm: #f7f4f0;
+  --paper-soft: #faf8f5;
+  --line-soft: rgba(61, 56, 53, 0.22);
+}
+.site-header .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.site-header .logo-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+}
+.site-header .logo-text {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.025em;
+}
+.site-header .logo-subtext {
+  display: block;
+  font-family: var(--font);
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.price-row strong {
+  color: var(--black);
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+.srv-price { font-weight: 800; }
+.srv-title-btn { font-size: 1.15em; }
+.category-card h3 { font-size: clamp(26px, 2.75vw, 36px); }
+.hero-cities, .hero-sub-list, .loc-chip {
+  font-size: 14px;
+  font-weight: 600;
+}
+.brand-marquee {
+  padding: clamp(16px, 2vw, 26px) 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.brand-marquee-group {
+  font-family: var(--font);
+  font-size: clamp(38px, 6.2vw, 82px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.brand-marquee .bm-dot { opacity: .72; font-weight: 600; }
+.home-faq-section {
+  display: grid;
+  grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+  padding: clamp(48px, 7vw, 88px) clamp(22px, 7vw, 110px);
+  background: var(--paper-warm);
+  border-top: 1px solid var(--line-soft);
+}
+.home-faq-head h2 {
+  margin: 8px 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 400;
+  line-height: .98;
+}
+.home-faq-head > p:last-child { max-width: 38ch; line-height: 1.7; opacity: .78; }
+.home-faq-section .faq-list { max-width: none; }
+.home-faq-section .faq-list details { padding: 16px 2px; }
+.home-faq-section .faq-list summary { font-family: var(--font); font-size: 16px; font-weight: 650; }
+.home-faq-section .faq-list details p { margin-top: 10px; font-size: 14px; }
+.home-faq-link {
+  grid-column: 2;
+  justify-self: start;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.booking-contact-section { scroll-margin-top: calc(var(--promo-h) + var(--header-h) + 20px); }
+@media (max-width: 850px) {
+  .site-header .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 150px);
+  }
+  .site-header .logo-wordmark { align-items: center; }
+  .home-faq-section { grid-template-columns: 1fr; }
+  .home-faq-link { grid-column: 1; }
+}
+@media (max-width: 520px) {
+  .site-header .logo {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 132px);
+  }
+  .site-header .logo-text { font-size: 18px; }
+  .site-header .logo-subtext { font-size: 7px; }
+  .home-faq-section { padding: 42px 20px; }
+  .home-faq-section .faq-list summary { font-size: 15px; }
+}

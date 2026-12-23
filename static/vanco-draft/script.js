@@ -1052,7 +1052,7 @@
   });
 
   /* Hide the floating "Free consultation" pill while booking or footer is on screen */
-  const waWatchTargets = [bookingSection, $('contact')].filter(Boolean);
+  const waWatchTargets = [bookingSection, $('site-footer')].filter(Boolean);
   if (waWatchTargets.length && 'IntersectionObserver' in window) {
     const waVisibility = new Map();
     const waObserver = new IntersectionObserver(function (entries) {
