@@ -1,17 +1,17 @@
 {% extends 'vanco/base.html' %}
 {% block title %}Vanco Beauty — Project Timeline | Parth Chopra{% endblock %}
-{% block meta_description %}A dated project timeline for the Vanco Beauty website, from discovery call and client materials to proposal and next steps.{% endblock %}
+{% block meta_description %}A dated project timeline for the Vanco Beauty website, from discovery call and client materials to the website build, live review link and next steps.{% endblock %}
 {% block content %}
 <section class="msme-hero vanco-hero">
   <div class="msme-hero-glow vanco-hero-glow"></div>
   <div class="msme-hero-inner">
     <div class="msme-eyebrow">Vanco Beauty By Sapna · Metro Vancouver</div>
     <h1>Website project timeline</h1>
-    <p>A shared record of the discovery, project materials, proposal and upcoming delivery milestones.</p>
+    <p>A shared record of the discovery, project materials, proposal, website build and what is needed to finish.</p>
     <div class="msme-hero-meta">
       <span>Engagement began <strong>2 December 2026</strong></span>
-      <span><strong>17</strong> project updates</span>
-      <span>Updated <strong>24 December 2026</strong></span>
+      <span><strong>21</strong> project updates</span>
+      <span>Updated <strong>29 December 2026</strong></span>
       <span>Estimated delivery <strong>2–3 weeks from kickoff</strong></span>
     </div>
   </div>
@@ -136,7 +136,7 @@
         <li>Plan and implement live booking, server-side availability, admin dashboard and confirmation notifications.</li>
         <li>Conduct responsive, accessibility, end-to-end booking and double-booking concurrency tests.</li>
       </ul>
-      <p class="msme-timeline-note">Canonical source: <code>PRD/Vanco-Beauty-PRD-v4.0.md</code> §§15–17. No live booking or notification delivery is claimed as implemented.</p>
+      <p class="msme-timeline-note">Canonical source: <code>PRD/Vanco-Beauty-PRD-v4.0.md</code> §§15–17. This is the list as it stood on 22 December; see the 29 December entry for what is still needed.</p>
     </div></li>
 
     <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
@@ -144,7 +144,7 @@
       <h3>Multi-page website draft built per the confirmed sitemap</h3>
       <p>17 HTML pages drafted from the PRD v4.0 page structure, with shared styles, navigation and booking views:</p>
       <ul class="msme-check-list msme-timeline-list">
-        <li>Homepage draft plus a second homepage concept (<code>homepage-2.html</code>).</li>
+        <li>Homepage draft, plus a second homepage concept that has since been retired.</li>
         <li>Services &amp; Pricing hub and category pages: Facials &amp; Skincare, Threading, Waxing, Makeup, Hair Styling, Hair Colour &amp; Haircut.</li>
         <li>About, Service Areas, Book Appointment, Contact Us and FAQ pages.</li>
         <li>Supporting pages scaffolded: Privacy Policy, Booking &amp; Cancellation Policy, Terms &amp; Conditions.</li>
@@ -179,16 +179,78 @@
         <a class="msme-button msme-button--primary" href="{{ url_for('vanco_preview') }}" rel="nofollow" target="_blank">Open Live Homepage Draft ↗</a>
       </div>
     </div></li>
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-24">24 December 2026</time><span class="msme-tag msme-tag--green">Website build</span></div>
+      <h3>All website pages, booking system and admin area built</h3>
+      <p>The full site was rebuilt as one consistent design, covering every page in the confirmed sitemap.</p>
+      <ul class="msme-check-list msme-timeline-list">
+        <li>Home, About, Services &amp; Pricing, six service category pages, Service Areas, Book Appointment, Contact and FAQ, plus the three policy pages.</li>
+        <li>Service catalogue added with clear “&amp; Up” starting prices.</li>
+        <li>Booking system built with Pacific Time availability and double-booking protection.</li>
+        <li>Private admin area built for bookings, working hours, blocked dates, services and messages.</li>
+      </ul>
+      <p class="msme-timeline-note">Online booking and the admin area are built but not switched on yet. Until then, booking requests go to Sapna through WhatsApp.</p>
+      <div class="msme-actions">
+        <a class="msme-button msme-button--ghost" href="{{ url_for('vanco_preview', filename='services.html') }}" rel="nofollow" target="_blank">Open Services &amp; Pricing ↗</a>
+      </div>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-28">28 December 2026</time><span class="msme-tag msme-tag--green">Design polish</span></div>
+      <h3>Photography, motion and icons added</h3>
+      <ul class="msme-check-list msme-timeline-list">
+        <li>Homepage hero rebuilt with a video background that fits the screen on phones and computers.</li>
+        <li>Photos matched to each treatment across the service pages.</li>
+        <li>Custom line icons, gentle scroll animations and smoother transitions between sections.</li>
+      </ul>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-29">29 December 2026</time><span class="msme-tag msme-tag--green">Refinements</span></div>
+      <h3>Header, quick booking form and About page refined</h3>
+      <ul class="msme-check-list msme-timeline-list">
+        <li>Large centred logo that shrinks into the header as visitors scroll, with the navigation on the left.</li>
+        <li>Quick booking form added to the homepage: choose services, add your details and send the request on WhatsApp.</li>
+        <li>Certificates section added to the Home and About pages, ready for Sapna’s certificates.</li>
+        <li>About page sections redesigned with icons, clearer steps and shorter text.</li>
+        <li>“15% OFF First Booking” added to the scrolling bar at the top of every page.</li>
+        <li>Scrolling text above the homepage footer now matches the Vanco logo lettering.</li>
+      </ul>
+      <div class="msme-actions">
+        <a class="msme-button msme-button--ghost" href="{{ url_for('vanco_preview', filename='about.html') }}" rel="nofollow" target="_blank">Open the About page ↗</a>
+      </div>
+    </div></li>
+
+    <li class="msme-timeline-item"><span class="msme-timeline-marker" aria-hidden="true"></span><div class="msme-timeline-body vanco-timeline-card">
+      <div class="msme-timeline-date"><time datetime="2026-12-29">29 December 2026</time><span class="msme-tag msme-tag--amber">Ready for review</span></div>
+      <h3>Website ready for client review</h3>
+      <p>All pages are live on the preview link. These items are needed from Sapna to finish the site:</p>
+      <ul class="msme-mini-list msme-timeline-list">
+        <li><strong>Certificates:</strong> clear photos or scans, with the title, institute and year for each.</li>
+        <li><strong>Google reviews:</strong> the current rating and the reviews to show. The rating and reviews on the preview are samples.</li>
+        <li><strong>Booking details:</strong> working days and hours, and roughly how long each service takes.</li>
+        <li><strong>Hair colour and haircut:</strong> the list of services and starting prices.</li>
+        <li><strong>Price list checks:</strong> the exact “O3+ Whitening Brightening Facial” name, and whether “Under Arms $12” and “Underarms (Normal Wax) $12” are the same service.</li>
+        <li><strong>First booking offer:</strong> confirmation of the 15% OFF offer and any conditions.</li>
+        <li><strong>Payments and policies:</strong> accepted payment methods, any deposit, and the cancellation, refund, late arrival and no-show rules.</li>
+        <li><strong>Business details:</strong> the registered business name for the legal pages.</li>
+      </ul>
+      <p class="msme-timeline-note">The preview is hidden from search engines until launch.</p>
+      <div class="msme-actions">
+        <a class="msme-button msme-button--primary" href="{{ url_for('vanco_preview') }}" rel="nofollow" target="_blank">Open the website preview ↗</a>
+        <a class="msme-button msme-button--ghost" href="{{ url_for('vanco_preview', filename='book-appointment.html') }}" rel="nofollow" target="_blank">Open Book Appointment ↗</a>
+      </div>
+    </div></li>
   </ol>
 </section>
 
 <section class="msme-section msme-section--soft vanco-next-section"><div class="vanco-next-card">
-  <span class="msme-kicker">Project status</span><h2>Draft site live for review · awaiting client feedback</h2>
-  <p>The first ₹10,000 installment was confirmed on 19 December 2026, starting the 2–3 week delivery window. The confirmed sitemap, header, mobile at-home model and price catalogue were synchronized into the canonical PRD (v4.0) on 22 December 2026. On 22–23 December a 17-page multi-page draft (two homepage concepts, service category pages and supporting pages) was built and refined with the approved feedback, and on 24 December it went live in no-index review mode. Final Wix production implementation, the live booking backend, genuine Google reviews, final policy copy and client confirmations remain pending.</p>
+  <span class="msme-kicker">Project status</span><h2>Website built and ready for review · awaiting client details</h2>
+  <p>The first ₹10,000 installment was confirmed on 19 December 2026, starting the 2–3 week delivery window. All website pages are now built and live on the preview link, with the latest design refinements added on 29 December. Next, we need Sapna’s feedback and the details listed above to replace the sample content, switch on online booking and prepare the site for launch.</p>
   <div class="vanco-phase-grid">
-    <div><span>Documentation · Complete</span><strong>PRD v4.0, page plan, service catalogue &amp; tracker aligned to 22 December decisions</strong></div>
-    <div><span>Design · Draft ready for review</span><strong>Multi-page draft, Homepage Concept 2 and premium subpages live with approved feedback applied; client review pending</strong></div>
-    <div><span>Build &amp; QA · Upcoming</span><strong>Live booking backend, admin dashboard, genuine Google reviews, accessibility &amp; concurrency testing</strong></div>
+    <div><span>Pages &amp; design · Ready for review</span><strong>All pages live on the preview link for phone, tablet and computer</strong></div>
+    <div><span>Client input · Needed</span><strong>Certificates, Google reviews, booking hours, hair services, policies and business details</strong></div>
+    <div><span>Launch · Upcoming</span><strong>Switch on online booking and admin, final testing, legal review and go live</strong></div>
   </div>
 </div></section>
 {% endblock %}
