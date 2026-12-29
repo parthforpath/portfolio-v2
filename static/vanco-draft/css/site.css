@@ -436,7 +436,8 @@ body:not(.menu-open) .site-header.at-top .logo::before { opacity: 0; }
 .vb-home .loc-btns .pill-ghost-light { border: 1px solid rgba(255,255,255,.6); color: #fff; background: transparent; }
 .vb-home .loc-chip { justify-content: flex-start; }
 .vb-home .hero-promo-tag { letter-spacing: .06em; }
-.is-home .brand-marquee-group { font-family: var(--marquee); font-weight: 400; letter-spacing: -.02em; font-size: clamp(34px, 5vw, 64px); }
+/* hairline stroke keeps the logo's finest lines visible at ticker size */
+.is-home .brand-marquee-group { font-family: var(--marquee); font-weight: 400; letter-spacing: 0; text-transform: uppercase; font-size: clamp(44px, 5vw, 68px); color: #000; -webkit-text-stroke: .4px currentColor; }
 .is-home .brand-marquee { padding: 18px 0; }
 
 /* =========================================================
