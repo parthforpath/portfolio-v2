@@ -253,7 +253,7 @@ footer[id] {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: promoMarquee 26s linear infinite;
+  animation: promoMarquee 62s linear infinite;
 }
 .promo-bar:hover .promo-track {
   animation-play-state: paused;
@@ -743,9 +743,14 @@ body.menu-open .site-header .icon-cutout {
   gap: 4px;
   text-align: left;
 }
+.hero-sub-lists {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 5px clamp(12px, 1.6vw, 26px);
+}
 .hero-promo-tag {
   display: inline-block;
-  margin-top: 4px;
+  margin-top: 6px;
   padding: 5px 10px;
   border-radius: 8px;
   background: #111111;
@@ -1875,6 +1880,7 @@ body.menu-open .site-header .icon-cutout {
   .hero-card-explore {
     grid-area: 4 / 3 / span 2;
   }
+  .hero-sub-lists { grid-template-columns: 1fr; gap: 4px; }
   .hero-card-book {
     grid-area: 6 / 1;
   }

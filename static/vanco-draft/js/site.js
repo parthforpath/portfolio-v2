@@ -213,8 +213,9 @@
   /* ---------- Scroll reveals ----------
      Only elements still below the fold are hidden, so above-the-fold content never
      flashes. Classes are removed afterwards so hover transitions work normally. */
-  var REVEAL = '.vb-section-head, .vb-home-intro-head, .vb-home-intro-cols > div, .vb-prose, .vb-columns > p, ' +
-    '.vb-trust-item, .vb-card, .vb-steps > li, .vb-why-grid > li, .vb-pillar-grid > article, .vb-value-list > li, ' +
+  var REVEAL = '.vb-section-head, .vb-home-intro-head, .vb-home-intro-cols > div, .vb-prose, ' +
+    '.vb-trust-item, .vb-card, .vb-steps > li, .vb-why-grid > li, .vb-pillar-grid > article, ' +
+    '.ab-story-copy > p, .ab-tiles > li, .ab-steps > li, .ab-approach-media, .ab-list > li, .ab-value-grid > li, ' +
     '.vb-cert, .vb-quick-form, .vb-sapna-media, .vb-sapna-copy, .vb-related-list > li, .vb-cat-head, .vb-price-note, .vb-price-row, ' +
     '.vb-cta-copy, .vb-cta > .vb-actions, .vb-faq-group > h2, .vb-faq-item, .home-faq-head, .home-faq-link, ' +
     '.treatments-head > *, .service-row, .reviews-stage-copy, .reviews-score, .review-card, .loc-content > *, ' +
