@@ -1,0 +1,3 @@
+# Preview build: indexing disabled until launch approval (set SITE_INDEXABLE=true).
+User-agent: *
+Disallow: /

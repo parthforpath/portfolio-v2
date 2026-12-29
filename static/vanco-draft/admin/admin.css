@@ -1,0 +1,74 @@
+:root { --ink: #3d3835; --strong: #1d1a18; --muted: #6d6560; --paper: #fff; --warm: #f7f4f0; --line: rgba(61,56,53,.18); --err: #9a3527; --ok: #2f6b4a; --font: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 var(--font); color: var(--ink); background: var(--warm); }
+:focus-visible { outline: 2px solid #8a5a3c; outline-offset: 2px; }
+.ad-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ad-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 12px 24px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.ad-brand { display: flex; align-items: center; gap: 10px; color: var(--strong); text-decoration: none; font-weight: 600; }
+.ad-brand small { font-weight: 400; color: var(--muted); }
+.ad-tabs { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+.ad-tabs button { padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.ad-tabs button[aria-current] { background: var(--ink); color: #fff; }
+.ad-main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 80px; }
+.ad-panel h1, .ad-panel .ad-h { margin: 0 0 6px; font-size: 28px; font-weight: 600; color: var(--strong); }
+.ad-panel h2 { margin: 32px 0 12px; font-size: 19px; color: var(--strong); }
+.ad-panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.ad-note { color: var(--muted); margin: 6px 0 18px; }
+.ad-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; font: 600 14px var(--font); cursor: pointer; }
+.ad-btn:disabled { opacity: .6; }
+.ad-btn-sm { min-height: 34px; padding: 0 14px; font-size: 13px; }
+.ad-btn-ghost { background: transparent; color: var(--ink); }
+.ad-btn-danger { background: var(--err); border-color: var(--err); }
+.ad-login { max-width: 380px; margin: 8vh auto; padding: 32px; background: var(--paper); border: 1px solid var(--line); }
+.ad-login h1 { margin: 0 0 4px; }
+.ad-login form { display: grid; gap: 8px; margin-top: 18px; }
+input, select, textarea { min-height: 40px; padding: 8px 10px; border: 1px solid rgba(61,56,53,.35); border-radius: 4px; font: inherit; background: #fff; color: var(--strong); }
+label { font-weight: 600; font-size: 14px; }
+.ad-error { min-height: 0; margin: 8px 0; color: var(--err); font-weight: 600; }
+.ad-error:empty { display: none; }
+.ad-warn { padding: 12px 14px; background: #fbf3e8; border: 1px solid #e9d4b5; }
+.ad-saved { margin-left: 12px; color: var(--ok); font-weight: 600; }
+.ad-filters, .ad-inline { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.ad-filters label, .ad-inline label { display: grid; gap: 4px; }
+.ad-table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); }
+.ad-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.ad-table th, .ad-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.ad-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: #fcfbfa; }
+.ad-table tr.is-cancelled td, .ad-table tr.is-inactive td { color: var(--muted); }
+.ad-muted { color: var(--muted); font-size: 13px; }
+.ad-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #eee; }
+.ad-badge.is-pending { background: #fbf0dc; color: #7a4d12; }
+.ad-badge.is-confirmed { background: #e3f0e8; color: var(--ok); }
+.ad-badge.is-completed { background: #e6e9f2; color: #33406b; }
+.ad-badge.is-cancelled { background: #f3e4e1; color: var(--err); }
+.ad-empty { padding: 20px; color: var(--muted); }
+.ad-dialog { width: min(640px, calc(100% - 24px)); max-height: 90vh; padding: 28px; border: 1px solid var(--line); border-radius: 6px; }
+.ad-dialog::backdrop { background: rgba(29,26,24,.45); }
+.ad-dialog h2 { margin-top: 0; }
+.ad-dialog h3 { margin: 22px 0 10px; font-size: 15px; }
+.ad-dialog-close { float: right; }
+.ad-dl { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.ad-dl div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.ad-dl dt { color: var(--muted); font-size: 13px; }
+.ad-dl dd { margin: 0; white-space: pre-line; }
+.ad-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ad-history { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+.ad-hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.ad-day { margin: 0; padding: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.ad-day legend { font-weight: 700; padding: 0 4px; }
+.ad-hour-list { display: grid; gap: 8px; margin-bottom: 10px; }
+.ad-hour-list:empty::before { content: "Closed"; color: var(--muted); }
+.ad-hour-row { display: flex; align-items: center; gap: 8px; }
+.ad-settings { display: grid; gap: 14px; max-width: 520px; }
+.ad-settings label:not(.ad-check) { display: grid; gap: 4px; }
+.ad-check { display: flex; align-items: center; gap: 8px; }
+.ad-check input { min-height: 0; width: 18px; height: 18px; }
+.ad-block-form { margin-bottom: 12px; padding: 16px; background: var(--paper); border: 1px solid var(--line); }
+.ad-svc-cat h2 { margin-top: 28px; }
+.ad-flag { padding: 10px 12px; background: #fbf3e8; border: 1px solid #e9d4b5; font-size: 13px; }
+.ad-flag-dot { color: #a0661f; cursor: help; }
+.ad-msg { margin-bottom: 12px; padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); }
+.ad-msg.is-handled { opacity: .6; }
+.ad-msg p { margin: 4px 0; }
+.ad-msg-body { white-space: pre-wrap; color: var(--strong); }
+@media (max-width: 640px) { .ad-top { padding: 10px 14px; } .ad-main { padding: 20px 14px 60px; } .ad-dl div { grid-template-columns: 1fr; gap: 2px; } }

@@ -1,105 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book Appointment | Vanco Beauty by Sapna</title>
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-  <meta name="description" content="Vanco Beauty by Sapna — at-Mobile Beauty Services for women across Metro Vancouver. Facials, threading, waxing, makeup and hairstyle. Book your appointment online, 9 AM – 6 PM." />
+  <title>Book Appointment | Vanco Beauty Mobile Beauty Services</title>
+  <meta name="description" content="Book women-only Mobile Beauty Services at home across Metro Vancouver. Choose services, enter your address and pick an available time." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://vanco-beauty.vercel.app/book-appointment.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vanco Beauty by Sapna" />
+  <meta property="og:title" content="Book Appointment | Vanco Beauty Mobile Beauty Services" />
+  <meta property="og:description" content="Book women-only Mobile Beauty Services at home across Metro Vancouver. Choose services, enter your address and pick an available time." />
+  <meta property="og:url" content="https://vanco-beauty.vercel.app/book-appointment.html" />
+  <meta property="og:image" content="https://vanco-beauty.vercel.app/assets/img/facial-mask-1600.webp" />
+  <meta property="og:locale" content="en_CA" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#3d3835" />
-  <link rel="icon" type="image/webp" href="assets/fav-logo-black.webp" />  <link rel="stylesheet" href="styles.css?v=20261223-4" />
+  <link rel="icon" type="image/webp" href="assets/fav-logo-black.webp" />
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261229-1" />
+  <link rel="stylesheet" href="css/site.css?v=20261229-1" />
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vanco-beauty.vercel.app/"},{"@type":"ListItem","position":2,"name":"Book Appointment","item":"https://vanco-beauty.vercel.app/book-appointment.html"}]}</script>
 </head>
-<body data-simple="true">
-
-<!-- ================= TOP PROMO BANNER (every page) ================= -->
-  <div class="promo-bar" role="region" aria-label="Promotions">
-    <div class="promo-track">
-      <div class="promo-group">
-        <span>15% OFF ON FIRST BOOKING</span>
-        <span class="promo-dot" aria-hidden="true">·</span>
-        <span>AT-HOME BEAUTY ACROSS METRO VANCOUVER</span>
-        <span class="promo-dot" aria-hidden="true">·</span>
-        <span>FREE CONSULTATION ON WHATSAPP</span>
-        <span class="promo-dot" aria-hidden="true">·</span>
-        <span>15% OFF ON FIRST BOOKING</span>
-        <span class="promo-dot" aria-hidden="true">·</span>
-        <span>OPEN DAILY 9:00 AM – 6:00 PM</span>
-        <span class="promo-dot" aria-hidden="true">·</span>
-      </div>
-      <div class="promo-group" aria-hidden="true">
-        <span>15% OFF ON FIRST BOOKING</span>
-        <span class="promo-dot">·</span>
-        <span>AT-HOME BEAUTY ACROSS METRO VANCOUVER</span>
-        <span class="promo-dot">·</span>
-        <span>FREE CONSULTATION ON WHATSAPP</span>
-        <span class="promo-dot">·</span>
-        <span>15% OFF ON FIRST BOOKING</span>
-        <span class="promo-dot">·</span>
-        <span>OPEN DAILY 9:00 AM – 6:00 PM</span>
-        <span class="promo-dot">·</span>
-      </div>
-    </div>
+<body class="vb-page is-booking">
+  <div class="promo-bar" role="region" aria-label="About our service">
+    <div class="promo-track"><div class="promo-group"><span>MOBILE BEAUTY SERVICES FOR WOMEN</span><span class="promo-dot" aria-hidden="true">·</span><span>AT YOUR HOME ACROSS METRO VANCOUVER</span><span class="promo-dot" aria-hidden="true">·</span><span>SURREY · DELTA · WHITE ROCK · LANGLEY</span><span class="promo-dot" aria-hidden="true">·</span><span>VANCOUVER · BURNABY · COQUITLAM · NEW WESTMINSTER</span><span class="promo-dot" aria-hidden="true">·</span></div><div class="promo-group" aria-hidden="true"><span>MOBILE BEAUTY SERVICES FOR WOMEN</span><span class="promo-dot" aria-hidden="true">·</span><span>AT YOUR HOME ACROSS METRO VANCOUVER</span><span class="promo-dot" aria-hidden="true">·</span><span>SURREY · DELTA · WHITE ROCK · LANGLEY</span><span class="promo-dot" aria-hidden="true">·</span><span>VANCOUVER · BURNABY · COQUITLAM · NEW WESTMINSTER</span><span class="promo-dot" aria-hidden="true">·</span></div></div>
   </div>
-
-  <!-- ================= HEADER (iOS Liquid Glass + dark gradient scrim) ================= -->
-  <header class="site-header" id="site-header">
-    <a class="glass-surface logo" href="index.html" aria-label="Vanco Beauty by Sapna — Home"><img class="brand-logo header-logo" src="assets/fav-logo-black.webp" alt="" width="512" height="399" aria-hidden="true" /><span class="logo-wordmark"><span class="logo-text">Vanco</span><span class="logo-subtext">Salon</span></span></a>
+  <a class="vb-skip" href="#main">Skip to content</a>
+  <header class="site-header at-top scrolled" id="site-header">
+    <a class="logo" href="index.html" aria-label="Vanco Beauty by Sapna — Home"><img class="brand-logo header-logo" src="assets/fav-logo-black.webp" alt="" width="512" height="399" /><span class="logo-wordmark"><span class="logo-text">Vanco Beauty</span><span class="logo-subtext">by Sapna</span></span></a>
 
     <nav class="glass-surface glass-nav" aria-label="Primary">
-      <a class="glass-nav-link" href="about.html" data-nav="about">About</a>
+      <a class="glass-nav-link" href="about.html">About</a>
       <div class="glass-nav-dropdown" id="nav-dropdown">
-        <a class="glass-nav-link" href="services.html" data-nav="services">Services &amp; Pricing</a>
-        <button class="dropdown-caret" id="dropdown-toggle" type="button" aria-label="Toggle service categories" aria-expanded="false" aria-controls="services-menu">▾</button>
-        <div class="glass-surface dropdown-menu" id="services-menu">
-          <a href="facial-skincare.html">Facial &amp; Skincare</a>
-          <a href="threading.html">Threading</a>
-          <a href="waxing.html">Waxing</a>
-          <a href="makeup.html">Makeup</a>
-          <a href="hairstyling.html">Hairstyling</a>
-          <a href="hair-colour-haircut.html">Hair Colour &amp; Haircut</a>
+        <a class="glass-nav-link" href="services.html">Services &amp; Pricing</a>
+        <button class="dropdown-caret" id="dropdown-toggle" type="button" aria-label="Show service categories" aria-expanded="false" aria-controls="services-menu" aria-haspopup="true"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="glass-surface dropdown-menu" id="services-menu" role="menu" aria-label="Service categories">
+          <a href="facial-skincare.html" role="menuitem">Facial &amp; Skincare</a>
+          <a href="threading.html" role="menuitem">Threading</a>
+          <a href="waxing.html" role="menuitem">Waxing</a>
+          <a href="makeup.html" role="menuitem">Makeup</a>
+          <a href="hairstyling.html" role="menuitem">Hairstyling</a>
+          <a href="hair-colour-haircut.html" role="menuitem">Hair Colour &amp; Haircut</a>
         </div>
       </div>
-      <a class="glass-nav-link" href="service-areas.html" data-nav="areas">Service Areas</a>
-      <a class="glass-nav-link glass-nav-cta" href="book-appointment.html" data-nav="book">Book Appointment</a>
+      <a class="glass-nav-link" href="service-areas.html">Service Areas</a>
+      <a class="glass-nav-link glass-nav-cta is-active" href="book-appointment.html" aria-current="page">Book Appointment</a>
     </nav>
 
+    <a class="glass-surface header-call" href="tel:+16047350029" aria-label="Call +1 604-735-0029"><svg class="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg></a>
+
     <div class="glass-surface header-right">
-      <a class="icon-btn liquid-call-btn" href="tel:+16047350029" aria-label="Call Sapna at +1 604-735-0029" title="Call +1 604-735-0029">
-        <svg class="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
-        </svg>
+      <a class="icon-btn liquid-call-btn" href="tel:+16047350029" aria-label="Call +1 604-735-0029">
+        <svg class="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
       </a>
-
-      <button class="login-btn" type="button" aria-label="Log In">
-        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="16" r="14.5" fill="currentColor"/>
-          <circle cx="16" cy="12.5" r="4.5" class="icon-cutout"/>
-          <path d="M7.5 25.5c1.6-4.2 4.8-6.4 8.5-6.4s6.9 2.2 8.5 6.4" class="icon-cutout"/>
-        </svg>
-        <span>Log In</span>
-      </button>
-
-      <a class="icon-btn" href="#booking" aria-label="Book an appointment">
-        <svg class="icon icon-bag" viewBox="0 0 24 28" aria-hidden="true">
-          <path d="M8 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M4.5 9h15l1.2 16.5H3.3L4.5 9z" fill="currentColor"/>
-        </svg>
-        <span class="bag-badge" id="header-bag-count" hidden>0</span>
-      </a>
-
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-<!-- Mobile / hamburger menu -->
   <div class="menu-panel" id="mobile-menu" aria-hidden="true">
-    <nav class="menu-nav" aria-label="Site">
+    <nav class="menu-nav" aria-label="Mobile">
       <a href="about.html">About</a>
       <div class="mobile-cat-group">
         <a href="services.html">Services &amp; Pricing</a>
-        <button class="mobile-cat-toggle" id="mobile-cat-toggle" type="button" aria-expanded="false" aria-controls="mobile-cat-list" aria-label="Toggle service categories">▾</button>
+        <button class="mobile-cat-toggle" id="mobile-cat-toggle" type="button" aria-expanded="false" aria-controls="mobile-cat-list" aria-label="Show service categories"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="mobile-cat-list" id="mobile-cat-list">
           <a href="facial-skincare.html">Facial &amp; Skincare</a>
           <a href="threading.html">Threading</a>
@@ -110,105 +77,489 @@
         </div>
       </div>
       <a href="service-areas.html">Service Areas</a>
-      <a href="book-appointment.html">Book Appointment</a>
+      <a href="book-appointment.html" aria-current="page">Book Appointment</a>
     </nav>
     <div class="menu-foot">
       <div class="menu-foot-actions">
-        <a class="pill pill-dark" href="#booking">Book an Appointment</a>
+        <a class="pill pill-dark" href="book-appointment.html">Book Appointment</a>
         <a class="pill pill-outline" href="tel:+16047350029">Call +1 604-735-0029</a>
-        <a class="pill pill-outline" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener">Free consultation · Chat now</a>
       </div>
-      <p>At-home beauty for women · Metro Vancouver<br><a href="tel:+16047350029">+1 604-735-0029</a> · <a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener">@vancobeauty</a></p>
+      <p>Mobile Beauty Services for women · Metro Vancouver</p>
     </div>
   </div>
+  <main id="main" class="vb-main" tabindex="-1">
+    
+    <section class="vb-hero has-media" aria-labelledby="page-title">
+      <div class="vb-hero-grid" aria-hidden="true"><span></span><span></span></div>
+      <div class="vb-hero-main">
+        <nav class="vb-crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Book Appointment</span></li></ol></nav>
+        <p class="vb-kicker">Book Appointment</p>
+        <h1 id="page-title">Book your appointment</h1>
+        <div class="vb-hero-foot">
+          <p class="vb-hero-sub">Mobile Beauty Services at your home.</p>
+          <div class="vb-hero-lead">
+            <p>Choose your services, share your details and service address, then pick an available date and time. Your appointment is held as soon as your request is saved.</p>
+            
+          </div>
+        </div>
+      </div>
+      <div class="vb-hero-media"><img src="assets/img/skincare-bottles-1600.webp" srcset="assets/img/skincare-bottles-800.webp 800w, assets/img/skincare-bottles-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 46vw" width="1600" height="1201" alt="Skincare bottles and jars in soft daylight" fetchpriority="high" decoding="async" /></div>
+    </section>
 
-  <main class="simple-main page-main premium-page" data-page="booking" id="main"><section class="editorial-hero has-image" aria-labelledby="page-title"><div class="editorial-hero-copy"><p class="editorial-kicker">Make a little time for you</p><h1 id="page-title">Let’s plan your appointment.</h1><p class="editorial-lead">Choose the service you have in mind and contact Sapna to confirm the location, date, time and availability.</p><div class="editorial-actions"><a class="editorial-link editorial-link-dark" href="book-appointment.html">Book Appointment <span aria-hidden="true">↗</span></a><a class="editorial-link" href="services.html">Explore Services</a></div></div><div class="editorial-hero-media"><img src="assets/hero.jpg" alt="" loading="eager"></div></section><section class="content-section"><p class="section-kicker">Booking process</p><h2>How to arrange an appointment</h2><div class="steps-grid"><article class="step-card"><span>01</span><h3>Choose your service</h3><p>Browse the service catalogue and note the service you’re interested in.</p></article><article class="step-card"><span>02</span><h3>Share your location</h3><p>Provide your service address so coverage can be checked against the listed areas.</p></article><article class="step-card"><span>03</span><h3>Confirm details</h3><p>Contact Sapna to confirm the service, starting price, date and available time.</p></article></div></section><section class="content-section"><p class="section-kicker">Before enquiring</p><h2>Helpful details to have ready</h2><ul class="detail-list"><li>The service or service category you are interested in.</li><li>Your city and service address.</li><li>Your preferred date and time.</li><li>Any service details you would like to discuss.</li></ul><p class="simple-note">Submitting an enquiry does not reserve a time. Your appointment is only arranged after availability and details are confirmed directly.</p></section><section class="content-section"><p class="section-kicker">Not sure what to choose?</p><h2>Browse the service menu</h2><div class="content-grid"><a class="info-card category-card" href="facial-skincare.html"><span class="card-kicker">16 listed services</span><h3>Facial &amp; Skincare</h3><p>Explore the category and its available service information.</p><span class="card-link">Explore category →</span></a><a class="info-card category-card" href="threading.html"><span class="card-kicker">7 listed services</span><h3>Threading</h3><p>Explore the category and its available service information.</p><span class="card-link">Explore category →</span></a><a class="info-card category-card" href="waxing.html"><span class="card-kicker">18 listed services</span><h3>Waxing</h3><p>Explore the category and its available service information.</p><span class="card-link">Explore category →</span></a><a class="info-card category-card" href="makeup.html"><span class="card-kicker">2 listed makeup services</span><h3>Makeup</h3><p>Explore the category and its available service information.</p><span class="card-link">Explore category →</span></a><a class="info-card category-card" href="hairstyling.html"><span class="card-kicker">4 listed styling services</span><h3>Hairstyling</h3><p>Explore the category and its available service information.</p><span class="card-link">Explore category →</span></a><a class="info-card category-card" href="hair-colour-haircut.html"><span class="card-kicker">Details to be confirmed</span><h3>Hair Colour &amp; Haircut</h3><p>Explore the category and its available service information.</p><span class="card-link">Explore category →</span></a></div></section>
-<section class="content-section booking-contact-section" id="contact" aria-labelledby="booking-contact-title">
-  <p class="section-kicker">Need a little help?</p>
-  <h2 id="booking-contact-title">Speak with Sapna.</h2>
-  <p class="section-intro">Have a question before arranging your appointment? Call or message Sapna directly.</p>
-  <div class="content-grid">
-    <a class="info-card contact-card" href="tel:+16047350029">
-      <span class="card-kicker">Call</span><h3>+1 604-735-0029</h3>
-      <p>Discuss a service, coverage or appointment enquiry.</p><span class="card-link">Call Sapna →</span>
-    </a>
-    <a class="info-card contact-card" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20to%20ask%20about%20Vanco%20Beauty." target="_blank" rel="noopener">
-      <span class="card-kicker">WhatsApp</span><h3>Send a message</h3>
-      <p>Ask about services, availability or your preferred date.</p><span class="card-link">Message Sapna →</span>
-    </a>
-  </div>
-</section>
-<section class="page-cta"><div><p class="section-kicker">Your next step</p><h2>Beauty care, at home.</h2><p>Explore the services and get in touch with Sapna to discuss your appointment.</p></div><div class="cta-actions"><a class="simple-btn simple-btn-dark" href="book-appointment.html">Book Appointment</a><a class="simple-btn" href="book-appointment.html#contact">Contact</a></div></section></main>
+    <section class="bk" aria-label="Booking form">
+      <div class="bk-status" id="bk-status" role="status" aria-live="polite">
+        <p class="bk-loading">Checking online booking availability…</p>
+      </div>
 
-<!-- ================= FOOTER ================= -->
-  <footer class="site-footer" id="site-footer">
-    <div class="footer-left">
-      <p class="footer-lead">Join our community for at-home beauty tips, new services, and exclusive offers delivered straight to your inbox.</p>
+      <form class="bk-form" id="booking-form" novalidate>
+        <div class="bk-steps">
+          <section class="bk-step" id="bk-step-services" aria-labelledby="bk-h-services">
+            <header class="bk-step-head"><span>01</span><h2 id="bk-h-services">Select services</h2><p>Select one or more services. Prices are starting prices.</p></header>
+            <div class="bk-groups">
+        <fieldset class="bk-group" data-category="facial-skincare">
+          <legend>Facial &amp; Skincare</legend>
+          <ul class="bk-options">
+            <li><label class="bk-option" data-service-id="facial-skincare--detan-pack-with-kojic-and-milk">
+              <input type="checkbox" name="services" value="facial-skincare--detan-pack-with-kojic-and-milk" data-name="Detan Pack with Kojic &amp; Milk" data-price="1500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Detan Pack with Kojic &amp; Milk</span>
+              <span class="bk-option-meta"><span data-price>$15 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--facial-bleach">
+              <input type="checkbox" name="services" value="facial-skincare--facial-bleach" data-name="Facial Bleach" data-price="1500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Facial Bleach</span>
+              <span class="bk-option-meta"><span data-price>$15 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--blackhead-remove-plus-jelly-mask">
+              <input type="checkbox" name="services" value="facial-skincare--blackhead-remove-plus-jelly-mask" data-name="Blackhead Remove + Jelly Mask" data-price="3000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Blackhead Remove + Jelly Mask</span>
+              <span class="bk-option-meta"><span data-price>$30 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--cleanup">
+              <input type="checkbox" name="services" value="facial-skincare--cleanup" data-name="Cleanup" data-price="4000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Cleanup</span>
+              <span class="bk-option-meta"><span data-price>$40 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--cleanup-with-jelly-mask">
+              <input type="checkbox" name="services" value="facial-skincare--cleanup-with-jelly-mask" data-name="Cleanup with Jelly Mask" data-price="5000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Cleanup with Jelly Mask</span>
+              <span class="bk-option-meta"><span data-price>$50 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--fruit-facial">
+              <input type="checkbox" name="services" value="facial-skincare--fruit-facial" data-name="Fruit Facial" data-price="5000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Fruit Facial</span>
+              <span class="bk-option-meta"><span data-price>$50 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--sensitive-skin-facial">
+              <input type="checkbox" name="services" value="facial-skincare--sensitive-skin-facial" data-name="Sensitive skin Facial" data-price="6000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Sensitive skin Facial</span>
+              <span class="bk-option-meta"><span data-price>$60 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--acne-control-facial">
+              <input type="checkbox" name="services" value="facial-skincare--acne-control-facial" data-name="Acne Control Facial" data-price="6500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Acne Control Facial</span>
+              <span class="bk-option-meta"><span data-price>$65 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--d-tan-facial">
+              <input type="checkbox" name="services" value="facial-skincare--d-tan-facial" data-name="D-Tan Facial" data-price="6500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">D-Tan Facial</span>
+              <span class="bk-option-meta"><span data-price>$65 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--gold-facial">
+              <input type="checkbox" name="services" value="facial-skincare--gold-facial" data-name="Gold Facial" data-price="7000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Gold Facial</span>
+              <span class="bk-option-meta"><span data-price>$70 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--diamond-facial">
+              <input type="checkbox" name="services" value="facial-skincare--diamond-facial" data-name="Diamond Facial" data-price="7000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Diamond Facial</span>
+              <span class="bk-option-meta"><span data-price>$70 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--pigmentation">
+              <input type="checkbox" name="services" value="facial-skincare--pigmentation" data-name="Pigmentation" data-price="8000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Pigmentation</span>
+              <span class="bk-option-meta"><span data-price>$80 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--face-tightening-and-skin-firming">
+              <input type="checkbox" name="services" value="facial-skincare--face-tightening-and-skin-firming" data-name="Face tightening &amp; skin firming" data-price="8500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Face tightening &amp; skin firming</span>
+              <span class="bk-option-meta"><span data-price>$85 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--o3-plus-whitening-brightening-facial">
+              <input type="checkbox" name="services" value="facial-skincare--o3-plus-whitening-brightening-facial" data-name="O3+ Whitening Brightening Facial" data-price="9000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">O3+ Whitening Brightening Facial</span>
+              <span class="bk-option-meta"><span data-price>$90 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--hydra-glow-facial">
+              <input type="checkbox" name="services" value="facial-skincare--hydra-glow-facial" data-name="Hydra Glow Facial" data-price="9500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Hydra Glow Facial</span>
+              <span class="bk-option-meta"><span data-price>$95 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="facial-skincare--korean-glass-skin-facial">
+              <input type="checkbox" name="services" value="facial-skincare--korean-glass-skin-facial" data-name="Korean Glass Skin Facial" data-price="11000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Korean Glass Skin Facial</span>
+              <span class="bk-option-meta"><span data-price>$110 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+          </ul>
+        </fieldset>
+        <fieldset class="bk-group" data-category="threading">
+          <legend>Threading</legend>
+          <ul class="bk-options">
+            <li><label class="bk-option" data-service-id="threading--eyebrow-tint">
+              <input type="checkbox" name="services" value="threading--eyebrow-tint" data-name="Eyebrow Tint" data-price="2000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Eyebrow Tint</span>
+              <span class="bk-option-meta"><span data-price>$20 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="threading--eyebrow-thread">
+              <input type="checkbox" name="services" value="threading--eyebrow-thread" data-name="Eyebrow Thread" data-price="1000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Eyebrow Thread</span>
+              <span class="bk-option-meta"><span data-price>$10 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="threading--upper-lip">
+              <input type="checkbox" name="services" value="threading--upper-lip" data-name="Upper Lip" data-price="500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Upper Lip</span>
+              <span class="bk-option-meta"><span data-price>$5 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="threading--forehead">
+              <input type="checkbox" name="services" value="threading--forehead" data-name="Forehead" data-price="500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Forehead</span>
+              <span class="bk-option-meta"><span data-price>$5 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="threading--side-locks">
+              <input type="checkbox" name="services" value="threading--side-locks" data-name="Side locks" data-price="800" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Side locks</span>
+              <span class="bk-option-meta"><span data-price>$8 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="threading--full-face-eyebrows-not-included">
+              <input type="checkbox" name="services" value="threading--full-face-eyebrows-not-included" data-name="Full Face (Eyebrows not included)" data-price="2500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Full Face (Eyebrows not included)</span>
+              <span class="bk-option-meta"><span data-price>$25 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="threading--full-face-eyebrows-included">
+              <input type="checkbox" name="services" value="threading--full-face-eyebrows-included" data-name="Full Face (Eyebrows included)" data-price="3000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Full Face (Eyebrows included)</span>
+              <span class="bk-option-meta"><span data-price>$30 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+          </ul>
+        </fieldset>
+        <fieldset class="bk-group" data-category="waxing">
+          <legend>Waxing</legend>
+          <ul class="bk-options">
+            <li><label class="bk-option" data-service-id="waxing--eyebrow">
+              <input type="checkbox" name="services" value="waxing--eyebrow" data-name="Eyebrow" data-price="1500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Eyebrow</span>
+              <span class="bk-option-meta"><span data-price>$15 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--upper-lip">
+              <input type="checkbox" name="services" value="waxing--upper-lip" data-name="Upper Lip" data-price="600" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Upper Lip</span>
+              <span class="bk-option-meta"><span data-price>$6 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--full-face-normal-wax">
+              <input type="checkbox" name="services" value="waxing--full-face-normal-wax" data-name="Full Face (Normal Wax)" data-price="2000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Full Face (Normal Wax)</span>
+              <span class="bk-option-meta"><span data-price>$20 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--full-face-bean-wax">
+              <input type="checkbox" name="services" value="waxing--full-face-bean-wax" data-name="Full Face (Bean Wax)" data-price="2500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Full Face (Bean Wax)</span>
+              <span class="bk-option-meta"><span data-price>$25 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--underarms-normal-wax">
+              <input type="checkbox" name="services" value="waxing--underarms-normal-wax" data-name="Underarms (Normal Wax)" data-price="1200" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Underarms (Normal Wax)</span>
+              <span class="bk-option-meta"><span data-price>$12 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--underarms-bean-wax">
+              <input type="checkbox" name="services" value="waxing--underarms-bean-wax" data-name="Underarms (Bean Wax)" data-price="1500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Underarms (Bean Wax)</span>
+              <span class="bk-option-meta"><span data-price>$15 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--brazilian-normal-wax">
+              <input type="checkbox" name="services" value="waxing--brazilian-normal-wax" data-name="Brazilian (Normal Wax)" data-price="4000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Brazilian (Normal Wax)</span>
+              <span class="bk-option-meta"><span data-price>$40 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--brazilian-bean-wax">
+              <input type="checkbox" name="services" value="waxing--brazilian-bean-wax" data-name="Brazilian (Bean Wax)" data-price="7000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Brazilian (Bean Wax)</span>
+              <span class="bk-option-meta"><span data-price>$70 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--full-arms">
+              <input type="checkbox" name="services" value="waxing--full-arms" data-name="Full Arms" data-price="2300" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Full Arms</span>
+              <span class="bk-option-meta"><span data-price>$23 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--half-arms">
+              <input type="checkbox" name="services" value="waxing--half-arms" data-name="Half Arms" data-price="1700" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Half Arms</span>
+              <span class="bk-option-meta"><span data-price>$17 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--under-arms">
+              <input type="checkbox" name="services" value="waxing--under-arms" data-name="Under Arms" data-price="1200" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Under Arms</span>
+              <span class="bk-option-meta"><span data-price>$12 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--full-legs">
+              <input type="checkbox" name="services" value="waxing--full-legs" data-name="Full Legs" data-price="3000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Full Legs</span>
+              <span class="bk-option-meta"><span data-price>$30 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--half-legs">
+              <input type="checkbox" name="services" value="waxing--half-legs" data-name="Half Legs" data-price="1700" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Half Legs</span>
+              <span class="bk-option-meta"><span data-price>$17 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--bikini-line">
+              <input type="checkbox" name="services" value="waxing--bikini-line" data-name="Bikini Line" data-price="2000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Bikini Line</span>
+              <span class="bk-option-meta"><span data-price>$20 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--bump-wax">
+              <input type="checkbox" name="services" value="waxing--bump-wax" data-name="Bump Wax" data-price="1500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Bump Wax</span>
+              <span class="bk-option-meta"><span data-price>$15 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--full-back">
+              <input type="checkbox" name="services" value="waxing--full-back" data-name="Full Back" data-price="2000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Full Back</span>
+              <span class="bk-option-meta"><span data-price>$20 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--full-front">
+              <input type="checkbox" name="services" value="waxing--full-front" data-name="Full Front" data-price="2000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Full Front</span>
+              <span class="bk-option-meta"><span data-price>$20 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="waxing--full-body-with-brazilian">
+              <input type="checkbox" name="services" value="waxing--full-body-with-brazilian" data-name="Full Body with Brazilian" data-price="13000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Full Body with Brazilian</span>
+              <span class="bk-option-meta"><span data-price>$130 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+          </ul>
+        </fieldset>
+        <fieldset class="bk-group" data-category="makeup">
+          <legend>Makeup</legend>
+          <ul class="bk-options">
+            <li><label class="bk-option" data-service-id="makeup--party-makeup">
+              <input type="checkbox" name="services" value="makeup--party-makeup" data-name="Party Makeup" data-price="10000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Party Makeup</span>
+              <span class="bk-option-meta"><span data-price>$100 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="makeup--makeup-with-hairstyle">
+              <input type="checkbox" name="services" value="makeup--makeup-with-hairstyle" data-name="Makeup with Hairstyle" data-price="15000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Makeup with Hairstyle</span>
+              <span class="bk-option-meta"><span data-price>$150 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+          </ul>
+        </fieldset>
+        <fieldset class="bk-group" data-category="hairstyling">
+          <legend>Hairstyling</legend>
+          <ul class="bk-options">
+            <li><label class="bk-option" data-service-id="hairstyling--saree-draping">
+              <input type="checkbox" name="services" value="hairstyling--saree-draping" data-name="Saree Draping" data-price="4000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Saree Draping</span>
+              <span class="bk-option-meta"><span data-price>$40 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="hairstyling--up-do-hair-style">
+              <input type="checkbox" name="services" value="hairstyling--up-do-hair-style" data-name="Up-Do Hair Style" data-price="4000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Up-Do Hair Style</span>
+              <span class="bk-option-meta"><span data-price>$40 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="hairstyling--hair-curls">
+              <input type="checkbox" name="services" value="hairstyling--hair-curls" data-name="Hair Curls" data-price="3500" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Hair Curls</span>
+              <span class="bk-option-meta"><span data-price>$35 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+            <li><label class="bk-option" data-service-id="hairstyling--hair-ironing">
+              <input type="checkbox" name="services" value="hairstyling--hair-ironing" data-name="Hair Ironing" data-price="3000" />
+              <span class="bk-check" aria-hidden="true"></span>
+              <span class="bk-option-name">Hair Ironing</span>
+              <span class="bk-option-meta"><span data-price>$30 &amp; Up</span><span class="bk-duration" data-duration></span></span>
+            </label></li>
+          </ul>
+        </fieldset>
+        <fieldset class="bk-group" data-category="hair-colour-haircut">
+          <legend>Hair Colour &amp; Haircut</legend>
+          <p class="bk-muted">Options and prices coming soon — <a href="contact.html">ask about this service</a>.</p>
+        </fieldset>
+            </div>
+            <p class="bk-field-error" data-error-for="services" role="alert"></p>
+          </section>
 
-      <form class="subscribe" id="subscribe-form" novalidate>
-        <label class="sub-label" for="sub-email">Email <span aria-hidden="true">*</span></label>
-        <input class="sub-input" id="sub-email" type="email" name="email" required />
-        <label class="sub-check">
-          <input type="checkbox" id="sub-check" required />
-          <span>Yes, subscribe me to your newsletter <span aria-hidden="true">*</span></span>
-        </label>
-        <button class="sub-btn" type="submit">SUBSCRIBE</button>
-        <p class="sub-msg" id="sub-msg" role="status" aria-live="polite"></p>
+          <section class="bk-step" id="bk-step-details" aria-labelledby="bk-h-details">
+            <header class="bk-step-head"><span>02</span><h2 id="bk-h-details">Your details</h2><p>We use these only to arrange your appointment.</p></header>
+            <div class="bk-fields">
+              <div class="bk-field"><label for="bk-name">Full name</label><input id="bk-name" name="name" autocomplete="name" required maxlength="100" /><p class="bk-field-error" data-error-for="name"></p></div>
+              <div class="bk-field"><label for="bk-phone">Phone</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" inputmode="tel" /><p class="bk-field-error" data-error-for="phone"></p></div>
+              <div class="bk-field bk-wide"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" required maxlength="254" /><p class="bk-field-error" data-error-for="email"></p></div>
+            </div>
+          </section>
+
+          <section class="bk-step" id="bk-step-address" aria-labelledby="bk-h-address">
+            <header class="bk-step-head"><span>03</span><h2 id="bk-h-address">Service address</h2><p>Where should Sapna come? We serve eight areas across Metro Vancouver.</p></header>
+            <div class="bk-fields">
+              <div class="bk-field bk-wide"><label for="bk-address">Street address</label><input id="bk-address" name="address" autocomplete="street-address" required maxlength="200" placeholder="Street address, unit / suite" /><p class="bk-field-error" data-error-for="address"></p></div>
+              <div class="bk-field"><label for="bk-city">Service area</label>
+                <select id="bk-city" name="city" required>
+                  <option value="">Select your area</option>
+                  <option>Surrey</option><option>Delta</option><option>White Rock</option><option>Langley</option><option>Vancouver</option><option>Burnaby</option><option>Coquitlam</option><option>New Westminster</option>
+                  <option value="__other">Somewhere else</option>
+                </select>
+                <p class="bk-field-error" data-error-for="city"></p>
+              </div>
+              <div class="bk-field"><label for="bk-postal">Postal code <span class="bk-opt">(optional)</span></label><input id="bk-postal" name="postal_code" autocomplete="postal-code" maxlength="10" placeholder="V3T 1A1" /><p class="bk-field-error" data-error-for="postal_code"></p></div>
+              <div class="bk-field bk-wide"><label for="bk-notes">Notes <span class="bk-opt">(optional)</span></label><textarea id="bk-notes" name="notes" rows="3" maxlength="1000" placeholder="Parking, buzzer code, allergies or anything we should know"></textarea></div>
+            </div>
+          </section>
+
+          <section class="bk-step" id="bk-step-time" aria-labelledby="bk-h-time">
+            <header class="bk-step-head"><span>04</span><h2 id="bk-h-time">Date &amp; time</h2><p>Times are shown in Pacific Time and reflect real availability.</p></header>
+            <div class="bk-fields">
+              <div class="bk-field"><label for="bk-date">Date</label><input id="bk-date" name="date" type="date" required /><p class="bk-field-error" data-error-for="date"></p></div>
+            </div>
+            <div class="bk-slots-wrap">
+              <p class="bk-slots-msg" id="bk-slots-msg" role="status" aria-live="polite">Select your services and a date to see available times.</p>
+              <div class="bk-slots" id="bk-slots" role="radiogroup" aria-label="Available start times"></div>
+            </div>
+            <p class="bk-field-error" data-error-for="start" role="alert"></p>
+          </section>
+
+          <section class="bk-step" id="bk-step-review" aria-labelledby="bk-h-review">
+            <header class="bk-step-head"><span>05</span><h2 id="bk-h-review">Review &amp; submit</h2></header>
+            <label class="bk-consent"><input type="checkbox" id="bk-consent" name="consent" required /> <span>I understand prices are starting prices, and I have read the <a href="booking-cancellation-policy.html" target="_blank">Booking &amp; Cancellation Policy</a> and <a href="privacy-policy.html" target="_blank">Privacy Policy</a>.</span></label>
+            <p class="bk-field-error" data-error-for="consent"></p>
+            <div class="bk-hp" aria-hidden="true"><label for="bk-website">Website</label><input id="bk-website" name="website" tabindex="-1" autocomplete="off" /></div>
+            <p class="bk-form-error" id="bk-form-error" role="alert"></p>
+            <button type="submit" class="vb-btn vb-btn-dark bk-submit" id="bk-submit">Request appointment <svg class="vb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          </section>
+        </div>
+
+        <aside class="bk-summary" aria-labelledby="bk-sum-title">
+          <div class="bk-summary-inner">
+            <h2 id="bk-sum-title">Your booking</h2>
+            <ul class="bk-sum-list" id="bk-sum-list"><li class="bk-muted">No services selected yet.</li></ul>
+            <dl class="bk-sum-meta">
+              <div><dt>Starting from</dt><dd id="bk-sum-total">—</dd></div>
+              <div><dt>Duration</dt><dd id="bk-sum-duration">—</dd></div>
+              <div><dt>Address</dt><dd id="bk-sum-address">—</dd></div>
+              <div><dt>Date &amp; time</dt><dd id="bk-sum-when">—</dd></div>
+            </dl>
+            <p class="bk-sum-note">Starting prices only. The final price is confirmed with you before your appointment.</p>
+          </div>
+        </aside>
       </form>
 
-      <a class="footer-logo" href="index.html" aria-label="Vanco Beauty by Sapna — Home">
-        <img class="brand-logo logo-black footer-logo-img" src="assets/logo-black.webp" alt="Vanco Beauty by Sapna" width="1400" height="836" loading="lazy" />
-      </a>
-    </div>
-
-    <div class="footer-right">
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services &amp; Pricing</a>
-        <a href="service-areas.html">Service Areas</a>
-        <a href="book-appointment.html">Book Appointment</a>
-        <a href="book-appointment.html#contact">Contact</a>
-        <a href="faq.html">FAQ</a>
+      <div class="bk-alt">
+        <p>Prefer to talk first? <a href="tel:+16047350029">Call +1 604-735-0029</a> or <a href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I&#39;d%20like%20to%20ask%20about%20Vanco%20Beauty&#39;s%20Mobile%20Beauty%20Services." target="_blank" rel="noopener">message on WhatsApp</a>. For general questions, use <a href="contact.html">Contact Us</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="vb-footer" id="site-footer">
+    <div class="vb-footer-top">
+      <div class="vb-footer-brand">
+        <a href="index.html" class="vb-footer-logo" aria-label="Vanco Beauty by Sapna — Home"><img src="assets/img/logo-600.webp" alt="Vanco Beauty by Sapna" width="600" height="358" loading="lazy" /></a>
+        <p>Mobile Beauty Services for women, delivered at your home across Metro Vancouver.</p>
+        <a class="vb-btn vb-btn-dark" href="book-appointment.html">Book Appointment <svg class="vb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <nav class="vb-footer-cols" aria-label="Footer">
+        <div>
+          <p class="vb-footer-h">Explore</p>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services &amp; Pricing</a></li>
+            <li><a href="service-areas.html">Service Areas</a></li>
+            <li><a href="book-appointment.html">Book Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="vb-footer-h">Services</p>
+          <ul>
+            <li><a href="facial-skincare.html">Facial &amp; Skincare</a></li>
+            <li><a href="threading.html">Threading</a></li>
+            <li><a href="waxing.html">Waxing</a></li>
+            <li><a href="makeup.html">Makeup</a></li>
+            <li><a href="hairstyling.html">Hairstyling</a></li>
+            <li><a href="hair-colour-haircut.html">Hair Colour &amp; Haircut</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="vb-footer-h">Help</p>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="booking-cancellation-policy.html">Booking &amp; Cancellation Policy</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="vb-footer-h">Get in touch</p>
+          <ul class="vb-footer-contact">
+            <li><a href="tel:+16047350029">+1 604-735-0029</a></li>
+            <li><a href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I&#39;d%20like%20to%20ask%20about%20Vanco%20Beauty&#39;s%20Mobile%20Beauty%20Services." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32A10 10 0 0 0 12.05 22C17.6 22 22.1 17.5 22.1 11.95 22.1 6.5 17.6 2 12.05 2zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.93-.2-.3a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.1-8.12 8.1z"/></svg><span>WhatsApp</span></a></li>
+            <li><a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg><span>@vancobeauty</span></a></li>
+            <li><a href="https://maps.app.goo.gl/x3UpMDsRabX9vTrs9?g_st=iw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Google Business Profile</span></a></li>
+          </ul>
+        </div>
       </nav>
-
-      <div class="socials" aria-label="Social">
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#3d3835"/><path d="M20.2 28V19.6h2.7l.4-3.2h-3.1v-2c0-.9.3-1.6 1.6-1.6h1.7V10c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2h-2.8v3.2h2.8V28h3.4z" fill="#fff"/></svg>
-        </a>
-        <a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener" aria-label="Instagram — @vancobeauty">
-          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#3d3835"/><rect x="10" y="10" width="16" height="16" rx="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="18" cy="18" r="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="22.8" cy="13.2" r="1.1" fill="#fff"/></svg>
-        </a>
-        <a href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#3d3835"/><path transform="translate(8.5 8.5) scale(0.79)" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32A10 10 0 0 0 12.05 22C17.6 22 22.1 17.5 22.1 11.95 22.1 6.5 17.6 2 12.05 2zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.93-.2-.3a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.1-8.12 8.1z" fill="#fff"/></svg>
-        </a>
-      </div>
-
-      <div class="footer-contact">
-        <p><a href="tel:+16047350029">+1 604-735-0029</a></p>
-        <p><a href="https://www.instagram.com/vancobeauty/" target="_blank" rel="noopener">@vancobeauty</a><br>Mobile beauty service for women — at your home across Metro Vancouver. Based in Surrey, BC.</p>
-      </div>
-
-      <div class="footer-policies">
-        <p><a href="booking-cancellation-policy.html">Cancellation Policy</a></p>
-        <p><a href="terms-conditions.html">Terms &amp; Conditions</a></p>
-        <p><a href="privacy-policy.html">Privacy Policy</a></p>
-      </div>
-
-      <p class="footer-copy">© 2026 Vanco Beauty by Sapna. All rights reserved. · Draft preview for review.</p>
+    </div>
+    <div class="vb-footer-bottom">
+      <p>© 2026 Vanco Beauty by Sapna. Mobile service only — appointments take place at the customer’s address.</p>
+      <p>Serving Surrey · Delta · White Rock · Langley · Vancouver · Burnaby · Coquitlam · New Westminster</p>
     </div>
   </footer>
 
-<!-- ================= FLOATING WHATSAPP / FREE CONSULTATION ================= -->
-  <div class="wa-widget" aria-label="Chat with Vanco Beauty">
-    <a class="wa-pill" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener">
-      <span class="wa-dot" aria-hidden="true"></span> Free consultation · Chat now
-    </a>
-    <a class="wa-fab" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I%27d%20like%20a%20free%20consultation%20for%20Vanco%20Beauty." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32A10 10 0 0 0 12.05 22C17.6 22 22.1 17.5 22.1 11.95 22.1 6.5 17.6 2 12.05 2zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.93-.2-.3a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.1-8.12 8.1z"/></svg>
-    </a>
+  <div class="wa-widget">
+    <a class="wa-pill" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I&#39;d%20like%20to%20ask%20about%20Vanco%20Beauty&#39;s%20Mobile%20Beauty%20Services." target="_blank" rel="noopener"><span class="wa-dot" aria-hidden="true"></span> Questions? Chat on WhatsApp</a>
+    <a class="wa-fab" href="https://wa.me/16047350029?text=Hi%20Sapna%2C%20I&#39;d%20like%20to%20ask%20about%20Vanco%20Beauty&#39;s%20Mobile%20Beauty%20Services." target="_blank" rel="noopener" aria-label="Chat with Vanco Beauty on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32A10 10 0 0 0 12.05 22C17.6 22 22.1 17.5 22.1 11.95 22.1 6.5 17.6 2 12.05 2zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.93-.2-.3a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.12-8.12s8.12 3.64 8.12 8.12-3.64 8.1-8.12 8.1z"/></svg></a>
   </div>
-
-  <script src="nav.js" defer></script>
+  <script src="js/site.js?v=20261229-1" defer></script>
+  <script src="js/book.js?v=20261229-1" defer></script>
 </body>
 </html>

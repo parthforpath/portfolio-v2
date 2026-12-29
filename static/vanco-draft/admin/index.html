@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Admin | Vanco Beauty</title>
+  <link rel="icon" type="image/webp" href="/assets/fav-logo-black.webp" />
+  <link rel="stylesheet" href="/admin/admin.css?v=20261224-1" />
+</head>
+<body>
+  <!-- Private admin area. All data is loaded from /api/admin only after sign-in;
+       this page contains no customer data itself. -->
+  <header class="ad-top">
+    <a class="ad-brand" href="/"><img src="/assets/fav-logo-black.webp" alt="" width="32" height="25" /> <span>Vanco Beauty <small>Admin</small></span></a>
+    <nav class="ad-tabs" id="ad-tabs" aria-label="Admin sections" hidden>
+      <button type="button" data-tab="bookings" aria-current="page">Bookings</button>
+      <button type="button" data-tab="schedule">Working hours</button>
+      <button type="button" data-tab="blocks">Blocked times</button>
+      <button type="button" data-tab="services">Services &amp; prices</button>
+      <button type="button" data-tab="messages">Messages</button>
+    </nav>
+    <button type="button" class="ad-btn ad-btn-ghost" id="ad-logout" hidden>Sign out</button>
+  </header>
+
+  <main id="ad-main" class="ad-main">
+    <p class="ad-note" id="ad-boot">Loading…</p>
+
+    <section id="ad-login" class="ad-login" hidden aria-labelledby="ad-login-title">
+      <h1 id="ad-login-title">Sign in</h1>
+      <p>Private area for Vanco Beauty staff.</p>
+      <form id="ad-login-form" novalidate>
+        <label for="ad-user">Username</label>
+        <input id="ad-user" name="username" autocomplete="username" required />
+        <label for="ad-pass">Password</label>
+        <input id="ad-pass" name="password" type="password" autocomplete="current-password" required />
+        <p class="ad-error" id="ad-login-error" role="alert"></p>
+        <button class="ad-btn" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="tab-bookings" class="ad-panel" hidden aria-labelledby="h-bookings">
+      <div class="ad-panel-head">
+        <h2 class="ad-h" id="h-bookings">Bookings</h2>
+        <form class="ad-filters" id="bk-filter">
+          <label>From <input type="date" name="from" /></label>
+          <label>To <input type="date" name="to" /></label>
+          <label>Status
+            <select name="status"><option value="">All</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+          </label>
+          <button class="ad-btn ad-btn-sm" type="submit">Apply</button>
+        </form>
+      </div>
+      <p class="ad-note">All times are Pacific Time (America/Vancouver).</p>
+      <div class="ad-table-wrap"><table class="ad-table" id="bk-table">
+        <thead><tr><th>Date &amp; time</th><th>Customer</th><th>Area</th><th>Services</th><th>Status</th><th><span class="ad-sr">Actions</span></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="ad-empty" id="bk-empty" hidden>No bookings match these filters.</p>
+
+      <dialog id="bk-dialog" class="ad-dialog" aria-labelledby="bk-d-title">
+        <form method="dialog" class="ad-dialog-close"><button class="ad-btn ad-btn-ghost ad-btn-sm" aria-label="Close">Close</button></form>
+        <h2 id="bk-d-title">Booking</h2>
+        <dl class="ad-dl" id="bk-d-body"></dl>
+        <h3>Update status</h3>
+        <div class="ad-actions" id="bk-d-status"></div>
+        <h3>Reschedule</h3>
+        <form id="bk-d-resched" class="ad-inline">
+          <label for="bk-d-start">New start (Pacific Time)</label>
+          <input type="datetime-local" id="bk-d-start" required step="300" />
+          <button class="ad-btn ad-btn-sm" type="submit">Reschedule</button>
+        </form>
+        <p class="ad-error" id="bk-d-error" role="alert"></p>
+        <h3>History</h3>
+        <ul class="ad-history" id="bk-d-history"></ul>
+      </dialog>
+    </section>
+
+    <section id="tab-schedule" class="ad-panel" hidden aria-labelledby="h-schedule">
+      <h2 class="ad-h" id="h-schedule">Working hours &amp; booking settings</h2>
+      <p class="ad-note">Online booking only offers times inside these hours (Pacific Time). Days with no periods are closed.</p>
+      <form id="hours-form">
+        <div id="hours-grid" class="ad-hours"></div>
+        <p class="ad-error" id="hours-error" role="alert"></p>
+        <button class="ad-btn" type="submit">Save working hours</button>
+        <span class="ad-saved" id="hours-saved" role="status"></span>
+      </form>
+
+      <h2>Booking settings</h2>
+      <form id="settings-form" class="ad-settings">
+        <label class="ad-check"><input type="checkbox" name="booking_enabled" /> Online booking open</label>
+        <label>Time between start times (minutes) <input type="number" name="slot_interval_min" min="5" max="240" required /></label>
+        <label>Travel / buffer after each appointment (minutes) <input type="number" name="buffer_min" min="0" max="240" required /></label>
+        <label>Minimum notice before an appointment (minutes) <input type="number" name="min_notice_min" min="0" max="20160" required /></label>
+        <label>How far ahead customers can book (days) <input type="number" name="max_days_ahead" min="1" max="365" required /></label>
+        <p class="ad-error" id="settings-error" role="alert"></p>
+        <button class="ad-btn" type="submit">Save settings</button>
+        <span class="ad-saved" id="settings-saved" role="status"></span>
+      </form>
+    </section>
+
+    <section id="tab-blocks" class="ad-panel" hidden aria-labelledby="h-blocks">
+      <h2 class="ad-h" id="h-blocks">Blocked times</h2>
+      <p class="ad-note">Block a single time, a whole day or several days. Blocked periods are never offered to customers.</p>
+      <form id="block-form" class="ad-inline ad-block-form">
+        <label>Start <input type="datetime-local" name="start" required step="300" /></label>
+        <label>End <input type="datetime-local" name="end" required step="300" /></label>
+        <label>Reason (optional) <input name="reason" maxlength="200" /></label>
+        <button class="ad-btn ad-btn-sm" type="submit">Add block</button>
+      </form>
+      <p class="ad-error" id="block-error" role="alert"></p>
+      <p class="ad-warn" id="block-warn" role="status" hidden></p>
+      <div class="ad-table-wrap"><table class="ad-table" id="block-table">
+        <thead><tr><th>Start</th><th>End</th><th>Reason</th><th><span class="ad-sr">Actions</span></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="ad-empty" id="block-empty" hidden>No upcoming blocked times.</p>
+    </section>
+
+    <section id="tab-services" class="ad-panel" hidden aria-labelledby="h-services">
+      <div class="ad-panel-head">
+        <h2 class="ad-h" id="h-services">Services &amp; prices</h2>
+        <button class="ad-btn ad-btn-sm" type="button" id="svc-add">Add service</button>
+      </div>
+      <p class="ad-note">Prices are shown on the website as starting prices (“$X &amp; Up”). A service needs a duration before it can be booked online. Inactive services are hidden from the website.</p>
+      <div id="svc-list"></div>
+
+      <dialog id="svc-dialog" class="ad-dialog" aria-labelledby="svc-d-title">
+        <h2 id="svc-d-title">Service</h2>
+        <form id="svc-form" class="ad-settings">
+          <input type="hidden" name="id" />
+          <label>Category <select name="category" required></select></label>
+          <label>Name <input name="name" required maxlength="120" /></label>
+          <label>Starting price ($, blank = price on request) <input name="price" type="number" min="0" step="0.01" /></label>
+          <label>Duration (minutes, blank = not bookable online) <input name="duration_min" type="number" min="5" max="720" /></label>
+          <label>Sort order <input name="sort_order" type="number" min="0" /></label>
+          <label>Description (optional) <textarea name="description" rows="3" maxlength="500"></textarea></label>
+          <label class="ad-check"><input type="checkbox" name="active" /> Active (shown on website)</label>
+          <p class="ad-flag" id="svc-flag" hidden></p>
+          <p class="ad-error" id="svc-error" role="alert"></p>
+          <div class="ad-actions">
+            <button class="ad-btn" type="submit">Save service</button>
+            <button class="ad-btn ad-btn-ghost" type="button" id="svc-cancel">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <section id="tab-messages" class="ad-panel" hidden aria-labelledby="h-messages">
+      <h2 class="ad-h" id="h-messages">Contact messages</h2>
+      <div id="msg-list"></div>
+      <p class="ad-empty" id="msg-empty" hidden>No messages yet.</p>
+    </section>
+  </main>
+
+  <script src="/admin/admin.js?v=20261224-1" defer></script>
+</body>
+</html>
